@@ -1,0 +1,326 @@
+
+/* إعدادات عامة للصفحة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    min-height: 100vh;
+    direction: rtl;
+}
+
+/* الحاوية الرئيسية (في وسط الصفحة تحت شريط التنقل) */
+.track-container {
+    width: calc(100% - 40px);
+    margin: 40px auto;
+    max-width: 650px;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* عنوان الصفحة */
+.track-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.track-header > i {
+    font-size: 48px;
+    color: #1769aa;
+    margin-bottom: 18px;
+}
+
+.track-header h1 {
+    color: #173b5e;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.track-header p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* نموذج البحث */
+.track-search label {
+    display: block;
+    color: #263d53;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.track-search input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d5dce5;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 18px;
+    direction: ltr;
+    text-align: left;
+}
+
+.track-search input:focus {
+    border-color: #1769aa;
+    box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.1);
+}
+
+/* زر متابعة الطلب */
+.track-search button {
+    width: 100%;
+    padding: 14px;
+    background-color: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.track-search button:hover {
+    background-color: #104e82;
+}
+
+/* رابط العودة */
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 28px;
+    color: #1769aa;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}
+
+/* تنسيق متجاوب للهواتف */
+@media (max-width: 600px) {
+    .track-container {
+        padding: 25px 20px;
+    }
+
+    .track-header h1 {
+        font-size: 23px;
+    }
+}
+
+
+/* صندوق تفاصيل الطلب */
+.track-result {
+    margin-top: 30px;
+}
+
+.request-details {
+    background-color: #f8fafc;
+    border: 1px solid #e1e8f0;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.request-details h2 {
+    color: #173b5e;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* تفاصيل التاجر والطلب */
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5eaf0;
+    font-size: 14px;
+}
+
+.detail-row span {
+    color: #777;
+}
+
+.detail-row strong {
+    color: #263d53;
+    text-align: left;
+}
+
+/* صندوق حالة الطلب */
+.status-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 22px;
+    font-size: 17px;
+}
+
+/* حالة جديد */
+.status-new {
+    background-color: #e8f1ff;
+    color: #1769aa;
+}
+
+/* حالة قيد المراجعة */
+.status-review {
+    background-color: #fff4dc;
+    color: #b7791f;
+}
+
+/* حالة مقبول */
+.status-accepted {
+    background-color: #e4f6eb;
+    color: #21834a;
+}
+
+/* حالة مرفوض */
+.status-rejected {
+    background-color: #fdeaea;
+    color: #c0392b;
+}
+
+/* الرسالة التوضيحية */
+.status-message {
+    margin-top: 15px;
+    padding: 13px;
+    background-color: white;
+    border-radius: 7px;
+    color: #555;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* عند عدم العثور على الطلب */
+.result-message {
+    text-align: center;
+    padding: 25px;
+    border-radius: 9px;
+    background-color: #fff0f0;
+    color: #c0392b;
+}
+
+.result-message i {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.result-message h3 {
+    margin-bottom: 8px;
+}
+
+/* توافق مع الهواتف */
+@media (max-width: 500px) {
+    .detail-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .detail-row strong {
+        text-align: right;
+    }
+}
+
+
+/* صندوق سبب رفض طلب الانتساب */
+.rejection-reason-box {
+    margin-top: 22px;
+    padding: 20px;
+    background-color: #fff1f1;
+    border: 1px solid #f1caca;
+    border-right: 5px solid #d34d4d;
+    border-radius: 10px;
+}
+
+/* عنوان سبب الرفض */
+.rejection-reason-box h3 {
+    color: #c03939;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+/* نص سبب الرفض */
+.rejection-reason-box p {
+    color: #5c3434;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+
+/* ===== Added when the page was connected to the backend ===== */
+
+/* The staff note on an accepted request (green, like the rejection box is red) */
+.staff-note-box {
+    margin-top: 22px;
+    padding: 20px;
+    background-color: #eefaf2;
+    border: 1px solid #c6e9d3;
+    border-right: 5px solid #21834a;
+    border-radius: 10px;
+}
+
+.staff-note-box h3 {
+    color: #21834a;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+/* The bill of an accepted request (payment portal) */
+.bill-box {
+    margin-top: 22px;
+    padding: 18px 20px;
+    background-color: #eef5ff;
+    border: 1px solid #cbdcf5;
+    border-right: 5px solid #1769aa;
+    border-radius: 10px;
+}
+
+.bill-box.paid {
+    background-color: #eefaf2;
+    border-color: #c6e9d3;
+    border-right-color: #21834a;
+}
+
+.bill-box h3 {
+    color: #173b5e;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.bill-box h3 i {
+    margin-left: 6px;
+}
+
+.bill-pay-link {
+    display: block;
+    margin-top: 15px;
+    padding: 12px;
+    text-align: center;
+    background-color: #FF785B;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.bill-pay-link:hover {
+    background-color: #e8603f;
+}
+
+.staff-note-box p {
+    color: #2f4f3b;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+}

@@ -1,0 +1,75 @@
+using System.Text.Json.Serialization;
+using IrbidChamberSite.Data;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.StaticFiles;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// 1) Database: SQL Server (LocalDB). The connection string is in appsettings.json.
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// 2) Controllers. Enums are sent as words ("Pending") instead of numbers, so the website code is easy to read.
+builder.Services.AddControllers()
+    .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
+// 3) Login with a cookie. The browser keeps the cookie and sends it with every request.
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.Cookie.HttpOnly = true;
+        options.ExpireTimeSpan = TimeSpan.FromHours(8);
+
+        // For API calls, answer with 401 / 403 instead of redirecting to a login page.
+        options.Events.OnRedirectToLogin = context =>
+        {
+            context.Response.StatusCode = 401;
+            return Task.CompletedTask;
+        };
+        options.Events.OnRedirectToAccessDenied = context =>
+        {
+            context.Response.StatusCode = 403;
+            return Task.CompletedTask;
+        };
+    });
+builder.Services.AddAuthorization();
+
+var app = builder.Build();
+
+// 4) Create the database and the demo data the first time the site runs.
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.EnsureCreated();
+    SeedData.Seed(db);
+}
+
+// 5) The website files.
+//    - wwwroot: the shared files (shared/common.js, shared/site.css, shared/pages.css, images).
+//    - Features: one folder per page, with its html, css, js and C# controller.
+//      Only .html, .css and .js are sent to the browser, never the .cs files.
+app.UseStaticFiles();
+
+var pageFileTypes = new FileExtensionContentTypeProvider();
+pageFileTypes.Mappings.Clear();
+pageFileTypes.Mappings[".html"] = "text/html";
+pageFileTypes.Mappings[".css"] = "text/css";
+pageFileTypes.Mappings[".js"] = "text/javascript";
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(Path.Combine(app.Environment.ContentRootPath, "Features")),
+    ContentTypeProvider = pageFileTypes
+});
+
+// The site address alone ("/") opens the home page.
+app.MapGet("/", () => Results.Redirect("/home/home.html"));
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();

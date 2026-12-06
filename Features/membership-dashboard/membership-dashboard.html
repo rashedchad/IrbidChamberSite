@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>إدارة طلبات الانتساب - غرفة تجارة إربد</title>
+
+    <!-- ملف تنسيق لوحة الموظف -->
+    <!-- شريط التنقل المشترك -->
+    <link rel="stylesheet" href="/shared/site.css">
+    <link rel="stylesheet" href="membership-dashboard.css">
+
+    <!-- مكتبة Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- شريط التنقل (نفسه في كل الصفحات) -->
+    <div id="site-header"></div>
+
+    <!-- يظهر إذا لم يكن الزائر موظفاً مسجلاً للدخول -->
+    <div class="access-denied" id="accessDenied"></div>
+
+    <!-- الحاوية الرئيسية للوحة الموظف (تظهر بعد التأكد من أن الزائر موظف) -->
+    <div class="membership-dashboard" id="dashboard" style="display: none;">
+
+        <!-- الشريط الجانبي -->
+        <aside class="dashboard-sidebar">
+
+            <div class="sidebar-header">
+                <i class="fa-solid fa-building"></i>
+                <h2>غرفة تجارة إربد</h2>
+                <p>لوحة الموظف</p>
+            </div>
+
+            <!-- القائمة الجانبية -->
+            <nav class="sidebar-menu">
+
+                <a href="/membership-dashboard/membership-dashboard.html" class="active">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                    إدارة طلبات الانتساب
+                </a>
+
+                <a href="/academy-dashboard/academy-dashboard.html">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    مركز التدريب
+                </a>
+
+                <a href="/home/home.html">
+                    <i class="fa-solid fa-house"></i>
+                    الموقع الرئيسي
+                </a>
+
+                <button type="button" onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    تسجيل الخروج
+                </button>
+
+            </nav>
+
+        </aside>
+
+        <!-- محتوى لوحة الموظف -->
+        <main class="dashboard-content">
+
+            <!-- رأس الصفحة -->
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>إدارة طلبات الانتساب</h1>
+                    <p>عرض ومراجعة طلبات انتساب التجار</p>
+                </div>
+
+                <div class="employee-info">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span id="employeeName">الموظف المختص</span>
+                </div>
+
+            </header>
+
+
+            <!-- الإحصائيات -->
+            <section class="membership-stats" id="membershipStats">
+
+                <!-- تملأ بواسطة JavaScript -->
+
+            </section>
+
+            <!-- البحث عن الطلبات -->
+            <section class="membership-search">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text" id="searchMembership" placeholder="ابحث برقم الطلب أو اسم التاجر أو المنشأة...">
+
+                </div>
+
+                <!-- نوع الطلبات المعروضة (طلبات التجديد والشهادات تدار من هنا أيضاً) -->
+                <select id="typeFilter" class="type-filter">
+                    <option value="Membership" selected>طلبات العضوية</option>
+                    <option value="Renewal">طلبات تجديد العضوية</option>
+                    <option value="Certificate">طلبات الشهادات</option>
+                    <option value="">جميع الطلبات</option>
+                </select>
+
+            </section>
+
+            <!-- جدول الطلبات -->
+            <section class="membership-table-section">
+
+                <div class="table-header">
+                    <h2>طلبات الانتساب</h2>
+                </div>
+
+                <div class="table-container">
+
+                    <table id="membershipTable">
+
+                        <thead>
+                            <tr>
+                                <th>الرقم المرجعي</th>
+                                <th>نوع الطلب</th>
+                                <th>اسم التاجر</th>
+                                <th>اسم المنشأة</th>
+                                <th>تاريخ الطلب</th>
+                                <th>الحالة</th>
+                                <th>الإجراء</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="membershipTableBody">
+
+                            <!-- سيتم عرض الطلبات بواسطة JavaScript -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- نافذة تفاصيل طلب الانتساب -->
+            <div class="request-modal" id="requestModal">
+
+                <div class="modal-content">
+
+                    <!-- رأس النافذة -->
+                    <div class="modal-header">
+                        <h2>تفاصيل طلب الانتساب</h2>
+
+                        <button type="button" id="closeRequestModal" class="close-modal">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <!-- معلومات التاجر -->
+                    <div class="modal-section">
+                        <h3>المعلومات الشخصية</h3>
+
+                        <div class="modal-info-grid">
+                            <div>
+                                <span>اسم التاجر</span>
+                                <strong id="detailOwnerName">-</strong>
+                            </div>
+
+                            <div>
+                                <span>الرقم الوطني</span>
+                                <strong id="detailNationalId">-</strong>
+                            </div>
+
+                            <div>
+                                <span>رقم الهاتف</span>
+                                <strong id="detailOwnerPhone">-</strong>
+                            </div>
+
+                            <div>
+                                <span>البريد الإلكتروني</span>
+                                <strong id="detailOwnerEmail">-</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- معلومات المنشأة -->
+                    <div class="modal-section">
+                        <h3>معلومات المنشأة</h3>
+
+                        <div class="modal-info-grid">
+                            <div>
+                                <span>اسم المنشأة</span>
+                                <strong id="detailBusinessName">-</strong>
+                            </div>
+
+                            <div>
+                                <span>نوع المنشأة</span>
+                                <strong id="detailBusinessType">-</strong>
+                            </div>
+
+                            <div>
+                                <span>النشاط التجاري</span>
+                                <strong id="detailBusinessActivity">-</strong>
+                            </div>
+
+                            <div>
+                                <span>رقم السجل التجاري</span>
+                                <strong id="detailRegistrationNumber">-</strong>
+                            </div>
+
+                            <div>
+                                <span>المحافظة</span>
+                                <strong id="detailGovernorate">-</strong>
+                            </div>
+
+                            <div>
+                                <span>عنوان المنشأة</span>
+                                <strong id="detailBusinessAddress">-</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الوثائق المرفقة -->
+                    <div class="modal-section">
+                        <h3>الوثائق المرفقة</h3>
+
+                        <div id="detailDocuments" class="documents-list">
+                            <!-- ستظهر الوثائق هنا -->
+                        </div>
+                    </div>
+
+                    <!-- الرقم المرجعي والحالة -->
+                    <div class="modal-section">
+                        <div class="modal-info-grid">
+                            <div>
+                                <span>الرقم المرجعي</span>
+                                <strong id="detailReference">-</strong>
+                            </div>
+
+                            <div>
+                                <span>حالة الطلب</span>
+                                <strong id="detailStatus">-</strong>
+                            </div>
+
+                            <div>
+                                <span>نوع الطلب</span>
+                                <strong id="detailType">-</strong>
+                            </div>
+
+                            <!-- فاتورة الرسوم (بوابة الدفع)، تصدر عند قبول الطلب -->
+                            <div>
+                                <span>الدفع</span>
+                                <strong id="detailBill">-</strong>
+                            </div>
+
+                            <!-- حساب التاجر الذي أرسل الطلب (فارغ إذا أُرسل بدون تسجيل دخول) -->
+                            <div>
+                                <span>حساب التاجر</span>
+                                <strong id="detailAccount">-</strong>
+                            </div>
+
+                            <!-- ملاحظات التاجر أو نوع الشهادة (طلبات التجديد والشهادات) -->
+                            <div>
+                                <span>التفاصيل</span>
+                                <strong id="detailDetails">-</strong>
+                            </div>
+
+                            <!-- ملاحظة الموظف / سبب الرفض -->
+                            <div id="rejectionReasonSection" style="display: none;">
+
+                                <h4 id="noteTitle">سبب الرفض</h4>
+
+                                <p id="detailRejectionReason"></p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أزرار اتخاذ القرار (تعمل فقط على الطلبات قيد المراجعة) -->
+                    <div class="modal-actions">
+
+                        <button type="button" id="acceptRequestBtn" class="accept-btn">
+                            <i class="fa-solid fa-check"></i>
+                            قبول الطلب
+                        </button>
+
+                        <button type="button" id="rejectRequestBtn" class="reject-btn">
+                            <i class="fa-solid fa-xmark"></i>
+                            رفض الطلب
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- نافذة رفض طلب الانتساب -->
+    <div class="reject-modal" id="rejectReasonModal">
+
+        <div class="reject-modal-content">
+
+            <button type="button" id="closeRejectModal" class="close-reject-modal">
+                &times;
+            </button>
+
+            <h3>رفض طلب الانتساب</h3>
+
+            <p>يرجى كتابة سبب رفض الطلب ليتمكن التاجر من معرفة سبب الرفض.</p>
+
+            <label for="rejectionReason">سبب الرفض</label>
+
+            <textarea id="rejectionReason" rows="4" maxlength="500" placeholder="اكتب سبب رفض طلب الانتساب..."></textarea>
+
+            <div class="reject-modal-actions">
+
+                <button type="button" id="cancelRejectBtn">
+                    إلغاء
+                </button>
+
+                <button type="button" id="confirmRejectBtn">
+                    تأكيد الرفض
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- الملف المشترك ثم ملف لوحة الموظف -->
+    <script src="/shared/common.js"></script>
+    <script src="membership-dashboard.js"></script>
+
+</body>
+
+</html>

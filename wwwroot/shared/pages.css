@@ -1,0 +1,96 @@
+/* Shared styles for the simple pages (news, article, renewal, certificate) and the header login area.
+   Same colors as site.css: navy #174477, blue #0c59b1, teal #54D2CA, coral #FF785B, light blue #C7E5F4 */
+
+/* ----- Page layout ----- */
+.page-main { max-width: 900px; margin: 30px auto 60px; padding: 0 20px; min-height: 55vh; }
+.page-title { color: #174477; margin: 0 0 8px; }
+.page-subtitle { color: #777; margin: 0 0 25px; }
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+}
+.card h3 { color: #174477; margin-top: 0; }
+
+/* ----- Forms ----- */
+.form-row { margin-bottom: 16px; }
+.form-row label { display: block; margin-bottom: 6px; color: #174477; font-weight: bold; font-size: 14px; }
+.form-row input,
+.form-row select,
+.form-row textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #c8d5e8;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fff;
+}
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus { outline: none; border-color: #54D2CA; }
+
+/* ----- Buttons ----- */
+.btn {
+    display: inline-block;
+    background: #0c59b1;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+}
+.btn:hover { background: #174477; }
+.btn-accent { background: #FF785B; }
+.btn-accent:hover { background: #e8603f; }
+.btn-light { background: #C7E5F4; color: #174477; }
+.btn-light:hover { background: #99C1DC; }
+.btn-small { padding: 6px 14px; font-size: 14px; }
+.btn:disabled { background: #bbb; cursor: not-allowed; }
+
+/* ----- Messages ----- */
+.message { display: none; padding: 12px 15px; border-radius: 8px; margin: 15px 0; }
+.message.show { display: block; }
+.message.error { background: #ffe5e0; color: #a33a24; }
+.message.success { background: #dff7f4; color: #12756f; }
+
+/* ----- Tabs ----- */
+.tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+.tab {
+    background: #fff;
+    color: #174477;
+    border: 1px solid #c8d5e8;
+    border-radius: 20px;
+    padding: 8px 18px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    font-family: inherit;
+}
+.tab.active, .tab:hover { background: #0c59b1; color: #fff; border-color: #0c59b1; }
+
+/* ----- Lists ----- */
+.list-item {
+    background: #fff;
+    border: 1px solid #e1e8f3;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+.list-item h3 { margin: 0 0 6px; color: #174477; font-size: 17px; }
+.list-item a { color: inherit; text-decoration: none; }
+.meta { color: #7890ad; font-size: 13px; }
+.empty { text-align: center; color: #777; padding: 25px; }
+.muted { color: #777; }
+
+/* ----- Badges ----- */
+.badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+.badge-type { background: #C7E5F4; color: #174477; }

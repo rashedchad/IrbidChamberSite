@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>الدورات التدريبية | غرفة تجارة إربد</title>
+
+    <!-- شريط التنقل المشترك -->
+    <link rel="stylesheet" href="/shared/site.css">
+    <link rel="stylesheet" href="academy.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- شريط التنقل (نفسه في كل الصفحات) -->
+    <div id="site-header"></div>
+
+    <main>
+
+        <a href="/home/home.html" class="academy-back">
+            <i class="fa-solid fa-arrow-right"></i>
+            العودة إلى الصفحة الرئيسية
+        </a>
+
+        <section class="academy-hero">
+
+            <div class="academy-heading">
+                <span>مركز التدريب والتطوير</span>
+
+                <h1>طوّر مهاراتك وابدأ مستقبلك</h1>
+
+                <p>
+                    اكتشف الدورات التدريبية التي يقدمها مركز التدريب
+                    والتطوير في غرفة تجارة إربد.
+                </p>
+            </div>
+
+            <div class="academy-offer">
+
+                <div class="offer-content">
+
+                    <span class="offer-label">عرض خاص</span>
+
+                    <h2>خصم 20%</h2>
+
+                    <p>بمناسبة الجمعة البيضاء</p>
+
+                    <h3>تبدأ الدورات الثلاثاء 24/11/2026</h3>
+
+                </div>
+
+                <div class="offer-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="courses-search">
+
+            <div class="courses-title">
+                <h2>اكتشف دوراتنا التدريبية</h2>
+                <p>اختر الدورة المناسبة وابدأ بتطوير مهاراتك</p>
+            </div>
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="courseSearch"
+                    placeholder="ابحث عن اسم الدورة..."
+                >
+
+            </div>
+
+            <div class="course-categories">
+
+                <button class="category-btn active" data-category="all">
+                    جميع الدورات
+                </button>
+
+                <button class="category-btn" data-category="technology">
+                    الدورات التقنية
+                </button>
+
+                <button class="category-btn" data-category="business">
+                    الدورات الإدارية والمالية
+                </button>
+
+                <button class="category-btn" data-category="language">
+                    اللغات
+                </button>
+
+                <button class="category-btn" data-category="marketing">
+                    التسويق
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section class="courses-section">
+
+            <!-- بطاقات الدورات تأتي من قاعدة البيانات (academy.js) -->
+            <div class="courses-grid" id="coursesGrid"></div>
+
+            <p id="noCourses" class="no-courses">
+                عذراً، لا توجد دورات مطابقة لبحثك.
+            </p>
+
+        </section>
+
+        <!-- نافذة التسجيل في الدورة -->
+        <div class="register-modal" id="registerModal">
+
+            <div class="register-box">
+
+                <button class="close-modal" id="closeModal">
+                    &times;
+                </button>
+
+                <h2>التسجيل في الدورة</h2>
+
+                <p>يرجى تعبئة البيانات التالية</p>
+
+                <form id="registerForm">
+
+                    <label for="selectedCourse">اسم الدورة</label>
+                    <input type="text" id="selectedCourse" readonly>
+
+                    <label for="studentName">الاسم الكامل</label>
+                    <input type="text" id="studentName" placeholder="أدخل اسمك" maxlength="150" required>
+
+                    <label for="studentPhone">رقم الهاتف</label>
+                    <input
+                        type="tel"
+                        id="studentPhone"
+                        placeholder="07xxxxxxxx"
+                        pattern="07[0-9]{8}"
+                        minlength="10"
+                        maxlength="10"
+                        inputmode="numeric"
+                        title="يجب إدخال رقم هاتف مكوّن من 10 أرقام يبدأ بـ 07"
+                        required
+                    >
+
+                    <label for="studentEmail">البريد الإلكتروني</label>
+                    <input type="email" id="studentEmail" placeholder="example@email.com" maxlength="200" required>
+
+                    <button type="submit">إرسال طلب التسجيل</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="/shared/common.js"></script>
+    <script src="academy.js"></script>
+
+</body>
+
+</html>

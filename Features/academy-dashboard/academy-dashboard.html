@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>لوحة تحكم الموظف | مركز التدريب</title>
+
+    <!-- شريط التنقل المشترك -->
+    <link rel="stylesheet" href="/shared/site.css">
+    <link rel="stylesheet" href="academy-dashboard.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- شريط التنقل (نفسه في كل الصفحات) -->
+    <div id="site-header"></div>
+
+    <!-- يظهر إذا لم يكن الزائر موظفاً مسجلاً للدخول -->
+    <div class="access-denied" id="accessDenied"></div>
+
+    <div class="dashboard-container" id="dashboard" style="display: none;">
+
+        <!-- القائمة الجانبية -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h2>مركز التدريب</h2>
+                <p>غرفة تجارة إربد</p>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a href="/academy-dashboard/academy-dashboard.html" class="active">
+                    <i class="fa-solid fa-house"></i>
+                    طلبات التسجيل
+                </a>
+
+                <a href="/academy-courses/academy-courses.html">
+                    <i class="fa-solid fa-book"></i>
+                    إدارة الدورات
+                </a>
+
+                <a href="/membership-dashboard/membership-dashboard.html">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                    طلبات الانتساب
+                </a>
+
+                <a href="/home/home.html">
+                    <i class="fa-solid fa-globe"></i>
+                    الموقع الرئيسي
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button type="button" onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- المحتوى الرئيسي -->
+        <main class="dashboard-main">
+
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>الرئيسية</h1>
+                    <p>مرحباً بك في لوحة تحكم مركز التدريب والتطوير</p>
+                </div>
+
+                <div class="employee-info">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span id="employeeName">الموظف</span>
+                </div>
+
+            </header>
+
+
+            <!-- الإحصائيات -->
+            <section class="dashboard-stats">
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <h3>إجمالي الطلبات</h3>
+                    <p id="totalCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-clock"></i>
+                    <h3>طلبات جديدة</h3>
+                    <p id="newCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h3>طلبات مقبولة</h3>
+                    <p id="acceptedCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <h3>طلبات مرفوضة</h3>
+                    <p id="rejectedCount">0</p>
+                </div>
+
+            </section>
+
+
+            <!-- جدول الطلبات -->
+            <section class="recent-requests">
+
+                <div class="requests-header">
+                    <div>
+                        <h2>طلبات التسجيل</h2>
+                        <p>عرض ومتابعة طلبات المتدربين</p>
+                    </div>
+
+                    <div class="requests-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="requestSearch" placeholder="ابحث عن متدرب أو دورة...">
+                    </div>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>اسم المتدرب</th>
+                                <th>رقم الهاتف</th>
+                                <th>الدورة</th>
+                                <th>تاريخ الطلب</th>
+                                <th>الحالة</th>
+                                <th>الدفع</th>
+                                <th>التفاصيل</th>
+                            </tr>
+                        </thead>
+
+                        <!-- الصفوف تأتي من قاعدة البيانات (academy-dashboard.js) -->
+                        <tbody id="registrationsBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- نافذة تفاصيل طلب التسجيل -->
+    <div class="details-modal" id="detailsModal">
+        <div class="details-box">
+
+            <button class="close-details" id="closeDetails">
+                &times;
+            </button>
+
+            <h2>تفاصيل طلب التسجيل</h2>
+
+            <div class="details-info">
+                <p><strong>رقم الطلب:</strong> <span id="detailId"></span></p>
+                <p><strong>اسم المتدرب:</strong> <span id="detailName"></span></p>
+                <p><strong>رقم الهاتف:</strong> <span id="detailPhone"></span></p>
+                <p><strong>البريد الإلكتروني:</strong> <span id="detailEmail"></span></p>
+                <p><strong>الدورة:</strong> <span id="detailCourse"></span></p>
+                <p><strong>تاريخ الطلب:</strong> <span id="detailDate"></span></p>
+                <p><strong>حالة الطلب:</strong> <span id="detailStatus"></span></p>
+                <!-- فاتورة رسوم الدورة (بوابة الدفع)، تصدر عند قبول التسجيل -->
+                <p><strong>الدفع:</strong> <span id="detailBill"></span></p>
+            </div>
+
+            <!-- القرار يكون فقط على الطلبات الجديدة -->
+            <div class="status-actions">
+                <button id="acceptBtn">قبول الطلب</button>
+                <button id="rejectBtn">رفض الطلب</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/shared/common.js"></script>
+    <script src="academy-dashboard.js"></script>
+
+</body>
+
+</html>

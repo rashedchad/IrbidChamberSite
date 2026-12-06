@@ -1,0 +1,2 @@
+/* Article page (article.html): the full text keeps its line breaks. */
+.article-body { line-height: 1.9; color: #333; font-size: 16px; white-space: pre-line; }

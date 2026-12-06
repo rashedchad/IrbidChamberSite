@@ -1,0 +1,280 @@
+
+/* إعدادات الصفحة الأساسية */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f7fb;
+    color: #263445;
+}
+
+/* الحاوية الرئيسية */
+.membership-page {
+    width: 90%;
+    max-width: 1000px;
+    margin: 50px auto;
+}
+
+/* رأس الصفحة */
+.membership-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* أيقونة الخدمة */
+.membership-header i {
+    font-size: 45px;
+    color: #176b9a;
+    margin-bottom: 15px;
+}
+
+/* عنوان الخدمة */
+.membership-header h1 {
+    font-size: 30px;
+    color: #164d70;
+    margin-bottom: 10px;
+}
+
+/* الوصف */
+.membership-header p {
+    color: #718096;
+    font-size: 16px;
+}
+
+
+/* تنسيق أقسام نموذج العضوية */
+.form-section {
+    background-color: #ffffff;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* عنوان القسم */
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5eaf0;
+}
+
+.section-title i {
+    color: #176b9a;
+    font-size: 22px;
+}
+
+.section-title h2 {
+    color: #164d70;
+    font-size: 20px;
+}
+
+/* ترتيب الحقول بعمودين */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+/* كل حقل */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-size: 15px;
+    font-weight: bold;
+    color: #34495e;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5dee8;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #176b9a;
+    box-shadow: 0 0 0 3px rgba(23, 107, 154, 0.1);
+}
+
+/* عرض الحقول بعمود واحد على الهاتف */
+@media (max-width: 650px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* تنسيق القوائم المنسدلة */
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5dee8;
+    border-radius: 7px;
+    font-size: 15px;
+    background-color: #ffffff;
+    color: #34495e;
+    outline: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* تأثير عند اختيار القائمة */
+.form-group select:focus {
+    border-color: #176b9a;
+    box-shadow: 0 0 0 3px rgba(23, 107, 154, 0.1);
+}
+
+
+/* وصف قسم المرفقات */
+.upload-description {
+    color: #718096;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+/* تنسيق حقول رفع الملفات */
+.form-group input[type="file"] {
+    background-color: #f8fafc;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* ملاحظة صيغ الملفات */
+.upload-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 13px;
+    background-color: #eef6fb;
+    color: #176b9a;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+
+/* تنسيق الإقرار */
+.membership-agreement {
+    margin: 25px 0;
+    color: #34495e;
+    font-size: 14px;
+}
+
+.membership-agreement label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.membership-agreement input {
+    width: 17px;
+    height: 17px;
+    accent-color: #176b9a;
+}
+
+/* مكان زر الإرسال */
+.form-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+/* زر إرسال الطلب */
+.submit-membership {
+    background-color: #176b9a;
+    color: white;
+    border: none;
+    padding: 14px 45px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-membership:hover {
+    background-color: #124e70;
+    transform: translateY(-2px);
+}
+
+/* تنسيق مربع معاينة الملفات المختارة */
+.file-preview {
+    display: none; /* إخفاء المربع لحد ما المستخدم يختار ملفات */
+    margin-top: 20px;
+    padding: 18px;
+    background-color: #f5f8fc;
+    border: 1px solid #dce5ef;
+    border-radius: 10px;
+}
+
+/* عنوان مربع الملفات */
+.file-preview h3 {
+    color: #24476b;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+/* إزالة التنسيق الافتراضي للقائمة */
+.file-preview ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* تنسيق كل ملف في القائمة */
+.file-preview li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    background-color: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 7px;
+    color: #333;
+    font-size: 14px;
+}
+
+/* لون أيقونة المرفق */
+.file-preview li i {
+    color: #2d7d55;
+}
+
+
+/* ===== Added when the page was connected to the backend ===== */
+
+/* The send button while the request is being sent */
+.submit-membership:disabled {
+    background-color: #9bb4c6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Link back to the home page */
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #176b9a;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-home:hover {
+    text-decoration: underline;
+}

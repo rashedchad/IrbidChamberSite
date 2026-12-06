@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأخبار والإعلانات - غرفة تجارة إربد</title>
+    <link rel="stylesheet" href="/shared/site.css">
+    <link rel="stylesheet" href="/shared/pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div id="site-header"></div>
+
+    <main class="page-main">
+        <h1 class="page-title">الأخبار والإعلانات</h1>
+        <p class="page-subtitle">آخر أخبار الغرفة وفعالياتها وإعلاناتها وعطاءاتها.</p>
+
+        <form id="search-form" class="card" style="display: flex; gap: 10px;">
+            <input id="search-box" type="text" placeholder="ابحث..."
+                   style="flex: 1; padding: 10px 12px; border: 1px solid #c8d5e8; border-radius: 8px; font-size: 15px;">
+            <button type="submit" class="btn">بحث</button>
+        </form>
+
+        <div id="tabs" class="tabs">
+            <a class="tab" data-type="">الكل</a>
+            <a class="tab" data-type="News">الأخبار</a>
+            <a class="tab" data-type="Event">الفعاليات</a>
+            <a class="tab" data-type="Announcement">الإعلانات</a>
+            <a class="tab" data-type="Tender">العطاءات</a>
+        </div>
+
+        <div id="article-list"></div>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="/shared/common.js"></script>
+    <script src="news.js"></script>
+</body>
+</html>

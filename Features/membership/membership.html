@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>طلب تسجيل عضوية - غرفة تجارة إربد</title>
+
+    <!-- ربط ملف التنسيق -->
+    <!-- شريط التنقل المشترك -->
+    <link rel="stylesheet" href="/shared/site.css">
+    <link rel="stylesheet" href="membership.css">
+
+    <!-- مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- شريط التنقل (نفسه في كل الصفحات) -->
+    <div id="site-header"></div>
+
+    <!-- الحاوية الرئيسية للصفحة -->
+    <main class="membership-page">
+
+        <!-- عنوان الخدمة -->
+        <div class="membership-header">
+            <i class="fa-solid fa-building"></i>
+            <h1>طلب تسجيل عضوية</h1>
+            <p>غرفة تجارة إربد - بوابتكم لخدمات الأعمال</p>
+        </div>
+
+        <!-- نموذج تسجيل العضوية -->
+        <form id="membershipForm">
+
+            <!-- القسم الأول: البيانات الشخصية لمقدم الطلب -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    <i class="fa-solid fa-user"></i>
+                    <h2>البيانات الشخصية لمقدم الطلب</h2>
+                </div>
+
+                <div class="form-grid">
+
+                    <!-- الاسم الكامل -->
+                    <div class="form-group">
+                        <label for="ownerName">الاسم الكامل</label>
+                        <input type="text" id="ownerName" placeholder="أدخل الاسم الرباعي" maxlength="150" required>
+                    </div>
+
+                    <!-- الرقم الوطني -->
+                    <div class="form-group">
+                        <label for="nationalId">الرقم الوطني</label>
+                        <input type="text" id="nationalId" placeholder="أدخل الرقم الوطني" maxlength="10" inputmode="numeric" required>
+                    </div>
+
+                    <!-- رقم الهاتف -->
+                    <div class="form-group">
+                        <label for="ownerPhone">رقم الهاتف</label>
+                        <input type="tel" id="ownerPhone" placeholder="07XXXXXXXX" maxlength="10" inputmode="numeric" required>
+                    </div>
+
+                    <!-- البريد الإلكتروني -->
+                    <div class="form-group">
+                        <label for="ownerEmail">البريد الإلكتروني</label>
+                        <input type="email" id="ownerEmail" placeholder="example@email.com" maxlength="200">
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- القسم الثاني: بيانات المنشأة التجارية -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    <i class="fa-solid fa-store"></i>
+                    <h2>بيانات المنشأة التجارية</h2>
+                </div>
+
+                <div class="form-grid">
+
+                    <!-- الاسم التجاري -->
+                    <div class="form-group">
+                        <label for="businessName">الاسم التجاري للمنشأة</label>
+                        <input type="text" id="businessName" placeholder="أدخل الاسم التجاري" maxlength="200" required>
+                    </div>
+
+                    <!-- نوع المنشأة -->
+                    <div class="form-group">
+                        <label for="businessType">نوع المنشأة</label>
+                        <select id="businessType" required>
+                            <option value="">اختر نوع المنشأة</option>
+                            <option value="مؤسسة فردية">مؤسسة فردية</option>
+                            <option value="شركة">شركة</option>
+                            <option value="محل تجاري">محل تجاري</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+
+                    <!-- النشاط التجاري -->
+                    <div class="form-group">
+                        <label for="businessActivity">النشاط التجاري</label>
+                        <input type="text" id="businessActivity" placeholder="مثلاً: تجارة الملابس" maxlength="200" required>
+                    </div>
+
+                    <!-- رقم السجل التجاري: مطلوب، لأن الغرفة تمنع تكرار طلب العضوية لنفس السجل -->
+                    <div class="form-group">
+                        <label for="registrationNumber">رقم السجل التجاري</label>
+                        <input type="text" id="registrationNumber" placeholder="أدخل رقم السجل التجاري" maxlength="50" required>
+                    </div>
+
+                    <!-- المحافظة -->
+                    <div class="form-group">
+                        <label for="governorate">المحافظة</label>
+                        <select id="governorate" required>
+                            <option value="">اختر المحافظة</option>
+                            <option value="إربد">إربد</option>
+                            <option value="عمان">عمان</option>
+                            <option value="الزرقاء">الزرقاء</option>
+                            <option value="جرش">جرش</option>
+                            <option value="عجلون">عجلون</option>
+                            <option value="المفرق">المفرق</option>
+                            <option value="البلقاء">البلقاء</option>
+                            <option value="مادبا">مادبا</option>
+                            <option value="الكرك">الكرك</option>
+                            <option value="الطفيلة">الطفيلة</option>
+                            <option value="معان">معان</option>
+                            <option value="العقبة">العقبة</option>
+                        </select>
+                    </div>
+
+                    <!-- عنوان المنشأة -->
+                    <div class="form-group">
+                        <label for="businessAddress">عنوان المنشأة بالتفصيل</label>
+                        <input type="text" id="businessAddress" placeholder="المدينة، المنطقة، الشارع" maxlength="300" required>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- القسم الثالث: الوثائق والمرفقات -->
+            <section class="form-section">
+
+                <div class="section-title">
+                    <i class="fa-solid fa-file-arrow-up"></i>
+                    <h2>الوثائق والمرفقات</h2>
+                </div>
+
+                <p class="upload-description">
+                    يرجى إرفاق الوثائق المطلوبة لاستكمال طلب تسجيل العضوية.
+                </p>
+
+                <div class="form-grid">
+
+                    <!-- إرفاق الوثيقة الأولى -->
+                    <div class="form-group">
+                        <label for="ownerDocument">وثيقة إثبات الشخصية</label>
+                        <input type="file" id="ownerDocument" accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+
+                    <!-- إرفاق الوثيقة الثانية -->
+                    <div class="form-group">
+                        <label for="businessDocument">وثيقة تسجيل المنشأة</label>
+                        <input type="file" id="businessDocument" accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+
+                    <!-- إرفاق وثائق إضافية -->
+                    <div class="form-group">
+                        <label for="additionalDocuments">وثائق إضافية (إن وجدت)</label>
+                        <input type="file" id="additionalDocuments" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                    </div>
+
+                </div>
+
+                <!-- مكان عرض الملفات التي اختارها التاجر -->
+                <div id="filePreview" class="file-preview">
+
+                    <h3>
+                        <i class="fa-solid fa-paperclip"></i>
+                        الملفات المختارة
+                    </h3>
+
+                    <!-- ستظهر أسماء الملفات هنا تلقائيًا -->
+                    <ul id="fileList"></ul>
+
+                </div>
+
+                <!-- ملاحظة للتاجر -->
+                <div class="upload-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>الصيغ المسموح بها: PDF و JPG و PNG، وحجم كل ملف حتى 5 MB.</span>
+                </div>
+
+            </section>
+
+
+            <!-- الإقرار بصحة البيانات -->
+            <div class="membership-agreement">
+
+                <label>
+                    <input type="checkbox" id="agreeTerms" required>
+                    أقر بأن جميع البيانات المدخلة صحيحة، وأتحمل مسؤولية صحتها.
+                </label>
+
+            </div>
+
+            <!-- زر إرسال طلب العضوية -->
+            <div class="form-actions">
+                <button type="submit" class="submit-membership">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    إرسال طلب العضوية
+                </button>
+            </div>
+
+        </form>
+
+        <!-- العودة للموقع -->
+        <a href="/home/home.html" class="back-home">
+            <i class="fa-solid fa-arrow-right"></i>
+            العودة إلى الصفحة الرئيسية
+        </a>
+
+    </main>
+
+    <!-- الملف المشترك (الاتصال بالخادم) ثم ملف الخدمة -->
+    <script src="/shared/common.js"></script>
+    <script src="membership.js"></script>
+
+</body>
+
+</html>

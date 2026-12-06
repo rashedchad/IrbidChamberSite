@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>غرفة تجارة إربد</title>
+        <link rel="stylesheet" href="/shared/site.css">
+        <link rel="stylesheet" href="/shared/pages.css">
+        <link rel="stylesheet" href="home.css">
+        <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    </head>
+
+    <body>
+        <!--Header-->
+
+        <!-- The navigation bar (the same on every page) is built by /shared/common.js -->
+        <div id="site-header"></div>
+       <!-------------------------------------------------------------------------------->
+
+        <!--Section-->
+
+
+
+        <section class="hero">
+            <div class="hero-image">
+                <img src="/images/hero.jpeg" alt="صورة الشركة">
+            </div>
+        
+
+        <div class="hero-content">
+
+        <h1>مرحباً بكم في غرفة تجارة إربد</h1>
+
+        <p>
+           
+            شريككم في تطوير الأعمال ودعم القطاع التجاري،
+            <br>
+            ونحو خدمات إلكترونية أسهل وأسرع.
+        </p>
+
+        <div class="page_search">
+            <input id="search-input" placeholder="ابحث في الأخبار والإعلانات...."/>
+            <button id="search-btn">بحث</button>
+        </div>
+
+       
+
+         </div>
+
+         
+         
+
+</section>
+
+<!----------------------------------------------------------------------------->
+<!--الخدمات الرئيسية-->
+
+
+<section class="quick-services" id="services">
+
+    <h2>كيف يمكننا مساعدتك؟</h2>
+
+    <p class="section-description">
+        اكتشف خدمات غرفة تجارة إربد الإلكترونية
+    </p>
+
+    <div class="services-container">
+
+    <a href="/membership/membership.html" class="service-card" target="_blank">
+        <h3>تسجيل عضوية</h3>
+        <p>سجل عضويتك بسهولة</p>
+        <span class="card-arrow">←</span>
+    </a>
+
+    <a href="/renewal/renewal.html" class="service-card" target="_blank">
+        <h3>تجديد عضوية</h3>
+        <p>جدد عضويتك إلكترونياً</p>
+        <span class="card-arrow">←</span>
+    </a>
+
+    <a href="/membership-track/membership-track.html" class="service-card" target="_blank">
+        <h3>استعلام عن معاملة</h3>
+        <p>تابع حالة معاملتك</p>
+        <span class="card-arrow">←</span>
+    </a>
+
+    <a href="/certificate/certificate.html" class="service-card" target="_blank">
+        <h3>طلب شهادة</h3>
+        <p>قدم طلب الحصول على شهادة</p>
+        <span class="card-arrow">←</span>
+    </a>
+
+    
+
+    <a href="/academy/academy.html" class="service-card" target="_blank">
+        <h3> أكاديمية التدريب</h3>
+        <p>سجل واستعلم عن الدورات </p>
+        <span class="card-arrow">←</span>
+    </a>
+
+    <a href="/payment/payment.html" class="service-card" target="_blank">
+        <h3>الدفع الإلكتروني</h3>
+        <p>ادفع فواتيرك عبر إي فواتيركم</p>
+        <span class="card-arrow">←</span>
+    </a>
+
+</div>
+
+   
+</section>
+<!-------------------------------------------------------------------------------------->
+<!--About us-->
+
+<section class="about-section" id="about">
+
+    <div class="about-image">
+        <img src="/images/about.jpeg" alt="عن غرفة تجارة إربد">
+    </div>
+
+    <div class="about-content">
+
+        <h2>من نحن؟</h2>
+
+        <h3>غرفة تجارة إربد</h3>
+
+        <p>
+            نعمل على دعم القطاع التجاري وتعزيز بيئة الأعمال،
+            وتقديم الخدمات التي تساهم في تطوير أصحاب المؤسسات
+            والمنشآت التجارية.
+        </p>
+
+        <button class="about-btn">
+            اقرأ المزيد
+        </button>
+
+    </div>
+
+</section>
+<!--_____________________________________________________________________________________--->
+
+<!-- Statistics Section -->
+<section class="statistics-section">
+
+    <h2 class="statistics-title">أرقام وإحصائيات</h2>
+
+    <div class="statistics-container">
+
+        <div class="stat-item">
+            <i class="fa-solid fa-handshake"></i>
+            <h3 id="stat-members">0</h3>
+            <p>عضو</p>
+        </div>
+
+        <div class="stat-item">
+            <i class="fa-solid fa-building"></i>
+            <h3 id="stat-companies">0</h3>
+            <p>شركة</p>
+        </div>
+
+        <div class="stat-item">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <h3 id="stat-requests">0</h3>
+            <p>معاملة سنوياً</p>
+        </div>
+
+        <div class="stat-item">
+            <i class="fa-solid fa-calendar-days"></i>
+            <h3 id="stat-events">0</h3>
+            <p>فعالية سنوياً</p>
+        </div>
+
+    </div>
+
+</section>
+<!---------------------------------------------------------------->
+
+
+
+<!----------------------------------------------------------------------------->
+<!-- News and Announcements Section -->
+<section class="updates-section">
+
+    <!-- Announcements -->
+    <div class="announcements-column">
+
+        <div class="updates-header">
+            <h2>الإعلانات والعطاءات</h2>
+            <a href="/news/news.html?type=Announcement">عرض الكل ←</a>
+        </div>
+
+        <div id="announcements-list"></div>
+
+    </div>
+
+<!------------------------------------------------------------------------------>
+    <!-- News -->
+    <div class="news-column">
+
+        <div class="updates-header">
+            <h2>الأخبار والفعاليات</h2>
+            <a href="/news/news.html">عرض الكل ←</a>
+        </div>
+
+        <div class="news-container" id="news-list"></div>
+
+    </div>
+
+</section>
+
+
+<!---------------------------------------------------------------------->
+
+<!-- Footer Section -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Logo -->
+        <div class="footer-column footer-logo">
+
+            <img src="/images/logo.jpeg" alt="شعار غرفة تجارة إربد">
+
+            <h3>غرفة تجارة إربد</h3>
+
+            <p>Irbid Chamber of Commerce</p>
+
+        </div>
+
+
+        <!-- Contact Information -->
+        <div class="footer-column" id="contact">
+
+            <h3>معلومات الاتصال</h3>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                إربد - الأردن
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                رقم الهاتف: يضاف لاحقاً
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                البريد الإلكتروني: يضاف لاحقاً
+            </p>
+
+        </div>
+
+
+        <!-- Important Links -->
+        <div class="footer-column">
+
+            <h3>روابط مهمة</h3>
+
+            <a href="/home/home.html">الرئيسية</a>
+
+            <a href="#about">عن الغرفة</a>
+
+            <a href="#services">الخدمات الإلكترونية</a>
+
+            <a href="#news">الأخبار والفعاليات</a>
+
+        </div>
+
+
+        <!-- Social Media -->
+        <div class="footer-column">
+
+            <h3>تابعنا على</h3>
+
+            <div class="social-links">
+
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+
+                <a href="#" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!--Map--> 
+
+
+    <div class="footer-map">
+    <h3>موقعنا</h3>
+
+    <iframe
+        src="https://www.google.com/maps?q=GVV5%2BJQV%20Ratib%20Batayna%2C%20Irbid%2C%20Jordan&output=embed"
+        width="100%"
+        height="200"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy">
+    </iframe>
+
+    <a
+        href="https://www.google.com/maps/dir/?api=1&destination=GVV5%2BJQV%20Ratib%20Batayna%2C%20Irbid%2C%20Jordan"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="direction-link">
+        <i class="fa-solid fa-location-arrow"></i>
+        احصل على الاتجاهات
+    </a>
+</div>
+
+    
+
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+
+        <p>
+            جميع الحقوق محفوظة © 2026 غرفة تجارة إربد
+        </p>
+
+
+    </div>
+
+    
+
+    
+
+
+    
+
+</footer>
+
+
+
+        <script src="/shared/common.js"></script>
+    <script src="home.js"></script>
+    </body>
+
+</html>

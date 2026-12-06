@@ -1,0 +1,310 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    direction: rtl;
+}
+
+.courses-page {
+    padding: 40px;
+}
+
+.courses-page h1 {
+    color: #102c46;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.courses-page p {
+    color: #888;
+    margin-bottom: 30px;
+}
+
+.courses-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.courses-header h2 {
+    color: #102c46;
+}
+
+#addCourseBtn {
+    background: #102c46;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#addCourseBtn:hover {
+    background: #c49a45;
+}
+
+.courses-table-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.courses-table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.courses-table-container th,
+.courses-table-container td {
+    padding: 16px 12px;
+    text-align: right;
+    border-bottom: 1px solid #eee;
+}
+
+.courses-table-container th {
+    background: #f7f8fa;
+    color: #102c46;
+}
+
+.courses-table-container td {
+    color: #555;
+}
+
+.edit-course,
+.delete-course {
+    border: none;
+    padding: 8px 13px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    margin-left: 5px;
+}
+
+.edit-course {
+    background: #3267b1;
+}
+
+.delete-course {
+    background: #bd4242;
+}
+
+.edit-course:hover,
+.delete-course:hover {
+    opacity: 0.8;
+}
+
+
+.course-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.course-modal-box {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    padding: 35px;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+}
+
+.course-modal-box h2 {
+    color: #102c46;
+    margin-bottom: 10px;
+}
+
+.course-modal-box p {
+    color: #888;
+    margin-bottom: 25px;
+}
+
+.close-course-modal {
+    position: absolute;
+    top: 12px;
+    left: 15px;
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #777;
+}
+
+#courseForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#courseForm label {
+    color: #102c46;
+    font-weight: bold;
+}
+
+#courseForm input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-family: inherit;
+    outline: none;
+}
+
+#courseForm input:focus {
+    border-color: #c49a45;
+}
+
+#courseForm button {
+    margin-top: 12px;
+    padding: 13px;
+    background: #102c46;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#courseForm button:hover {
+    background: #c49a45;
+}
+
+.course-count-card {
+    background: white;
+    padding: 20px 25px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 260px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    border-right: 4px solid #c49a45;
+}
+
+.course-count-card i {
+    font-size: 30px;
+    color: #c49a45;
+}
+
+.course-count-card h3 {
+    color: #102c46;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.course-count-card p {
+    color: #102c46;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.course-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 11px 15px;
+    border-radius: 8px;
+    color: #c49a45;
+    width: 250px;
+}
+
+.course-search input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+
+/* ===== Added when the page was connected to the backend ===== */
+
+/* The new form fields: category list, description box */
+#courseForm select,
+#courseForm textarea {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+#courseForm select:focus,
+#courseForm textarea:focus {
+    border-color: #c49a45;
+}
+
+/* Two small fields side by side (fees + seats) */
+.form-pair {
+    display: flex;
+    gap: 12px;
+}
+
+.form-pair > div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* The add / edit window can be taller than the screen */
+.course-modal-box {
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+/* Link back to the dashboard */
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #102c46;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    color: #c49a45;
+}
+
+/* Box shown when the visitor is not a logged-in staff member */
+.access-denied {
+    display: none;
+    max-width: 480px;
+    margin: 80px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+    color: #555;
+    line-height: 1.9;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.access-denied a {
+    color: #c49a45;
+    font-weight: bold;
+}

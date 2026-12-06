@@ -1,0 +1,380 @@
+/* Shared site style: page body, header (logo, menu, login button) and footer.
+   Used by every page that shows the site header and footer. */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+}
+
+/* The navigation bar at the top of every page (built by headerHtml() in common.js).
+   It stays at the top of the screen while the page scrolls. */
+.main-header {
+    background-color:#f4f7fb ;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 900; /* above the page, below the pop-up windows (1000) */
+    border-bottom: 1px solid #e1e8f3;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    box-sizing: border-box;
+    direction: rtl;
+}
+
+.logo a {
+    display: flex;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #54D2CA;
+}
+
+.logo-text{
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+
+
+}
+
+
+.logo-text h2 {
+    color: #0c59b1;
+    margin: 0;
+}
+
+.logo-text p {
+    color: #777;
+    margin: 5px 0 0;
+    font-size: 13px;
+}
+
+
+
+
+/* The menu links. (Only inside .main-header, so the dashboards' side menus are not changed.)
+   "nav > ul" is the top row only, not the list inside a drop-down menu. */
+.main-header nav > ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+}
+
+.main-header nav a,
+.nav-drop-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    font-family: inherit;
+    padding: 10px 14px;
+    border: none;
+    background: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-header nav a:hover,
+.nav-drop-btn:hover {
+    color: #0c59b1;
+    background-color: #99C1DC;
+}
+
+/* The link of the page that is open now */
+.main-header nav a.active,
+.nav-drop.active > .nav-drop-btn {
+    color: #0c59b1;
+    background-color: #C7E5F4;
+    font-weight: bold;
+}
+
+/* ----- Drop-down menus (services, staff) ----- */
+.nav-drop {
+    position: relative;
+}
+
+.nav-drop-btn i {
+    font-size: 11px;
+    margin-right: 4px;
+}
+
+/* The list under the button. It opens when the mouse is on it, or when it is tapped (focus). */
+.nav-drop-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 210px;
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    background-color: white;
+    border: 1px solid #e1e8f3;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    z-index: 950;
+}
+
+.nav-drop:hover .nav-drop-menu,
+.nav-drop:focus-within .nav-drop-menu {
+    display: block;
+}
+
+.main-header .nav-drop-menu a,
+.nav-drop-menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #174477;
+    font-size: 14px;
+    font-family: inherit;
+    text-align: right;
+    white-space: nowrap;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.main-header .nav-drop-menu a:hover,
+.nav-drop-menu button:hover {
+    background-color: #eef3fc;
+    color: #0c59b1;
+}
+
+.nav-drop-menu i {
+    width: 18px;
+    text-align: center;
+    color: #54a9c9;
+}
+
+/* The staff menu opens toward the page, not outside the screen */
+.auth-area .nav-drop-menu {
+    right: auto;
+    left: 0;
+}
+
+/* ----- Login area (left side of the bar) ----- */
+.auth-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.auth-name {
+    color: #174477;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* The staff login is a small link next to the merchant login button (they are separate logins) */
+.staff-login-link {
+    color: #777;
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.staff-login-link:hover {
+    color: #0c59b1;
+}
+
+.Login_btn{
+    background-color: #FF785B
+;
+    border-radius: 15px;
+    padding: 10px 15px;
+    color: white;
+    border: none;
+    font-size: 15px;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.Login_btn:hover{
+    background-color:#FFA591
+;
+}
+
+/* ----- Small screens: logo, menu and login one under the other ----- */
+@media (max-width: 1000px) {
+    .main-header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 15px;
+        position: static; /* a tall bar should not cover the page on a phone */
+    }
+
+    .main-header nav > ul {
+        justify-content: center;
+    }
+}
+
+
+
+/* Footer Section */
+.footer {
+    background-color: #174477;
+    color: white;
+    padding: 45px 5% 0;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    padding-bottom: 35px;
+}
+
+.footer-column {
+    flex: 1;
+    text-align: right;
+}
+
+.footer-column h3 {
+    color: white;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.footer-column p {
+    color: #d5e1ef;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 12px;
+}
+
+/* Footer Logo */
+.footer-logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 50%;
+    background-color: white;
+    padding: 5px;
+}
+
+.footer-logo h3 {
+    margin: 12px 0 5px;
+}
+
+.footer-logo p {
+    direction: ltr;
+    text-align: right;
+}
+
+/* Contact Icons */
+.footer-column > p i {
+    margin-left: 8px;
+    color: #b8d2ef;
+}
+
+/* Important Links */
+.footer-column > a {
+    display: block;
+    color: #d5e1ef;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.footer-column > a:hover {
+    color: white;
+    transform: translateX(-5px);
+}
+
+/* Social Media */
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.social-links a {
+    width: 38px;
+    height: 38px;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    background-color: white;
+    color: #174477;
+    transform: translateY(-4px);
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    padding: 18px 0;
+}
+
+.footer-bottom p {
+    color: #d5e1ef;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+
+/* Map */
+.footer-map {
+    width: 100%;
+    max-width: 350px;
+}
+
+.footer-map h3 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.footer-map iframe {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.direction-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.direction-link:hover {
+    color: #20b8b0;
+}
+

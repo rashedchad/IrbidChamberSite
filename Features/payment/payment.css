@@ -1,0 +1,448 @@
+/* Payment portal (payment.html). The navigation bar styles are in /shared/site.css. */
+
+.payment-page {
+    max-width: 760px;
+    margin: 35px auto 60px;
+    padding: 0 20px;
+}
+
+/* ===== Page title ===== */
+.payment-header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.payment-header-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #174477;
+    color: #C7E5F4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.payment-header h1 {
+    color: #174477;
+    font-size: 28px;
+    margin: 0 0 10px;
+}
+
+.payment-header p {
+    color: #777;
+    margin: 0;
+}
+
+/* ===== "This is a simulation" banner ===== */
+.demo-banner {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: #fff8e8;
+    border: 1px solid #f1dca8;
+    color: #8a6418;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.demo-banner i {
+    margin-top: 4px;
+}
+
+/* ===== Cards (steps) ===== */
+.payment-card {
+    background: white;
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.06);
+}
+
+.payment-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #174477;
+    font-size: 19px;
+    margin: 0 0 20px;
+}
+
+.step {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #0c59b1;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+}
+
+/* ===== Step 1: tabs (generate a bill / I have a bill number) ===== */
+.payment-tabs {
+    display: flex;
+    background: #eef3fc;
+    border-radius: 10px;
+    padding: 5px;
+    margin-bottom: 18px;
+}
+
+.payment-tab {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    color: #174477;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.payment-tab.active {
+    background: white;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Shown when a new bill was just generated */
+.new-bill-note {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #dff7f4;
+    color: #12756f;
+    font-size: 14px;
+}
+
+.new-bill-note i {
+    margin-left: 6px;
+}
+
+/* ===== Fees table ===== */
+.fees-card h2 i {
+    color: #54a9c9;
+}
+
+.fees-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+}
+
+.fees-table th,
+.fees-table td {
+    padding: 12px;
+    text-align: right;
+    border-bottom: 1px solid #e1e8f3;
+    font-size: 14px;
+}
+
+.fees-table th {
+    background: #f4f7fb;
+    color: #174477;
+}
+
+.fees-table td:last-child {
+    color: #174477;
+    font-weight: bold;
+}
+
+.fees-card a {
+    color: #0c59b1;
+}
+
+/* ===== Step 1: inquiry ===== */
+.inquiry-form label {
+    display: block;
+    color: #174477;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.inquiry-row {
+    display: flex;
+    gap: 10px;
+}
+
+.inquiry-row input {
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #d5dee8;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    direction: ltr;
+    text-align: left;
+    outline: none;
+}
+
+.inquiry-row input:focus {
+    border-color: #54D2CA;
+}
+
+.inquiry-row button {
+    padding: 0 22px;
+    background: #0c59b1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.inquiry-row button:hover {
+    background: #174477;
+}
+
+.inquiry-help {
+    color: #888;
+    font-size: 13px;
+    margin: 10px 0 0;
+}
+
+.payment-error {
+    display: none;
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #ffe5e0;
+    color: #a33a24;
+    font-size: 14px;
+}
+
+/* ===== Step 2: the bill ===== */
+.bill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.bill-grid div {
+    background: #f4f7fb;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.bill-grid .wide {
+    grid-column: 1 / -1;
+}
+
+.bill-grid span {
+    color: #7890ad;
+    font-size: 12px;
+}
+
+.bill-grid strong {
+    color: #174477;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.bill-amount {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 0;
+    padding: 16px 18px;
+    border-radius: 10px;
+    background: #174477;
+    color: white;
+}
+
+.bill-amount strong {
+    font-size: 26px;
+    color: #e7f3fa;
+}
+
+.pay-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #FF785B;
+    color: white;
+    font-size: 17px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pay-btn:hover {
+    background: #e8603f;
+}
+
+.pay-btn:disabled {
+    background: #bbb;
+    cursor: not-allowed;
+}
+
+/* ===== Receipt (paid bill) ===== */
+.receipt {
+    border: 2px dashed #8fd3b0;
+    background: #f1fbf5;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.receipt-title {
+    color: #12754a;
+    font-weight: bold;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.receipt-title i {
+    margin-left: 6px;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid #d5efdf;
+    font-size: 14px;
+}
+
+.receipt-row span {
+    color: #4d7a60;
+}
+
+.receipt-row strong {
+    color: #174477;
+    direction: ltr;
+}
+
+.print-btn {
+    margin-top: 16px;
+    padding: 10px 18px;
+    border: 1px solid #12754a;
+    border-radius: 8px;
+    background: white;
+    color: #12754a;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.print-btn:hover {
+    background: #12754a;
+    color: white;
+}
+
+/* ===== How the real payment works ===== */
+.how-to h2 i {
+    color: #54a9c9;
+}
+
+.how-to ol {
+    margin: 0;
+    padding-right: 20px;
+    color: #555;
+    line-height: 2;
+    font-size: 14px;
+}
+
+/* ===== Confirm window ===== */
+.confirm-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 35, 55, 0.6);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.confirm-box {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.confirm-box h3 {
+    color: #174477;
+    margin: 0 0 14px;
+}
+
+.confirm-box p {
+    color: #555;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.confirm-note {
+    color: #8a6418 !important;
+    font-size: 13px;
+    margin-top: 6px !important;
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.confirm-actions .pay-btn {
+    font-size: 15px;
+}
+
+.cancel-btn {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #edf0f4;
+    color: #526170;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ===== Small screens ===== */
+@media (max-width: 550px) {
+    .bill-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .inquiry-row {
+        flex-direction: column;
+    }
+
+    .inquiry-row button {
+        padding: 12px;
+    }
+}
+
+/* ===== Printing the receipt: hide everything except the bill ===== */
+@media print {
+    #site-header,
+    .demo-banner,
+    .payment-card:not(#billSection),
+    .new-bill-note,
+    .print-btn,
+    .confirm-modal {
+        display: none !important;
+    }
+
+    .payment-card {
+        box-shadow: none;
+    }
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>الدفع الإلكتروني - غرفة تجارة إربد</title>
+
+    <!-- شريط التنقل المشترك -->
+    <link rel="stylesheet" href="/shared/site.css">
+    <link rel="stylesheet" href="payment.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- شريط التنقل (نفسه في كل الصفحات) -->
+    <div id="site-header"></div>
+
+    <main class="payment-page">
+
+        <!-- عنوان الصفحة -->
+        <section class="payment-header">
+            <div class="payment-header-icon">
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+            </div>
+            <h1>الدفع الإلكتروني</h1>
+            <p>ادفع فواتير غرفة تجارة إربد عبر نظام إي فواتيركم (eFAWATEERcom)</p>
+        </section>
+
+        <!-- تنبيه: محاكاة -->
+        <div class="demo-banner">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>
+                هذه بوابة <strong>محاكاة</strong> لأغراض مشروع التخرج: لا يتم طلب بيانات بطاقة أو حساب بنكي،
+                ولا يتم خصم أي مبلغ. الدفع الحقيقي يتم من تطبيق البنك عبر إي فواتيركم.
+            </span>
+        </div>
+
+        <!-- الخطوة 1: إصدار الفاتورة أو الاستعلام عنها -->
+        <section class="payment-card">
+
+            <h2><span class="step">1</span> الحصول على الفاتورة</h2>
+
+            <!-- التبديل بين: إصدار فاتورة برقم الطلب / الاستعلام برقم الفاتورة -->
+            <div class="payment-tabs">
+                <button type="button" class="payment-tab active" id="tabGenerate">
+                    <i class="fa-solid fa-file-circle-plus"></i> إصدار فاتورة
+                </button>
+                <button type="button" class="payment-tab" id="tabInquiry">
+                    <i class="fa-solid fa-magnifying-glass"></i> لدي رقم فاتورة
+                </button>
+            </div>
+
+            <!-- إصدار فاتورة: برقم الطلب المقبول -->
+            <form id="generateForm" class="inquiry-form">
+                <label for="requestNumber">الرقم المرجعي للطلب</label>
+                <div class="inquiry-row">
+                    <input type="text" id="requestNumber" placeholder="مثال: R-2026-0001" maxlength="30" required>
+                    <button type="submit">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        إصدار الفاتورة
+                    </button>
+                </div>
+                <p class="inquiry-help">
+                    أدخل رقم طلبك بعد قبوله من الموظف المختص، وسيظهر لك رقم الفاتورة والمبلغ المطلوب دفعه.
+                </p>
+            </form>
+
+            <!-- الاستعلام: برقم الفاتورة -->
+            <form id="inquiryForm" class="inquiry-form" style="display: none;">
+                <label for="billNumber">رقم الفاتورة</label>
+                <div class="inquiry-row">
+                    <input type="text" id="billNumber" placeholder="مثال: 2026000001" inputmode="numeric" maxlength="20" required>
+                    <button type="submit">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        استعلام
+                    </button>
+                </div>
+                <p class="inquiry-help">
+                    تجد رقم الفاتورة في صفحة متابعة الطلب أو في حسابك.
+                </p>
+            </form>
+
+            <div id="inquiryError" class="payment-error"></div>
+
+        </section>
+
+        <!-- جدول الرسوم: كم يدفع التاجر لكل خدمة -->
+        <section class="payment-card fees-card">
+            <h2><i class="fa-solid fa-list-ol"></i> جدول الرسوم</h2>
+            <table class="fees-table">
+                <thead>
+                    <tr>
+                        <th>الخدمة</th>
+                        <th>المبلغ</th>
+                    </tr>
+                </thead>
+                <tbody id="feesBody">
+                    <!-- من الخادم (BillHelper.cs) -->
+                </tbody>
+            </table>
+            <p class="inquiry-help">
+                رسوم الدورات التدريبية حسب كل دورة، وتجدها في صفحة
+                <a href="/academy/academy.html">أكاديمية التدريب</a>. تصدر فاتورة الدورة عند قبول التسجيل.
+            </p>
+        </section>
+
+        <!-- الخطوة 2: تفاصيل الفاتورة والدفع (تظهر بعد الاستعلام) -->
+        <section class="payment-card" id="billSection" style="display: none;">
+
+            <h2><span class="step">2</span> تفاصيل الفاتورة</h2>
+
+            <!-- رسالة تظهر عند إصدار فاتورة جديدة -->
+            <div id="newBillNote" class="new-bill-note" style="display: none;">
+                <i class="fa-solid fa-circle-check"></i>
+                تم إصدار الفاتورة. احتفظ برقم الفاتورة للدفع أو للاستعلام لاحقاً.
+            </div>
+
+            <div class="bill-grid">
+                <div><span>المفوتر</span><strong id="billBiller">-</strong></div>
+                <div><span>رقم الفاتورة</span><strong id="billNumberText">-</strong></div>
+                <div class="wide"><span>البيان</span><strong id="billDescription">-</strong></div>
+                <div><span>تاريخ الإصدار</span><strong id="billCreated">-</strong></div>
+                <div><span>آخر موعد للدفع</span><strong id="billDue">-</strong></div>
+            </div>
+
+            <div class="bill-amount">
+                <span>المبلغ المستحق</span>
+                <strong><span id="billAmount">0</span> د.أ</strong>
+            </div>
+
+            <!-- فاتورة غير مدفوعة: زر الدفع -->
+            <div id="payArea">
+                <button type="button" id="payBtn" class="pay-btn">
+                    <i class="fa-solid fa-credit-card"></i>
+                    ادفع الآن
+                </button>
+            </div>
+
+            <!-- فاتورة مدفوعة: الإيصال -->
+            <div id="receiptArea" class="receipt" style="display: none;">
+                <div class="receipt-title">
+                    <i class="fa-solid fa-circle-check"></i>
+                    تم دفع الفاتورة بنجاح
+                </div>
+                <div class="receipt-row"><span>رقم مرجع الدفع</span><strong id="receiptReference">-</strong></div>
+                <div class="receipt-row"><span>تاريخ الدفع</span><strong id="receiptDate">-</strong></div>
+                <div class="receipt-row"><span>المبلغ المدفوع</span><strong><span id="receiptAmount">0</span> د.أ</strong></div>
+
+                <button type="button" class="print-btn" onclick="window.print()">
+                    <i class="fa-solid fa-print"></i>
+                    طباعة الإيصال
+                </button>
+            </div>
+
+        </section>
+
+        <!-- كيف يتم الدفع الحقيقي عبر إي فواتيركم -->
+        <section class="payment-card how-to">
+            <h2><i class="fa-solid fa-mobile-screen-button"></i> الدفع الحقيقي عبر إي فواتيركم</h2>
+            <ol>
+                <li>افتح تطبيق البنك أو المحفظة الإلكترونية واختر خدمة إي فواتيركم.</li>
+                <li>اختر فئة المفوتر ثم <strong>غرفة تجارة إربد</strong>.</li>
+                <li>أدخل <strong>رقم الفاتورة</strong> الظاهر أعلاه، وتأكد من المبلغ.</li>
+                <li>أكمل الدفع، وستصل إشعارية الدفع إلى الغرفة وتتحدث حالة الفاتورة تلقائياً.</li>
+            </ol>
+        </section>
+
+    </main>
+
+    <!-- نافذة تأكيد الدفع -->
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <h3>تأكيد الدفع</h3>
+            <p>
+                هل تريد دفع مبلغ <strong><span id="confirmAmount">0</span> د.أ</strong>
+                للفاتورة رقم <strong id="confirmNumber">-</strong>؟
+            </p>
+            <p class="confirm-note">(محاكاة: لن يتم خصم أي مبلغ)</p>
+            <div class="confirm-actions">
+                <button type="button" id="cancelPayBtn" class="cancel-btn">إلغاء</button>
+                <button type="button" id="confirmPayBtn" class="pay-btn">تأكيد الدفع</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/shared/common.js"></script>
+    <script src="payment.js"></script>
+
+</body>
+
+</html>

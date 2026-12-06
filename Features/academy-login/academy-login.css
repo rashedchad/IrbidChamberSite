@@ -1,0 +1,170 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+
+/* خلفية الصفحة */
+.login-container {
+    min-height: calc(100vh - 100px); /* the screen minus the navigation bar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* صندوق تسجيل الدخول */
+.login-box {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+/* أيقونة الموظف */
+.login-icon {
+    width: 75px;
+    height: 75px;
+    background: #102c46;
+    color: #e7c66e;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    margin: 0 auto 20px;
+}
+
+/* العناوين */
+.login-box h1 {
+    color: #102c46;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.login-box p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* الحقول */
+#employeeLoginForm {
+    text-align: right;
+}
+
+#employeeLoginForm label {
+    display: block;
+    color: #102c46;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+.login-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 0 13px;
+    color: #c49a45;
+}
+
+.login-input:focus-within {
+    border-color: #c49a45;
+}
+
+.login-input input {
+    width: 100%;
+    padding: 14px 0;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+/* زر الدخول */
+#employeeLoginForm button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 28px;
+    background: #102c46;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#employeeLoginForm button:hover {
+    background: #c49a45;
+}
+
+/* إجبار زر تسجيل الدخول على الظهور بسطر مستقل أسفل كلمة المرور */
+.login-btn {
+    display: block;
+    width: 100%;
+    flex: 0 0 100%;
+    clear: both;
+    margin-top: 20px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+
+/* ===== Added when the page was connected to the backend ===== */
+
+/* The eye icon that shows / hides the password */
+.toggle-password {
+    cursor: pointer;
+}
+
+/* Error message under the form (wrong email or password) */
+.login-error {
+    display: none;
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #fce6e6;
+    color: #bd4242;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Demo account hint */
+.login-hint {
+    margin-top: 22px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f7f8fa;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.8;
+    direction: ltr;
+}
+
+.login-back {
+    display: inline-block;
+    margin-top: 18px;
+    color: #102c46;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.login-back:hover {
+    color: #c49a45;
+}

@@ -1,0 +1,345 @@
+/* Academy page (academy.html): courses search, course cards and the registration window. */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+}
+
+/* Academy Hero (academy.html) */
+
+.academy-hero {
+    padding: 60px 8%;
+    background: #f7f8fa;
+}
+
+.academy-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.academy-heading span {
+    color: #c49a45;
+    font-weight: bold;
+}
+
+.academy-heading h1 {
+    color: #102c46;
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.academy-heading p {
+    color: #666;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.academy-offer {
+    background: linear-gradient(120deg, #102c46, #1c5269);
+    color: white;
+    border-radius: 15px;
+    padding: 30px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.offer-label {
+    background: #d8b45d;
+    color: #102c46;
+    padding: 7px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.offer-content h2 {
+    color: #e7c66e;
+    font-size: 36px;
+    margin: 20px 0 5px;
+}
+
+.offer-content p {
+    font-size: 20px;
+}
+
+.offer-content h3 {
+    font-size: 17px;
+    margin-top: 15px;
+}
+
+.offer-icon {
+    font-size: 75px;
+    color: #e7c66e;
+}
+
+
+/* Courses Search */
+
+.courses-search {
+    padding: 45px 8%;
+    background: white;
+}
+
+.courses-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.courses-title h2 {
+    color: #102c46;
+    font-size: 28px;
+}
+
+.courses-title p {
+    color: #777;
+    margin-top: 10px;
+}
+
+.search-box {
+    max-width: 600px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    color: #c49a45;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.course-categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.category-btn {
+    padding: 11px 20px;
+    border: 1px solid #ddd;
+    background: white;
+    color: #102c46;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: #102c46;
+    color: white;
+    border-color: #102c46;
+}
+
+
+/* Courses Cards */
+
+.courses-section {
+    padding: 30px 8% 60px;
+    background: #f7f8fa;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.course-card {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+.course-icon {
+    width: 55px;
+    height: 55px;
+    background: #eef3f7;
+    color: #c49a45;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.course-card h3 {
+    color: #102c46;
+    margin-bottom: 18px;
+    font-size: 19px;
+}
+
+.course-card p {
+    color: #666;
+    font-size: 14px;
+    margin: 12px 0;
+    line-height: 1.7;
+}
+
+.course-card p i {
+    color: #c49a45;
+    margin-left: 6px;
+}
+
+.course-details {
+    width: 100%;
+    padding: 11px;
+    margin-top: 12px;
+    background: #102c46;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.course-details:hover {
+    background: #c49a45;
+}
+
+/* A full course: the button is grey and cannot be pressed */
+.course-details:disabled {
+    background: #bbb;
+    cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+    .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.no-courses {
+    display: none;
+    text-align: center;
+    color: #777;
+    padding: 30px;
+    font-size: 17px;
+}
+
+
+/* Course registration window */
+.register-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.register-box {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    padding: 35px;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.register-box h2 {
+    color: #102c46;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.register-box > p {
+    color: #777;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    left: 15px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #777;
+    cursor: pointer;
+}
+
+#registerForm label {
+    display: block;
+    color: #102c46;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+#registerForm input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#registerForm input:focus {
+    border-color: #c49a45;
+}
+
+#registerForm button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    background: #102c46;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#registerForm button:hover {
+    background: #c49a45;
+}
+
+/* Link back to the home page on the academy page */
+.academy-back {
+    display: inline-block;
+    margin: 20px 8% 0;
+    color: #102c46;
+    text-decoration: none;
+    font-weight: bold;
+}

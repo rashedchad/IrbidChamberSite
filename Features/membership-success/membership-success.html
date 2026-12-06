@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تأكيد طلب العضوية - غرفة تجارة إربد</title>
+
+    <!-- ربط ملف تنسيق صفحة التأكيد -->
+    <!-- شريط التنقل المشترك -->
+    <link rel="stylesheet" href="/shared/site.css">
+    <link rel="stylesheet" href="membership-success.css">
+
+    <!-- مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- شريط التنقل (نفسه في كل الصفحات) -->
+    <div id="site-header"></div>
+
+    <!-- الحاوية الرئيسية -->
+    <main class="success-container">
+
+        <!-- بطاقة تأكيد الطلب -->
+        <div class="success-card">
+
+            <!-- أيقونة نجاح الإرسال -->
+            <div class="success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <!-- رسالة النجاح -->
+            <h1>تم استلام طلبك بنجاح!</h1>
+
+            <p class="success-message">
+                نشكرك على تقديم طلب تسجيل العضوية في غرفة تجارة إربد.
+                سيتم مراجعة طلبك من قبل الموظف المختص.
+            </p>
+
+            <!-- معلومات الطلب (تملأ من رد الخادم) -->
+            <div class="request-info">
+
+                <!-- رقم الطلب مع زر النسخ -->
+                <div class="info-row">
+                    <span>رقم الطلب:</span>
+                    <div class="request-number-box">
+                        <strong id="requestNumber">---</strong>
+                        <button type="button" id="copyRequestNumber" class="copy-request-btn">
+                            <i class="fa-regular fa-copy"></i>
+                            نسخ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- اسم مقدم الطلب -->
+                <div class="info-row">
+                    <span>اسم مقدم الطلب:</span>
+                    <strong id="confirmedOwner">---</strong>
+                </div>
+
+                <!-- اسم المنشأة -->
+                <div class="info-row">
+                    <span>اسم المنشأة:</span>
+                    <strong id="confirmedBusiness">---</strong>
+                </div>
+
+                <!-- حالة الطلب -->
+                <div class="info-row">
+                    <span>حالة الطلب:</span>
+                    <strong class="new-status">قيد المراجعة</strong>
+                </div>
+
+                <!-- تاريخ تقديم الطلب -->
+                <div class="info-row">
+                    <span>تاريخ تقديم الطلب:</span>
+                    <strong id="requestDate">---</strong>
+                </div>
+
+            </div>
+
+            <!-- تنبيه التاجر للاحتفاظ برقم الطلب -->
+            <div class="reference-notice">
+                <i class="fa-solid fa-circle-info"></i>
+                <p>
+                    يرجى الاحتفاظ برقم الطلب المرجعي،
+                    لاستخدامه عند الاستفسار عن حالة طلب العضوية.
+                </p>
+            </div>
+
+            <!-- توضيح حالة الطلب -->
+            <div class="waiting-message">
+                <i class="fa-solid fa-clock"></i>
+                طلبك بانتظار مراجعة الموظف المختص.
+            </div>
+
+            <!-- العودة إلى الصفحة الرئيسية / متابعة الطلب -->
+            <a href="/home/home.html" class="home-btn">
+                <i class="fa-solid fa-house"></i>
+                العودة إلى الرئيسية
+            </a>
+            <a href="/membership-track/membership-track.html" id="trackLink" class="track-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                متابعة الطلب
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- ملف JavaScript -->
+    <script src="/shared/common.js"></script>
+    <script src="membership-success.js"></script>
+
+</body>
+
+</html>

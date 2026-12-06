@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>إدارة الدورات</title>
+
+    <!-- شريط التنقل المشترك -->
+    <link rel="stylesheet" href="/shared/site.css">
+    <link rel="stylesheet" href="academy-courses.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- شريط التنقل (نفسه في كل الصفحات) -->
+    <div id="site-header"></div>
+
+    <!-- يظهر إذا لم يكن الزائر موظفاً مسجلاً للدخول -->
+    <div class="access-denied" id="accessDenied"></div>
+
+    <div class="courses-page" id="coursesPage" style="display: none;">
+
+        <a href="/academy-dashboard/academy-dashboard.html" class="back-link">
+            <i class="fa-solid fa-arrow-right"></i>
+            العودة إلى لوحة التحكم
+        </a>
+
+        <h1>إدارة الدورات التدريبية</h1>
+        <p>إضافة ومتابعة الدورات التدريبية في مركز التدريب والتطوير</p>
+
+        <div class="course-count-card">
+            <i class="fa-solid fa-book-open"></i>
+
+            <div>
+                <h3>إجمالي الدورات</h3>
+                <p id="courseCount">0</p>
+            </div>
+        </div>
+
+        <div class="courses-header">
+            <h2>الدورات التدريبية</h2>
+
+            <div class="course-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="courseAdminSearch" placeholder="ابحث عن دورة...">
+            </div>
+
+            <button id="addCourseBtn">
+                <i class="fa-solid fa-plus"></i>
+                إضافة دورة جديدة
+            </button>
+        </div>
+
+        <div class="courses-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم</th>
+                        <th>اسم الدورة</th>
+                        <th>الأيام</th>
+                        <th>الوقت</th>
+                        <th>الرسوم (دينار)</th>
+                        <th>المقاعد المحجوزة</th>
+                        <th>تاريخ البدء</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+
+                <!-- الصفوف تأتي من قاعدة البيانات (academy-courses.js) -->
+                <tbody id="coursesTableBody"></tbody>
+            </table>
+
+            <!-- رسالة تظهر إذا لم يجد البحث أي دورة -->
+            <p id="noCoursesMessage" style="display: none; text-align: center; padding: 20px; color: #777;">
+                لا توجد دورات مطابقة لعملية البحث
+            </p>
+        </div>
+
+        <!-- نافذة إضافة / تعديل دورة -->
+        <div class="course-modal" id="courseModal">
+
+            <div class="course-modal-box">
+
+                <button class="close-course-modal" id="closeCourseModal">
+                    &times;
+                </button>
+
+                <h2 id="courseModalTitle">إضافة دورة جديدة</h2>
+                <p>أدخل بيانات الدورة التدريبية</p>
+
+                <form id="courseForm">
+
+                    <label for="courseName">اسم الدورة</label>
+                    <input type="text" id="courseName" placeholder="مثلاً: تطوير المواقع" maxlength="200" required>
+
+                    <label for="courseCategory">تصنيف الدورة</label>
+                    <select id="courseCategory" required>
+                        <option value="technology">الدورات التقنية</option>
+                        <option value="business">الدورات الإدارية والمالية</option>
+                        <option value="language">اللغات</option>
+                        <option value="marketing">التسويق</option>
+                    </select>
+
+                    <label for="courseDays">أيام الدورة</label>
+                    <input type="text" id="courseDays" placeholder="مثلاً: الأحد والثلاثاء" maxlength="100" required>
+
+                    <label for="courseTime">وقت الدورة</label>
+                    <input type="text" id="courseTime" placeholder="مثلاً: 10:00 - 12:00" maxlength="100" required>
+
+                    <div class="form-pair">
+                        <div>
+                            <!-- رسوم الدورة بالدينار الأردني -->
+                            <label for="courseFees">رسوم الدورة (دينار)</label>
+                            <input type="number" id="courseFees" placeholder="مثلاً: 50" min="0" max="10000" step="0.01" required>
+                        </div>
+                        <div>
+                            <!-- عدد المقاعد: لا يمكن التسجيل بعد امتلاء المقاعد -->
+                            <label for="courseSeats">عدد المقاعد</label>
+                            <input type="number" id="courseSeats" placeholder="مثلاً: 20" min="1" max="500" step="1" required>
+                        </div>
+                    </div>
+
+                    <label for="courseStartDate">تاريخ بدء الدورة</label>
+                    <input type="date" id="courseStartDate" required>
+
+                    <label for="courseDescription">وصف مختصر (اختياري)</label>
+                    <textarea id="courseDescription" rows="3" maxlength="1000"></textarea>
+
+                    <button type="submit" id="saveCourseBtn">إضافة الدورة</button>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/shared/common.js"></script>
+    <script src="academy-courses.js"></script>
+
+</body>
+
+</html>
