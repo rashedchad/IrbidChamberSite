@@ -1,15 +1,15 @@
 # موقع غرفة تجارة إربد (مشروع تخرج)
 
-Backend: ASP.NET Core (.NET 10) + SQL Server LocalDB. The pages are served by the same program, so one command runs everything.
+Backend: ASP.NET Core (.NET 10) + SQL Server (the local default instance, `localhost`). The pages are served by the same program, so one command runs everything.
 
 ## How to run
-1. Make sure LocalDB is running: `sqllocaldb start MSSQLLocalDB`
+1. Make sure the SQL Server service (MSSQLSERVER) is running, with TCP/IP enabled on port 1433. The same database can be opened in DBeaver: host `localhost`, port `1433`, Windows Authentication, "Trust Server Certificate" ticked.
 2. Open a terminal inside this folder.
 3. Run: `dotnet run -p:UseAppHost=false`
 4. Open http://localhost:5223 (it opens the home page, /home/home.html)
 
-The database `IrbidChamberDemoDb` is created and filled with fake data on the first run. To start from fresh data, drop that database in LocalDB and run again:
-`sqlcmd -S "(localdb)\MSSQLLocalDB" -Q "DROP DATABASE IrbidChamberDemoDb"`
+The database `IrbidChamberDemoDb` is created and filled with fake data on the first run. To start from fresh data, drop that database and run again:
+`sqlcmd -S localhost -E -C -Q "DROP DATABASE IrbidChamberDemoDb"`
 (Drop it once after this restructure too: the appointments table and the member accounts were removed. `EnsureCreated()` does not change an existing database.)
 
 ## Demo accounts

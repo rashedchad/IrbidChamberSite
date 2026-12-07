@@ -7,7 +7,7 @@ using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1) Database: SQL Server (LocalDB). The connection string is in appsettings.json.
+// 1) Database: the local SQL Server instance (localhost). The connection string is in appsettings.json.
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
