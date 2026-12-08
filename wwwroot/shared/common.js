@@ -205,13 +205,18 @@ function headerHtml() {
     return `
     <header class="main-header">
         <div class="logo">
-            <a href="/home/home.html"><img src="/images/logo.jpeg" alt="شعار غرفة تجارة اربد"></a>
-            <div class="logo-text">
-                <h2>غرفة تجارة إربد</h2>
-                <p>Irbid Chamber Of Commerce</p>
-            </div>
+            <a href="/home/home.html">
+                <img src="/images/logo.jpeg" alt="شعار غرفة تجارة إربد">
+                <div class="logo-text">
+                    <h2>غرفة تجارة إربد</h2>
+                    <p>Irbid Chamber of Commerce</p>
+                </div>
+            </a>
         </div>
-        <nav>
+        <button type="button" class="menu-btn" id="menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="main-nav">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav id="main-nav" aria-label="القائمة الرئيسية">
             <ul>
                 <li><a href="/home/home.html">الرئيسية</a></li>
                 <li class="nav-drop">
@@ -250,13 +255,86 @@ function markActiveLinks(container) {
     });
 }
 
+// The footer at the bottom of every page. Each page has <div id="site-footer"></div> where it goes.
 function footerHtml() {
+    const year = new Date().getFullYear();
     return `
     <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column footer-logo">
+                <img src="/images/logo.jpeg" alt="شعار غرفة تجارة إربد">
+                <h3>غرفة تجارة إربد</h3>
+                <p class="footer-en">Irbid Chamber of Commerce</p>
+                <p>شريككم في تطوير الأعمال ودعم القطاع التجاري في إربد.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>الخدمات الإلكترونية</h3>
+                <a href="/membership/membership.html">تسجيل عضوية</a>
+                <a href="/renewal/renewal.html">تجديد عضوية</a>
+                <a href="/certificate/certificate.html">طلب شهادة</a>
+                <a href="/membership-track/membership-track.html">متابعة طلب</a>
+                <a href="/payment/payment.html">الدفع الإلكتروني</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>روابط مهمة</h3>
+                <a href="/home/home.html">الرئيسية</a>
+                <a href="/home/home.html#about">عن الغرفة</a>
+                <a href="/academy/academy.html">أكاديمية التدريب</a>
+                <a href="/news/news.html">الأخبار والإعلانات</a>
+                <a href="/account/account.html">حسابي</a>
+            </div>
+
+            <div class="footer-column footer-map" id="contact">
+                <h3>تواصل معنا</h3>
+                <p><i class="fa-solid fa-location-dot"></i> إربد - الأردن</p>
+                <iframe title="موقع غرفة تجارة إربد على الخريطة" loading="lazy"
+                    src="https://www.google.com/maps?q=GVV5%2BJQV%20Ratib%20Batayna%2C%20Irbid%2C%20Jordan&output=embed"></iframe>
+                <a class="direction-link" target="_blank" rel="noopener noreferrer"
+                   href="https://www.google.com/maps/dir/?api=1&destination=GVV5%2BJQV%20Ratib%20Batayna%2C%20Irbid%2C%20Jordan">
+                    <i class="fa-solid fa-location-arrow"></i> احصل على الاتجاهات
+                </a>
+            </div>
+        </div>
+
         <div class="footer-bottom">
-            <p>جميع الحقوق محفوظة © 2026 غرفة تجارة إربد — نموذج تجريبي لمشروع تخرج جامعي</p>
+            <p>جميع الحقوق محفوظة © ${year} غرفة تجارة إربد — نموذج تجريبي لمشروع تخرج جامعي</p>
         </div>
     </footer>`;
+}
+
+// On small screens the ☰ button opens and closes the menu.
+function setupMenuButton(header) {
+    const bar = header.querySelector(".main-header");
+    const button = document.getElementById("menu-btn");
+
+    button.addEventListener("click", () => {
+        const isOpen = bar.classList.toggle("menu-open");
+        button.setAttribute("aria-expanded", isOpen);
+        button.setAttribute("aria-label", isOpen ? "إغلاق القائمة" : "فتح القائمة");
+        button.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    // The bar gets a shadow when the page is scrolled down.
+    window.addEventListener("scroll", () => {
+        bar.classList.toggle("scrolled", window.scrollY > 10);
+    });
+}
+
+// A round button at the bottom of the screen that goes back to the top of the page.
+function addBackToTop() {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "to-top";
+    button.setAttribute("aria-label", "العودة إلى الأعلى");
+    button.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+    button.addEventListener("click", () => window.scrollTo({ top: 0 }));
+    document.body.appendChild(button);
+
+    window.addEventListener("scroll", () => {
+        button.classList.toggle("show", window.scrollY > 600);
+    });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -264,6 +342,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (header) {
         header.innerHTML = headerHtml();
         markActiveLinks(header);
+        setupMenuButton(header);
     }
 
     const footer = document.getElementById("site-footer");
@@ -271,5 +350,6 @@ document.addEventListener("DOMContentLoaded", () => {
         footer.innerHTML = footerHtml();
     }
 
+    addBackToTop();
     renderAuthArea();
 });

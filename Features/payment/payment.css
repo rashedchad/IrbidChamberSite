@@ -434,6 +434,8 @@
 /* ===== Printing the receipt: hide everything except the bill ===== */
 @media print {
     #site-header,
+    #site-footer,
+    .to-top,
     .demo-banner,
     .payment-card:not(#billSection),
     .new-bill-note,
