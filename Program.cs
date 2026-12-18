@@ -50,7 +50,14 @@ using (var scope = app.Services.CreateScope())
 //    - wwwroot: the shared files (shared/common.js, shared/site.css, shared/pages.css, images).
 //    - Features: one folder per page, with its html, css, js and C# controller.
 //      Only .html, .css and .js are sent to the browser, never the .cs files.
-app.UseStaticFiles();
+// The browser must check with the server before using a saved copy of a page, style or script,
+// so after an update it never mixes an old script with a new page.
+void NoOldCopies(StaticFileResponseContext context)
+{
+    context.Context.Response.Headers.CacheControl = "no-cache";
+}
+
+app.UseStaticFiles(new StaticFileOptions { OnPrepareResponse = NoOldCopies });
 
 var pageFileTypes = new FileExtensionContentTypeProvider();
 pageFileTypes.Mappings.Clear();
@@ -61,7 +68,8 @@ pageFileTypes.Mappings[".js"] = "text/javascript";
 app.UseStaticFiles(new StaticFileOptions
 {
     FileProvider = new PhysicalFileProvider(Path.Combine(app.Environment.ContentRootPath, "Features")),
-    ContentTypeProvider = pageFileTypes
+    ContentTypeProvider = pageFileTypes,
+    OnPrepareResponse = NoOldCopies
 });
 
 // The site address alone ("/") opens the home page.

@@ -2,13 +2,14 @@
 // and the academy courses, and runs the small extras (search, quick tracking, the hero video button, animations).
 
 document.addEventListener("DOMContentLoaded", () => {
+    // First, so the sections still appear even if something below fails.
+    setupReveal();
     loadStats();
     loadArticles();
     setupSearch();
     setupTracking();
     loadAcademy();
     setupVideo();
-    setupReveal();
 });
 
 // True when the visitor asked their device for less motion (we then skip animations and autoplay).
