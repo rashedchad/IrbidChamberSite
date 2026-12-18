@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irbid Chamber site — UI pages map</title>
+    <style>
+        /* A page that shows every screen of the site, with its files and edit notes. */
+        :root {
+            --navy: #174477; --blue: #0c59b1; --teal: #54D2CA; --coral: #FF785B;
+            --bg: #f4f7fb; --line: #e1e8f3; --muted: #6b7a90; --gold: #c49100;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: #24364d; }
+        a { color: var(--blue); }
+        code { background: #eef3fc; padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+        .ar { font-family: "Segoe UI", Tahoma, Arial, sans-serif; direction: rtl; unicode-bidi: isolate; }
+
+        .layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+
+        /* Left menu with every page */
+        .side { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--navy); color: #fff; padding: 24px 18px; }
+        .side h1 { font-size: 18px; margin: 0 0 4px; }
+        .side p { color: #b8cbe3; font-size: 13px; margin: 0 0 20px; }
+        .side h3 { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--teal); margin: 20px 0 8px; }
+        .side a { display: flex; gap: 8px; align-items: baseline; color: #dbe7f5; text-decoration: none; font-size: 14px; padding: 6px 8px; border-radius: 8px; }
+        .side a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+        .side a b { color: var(--teal); font-size: 12px; min-width: 20px; }
+
+        main { padding: 32px 40px 80px; max-width: 1250px; }
+        .intro { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; margin-bottom: 28px; }
+        .intro h2 { margin: 0 0 10px; color: var(--navy); }
+        .intro ol { margin: 0; padding-left: 20px; line-height: 1.9; }
+
+        /* The flow of a merchant through the site */
+        .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 4px; }
+        .flow span { background: #eef3fc; border: 1px solid var(--line); padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; color: var(--navy); }
+        .flow i { color: var(--muted); font-style: normal; }
+
+        .group-title { margin: 44px 0 14px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); padding-bottom: 8px; }
+
+        /* One card per page */
+        .page { background: #fff; border: 1px solid var(--line); border-radius: 18px; margin-bottom: 26px; overflow: hidden; scroll-margin-top: 20px; }
+        .page-head { display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+        .num { width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center; background: var(--navy); color: #fff; font-weight: 800; font-size: 17px; }
+        .page.staff .num { background: var(--gold); }
+        .page-head h2 { margin: 0; font-size: 20px; color: var(--navy); }
+        .page-head h2 .ar { font-weight: 600; color: var(--muted); font-size: 17px; margin-left: 8px; }
+        .page-head .url { margin-left: auto; font-size: 13px; }
+        .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 10px; margin-left: 8px; vertical-align: middle; }
+        .tag.guest { background: #e6f6ea; color: #2a9248; }
+        .tag.member { background: #e3eefb; color: var(--blue); }
+        .tag.staff { background: #fff7dc; color: var(--gold); }
+
+        .page-body { display: grid; grid-template-columns: 1fr 360px; }
+        .shots { padding: 20px; background: #eef2f8; display: flex; gap: 16px; align-items: flex-start; }
+        /* The picture sits in a window that scrolls, so a long page does not take the whole screen */
+        .frame { flex: 1; height: 560px; overflow-y: auto; border-radius: 10px; border: 1px solid #d3deec; background: #fff; box-shadow: 0 6px 18px rgba(23,68,119,0.08); }
+        .frame img { width: 100%; display: block; }
+        .frame.phone { flex: 0 0 170px; border-radius: 18px; border: 5px solid #24364d; }
+        .shot-label { font-size: 11px; color: var(--muted); text-align: center; margin-top: 6px; }
+        .shot-col { display: flex; flex-direction: column; }
+        .shot-col.wide { flex: 1; }
+
+        .info { padding: 20px 22px; font-size: 14px; line-height: 1.6; border-left: 1px solid var(--line); }
+        .info h4 { margin: 0 0 6px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+        .info ul { margin: 0 0 18px; padding-left: 18px; }
+        .info li { margin-bottom: 3px; }
+        .files code { display: inline-block; margin: 2px 0; }
+        .notes li::marker { color: var(--coral); }
+        .notes { background: #fff8f5; border: 1px dashed #ffc7b8; border-radius: 10px; padding: 10px 12px 10px 28px; margin: 0; }
+
+        @media (max-width: 1100px) {
+            .layout { grid-template-columns: 1fr; }
+            .side { position: static; height: auto; }
+            .page-body { grid-template-columns: 1fr; }
+            .info { border-left: none; border-top: 1px solid var(--line); }
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <nav class="side">
+        <h1>UI pages map</h1>
+        <p>Irbid Chamber of Commerce site<br>branch <code style="background:rgba(255,255,255,.12);color:#fff">feature/site-redesign</code></p>
+
+        <a href="#shared"><b>★</b> Shared parts (header, footer, colors)</a>
+
+        <h3>Public pages</h3>
+        <a href="#p1"><b>1</b> Home</a>
+        <a href="#p2"><b>2</b> News list</a>
+        <a href="#p3"><b>3</b> Article</a>
+
+        <h3>E-services</h3>
+        <a href="#p4"><b>4</b> Membership form</a>
+        <a href="#p5"><b>5</b> Membership sent</a>
+        <a href="#p6"><b>6</b> Track a request</a>
+        <a href="#p7"><b>7</b> Renewal</a>
+        <a href="#p8"><b>8</b> Certificate</a>
+        <a href="#p9"><b>9</b> Payment portal</a>
+
+        <h3>Training</h3>
+        <a href="#p10"><b>10</b> Academy (courses)</a>
+
+        <h3>Accounts</h3>
+        <a href="#p11"><b>11</b> Merchant login / sign up</a>
+        <a href="#p12"><b>12</b> My account</a>
+        <a href="#p13"><b>13</b> Staff login</a>
+
+        <h3>Staff pages</h3>
+        <a href="#p14"><b>14</b> Requests dashboard</a>
+        <a href="#p15"><b>15</b> Course registrations</a>
+        <a href="#p16"><b>16</b> Manage courses</a>
+    </nav>
+
+    <main>
+        <section class="intro">
+            <h2>How to use this page</h2>
+            <ol>
+                <li>Every screen of the site is below, in the order a visitor meets it. Scroll inside a picture to see the whole page.</li>
+                <li>Each card lists the <b>sections from top to bottom</b> and the <b>files to edit</b>. Every page lives in <code>Features/&lt;page&gt;/</code> (html + css + js + C# controller).</li>
+                <li>The orange boxes are <b>things I noticed</b> that we may want to change. Tell me the page number and what you want, e.g. "page 9: make the bill look like a receipt".</li>
+            </ol>
+            <div class="flow">
+                <span>1 Home</span><i>→</i><span>4 Membership form</span><i>→</i><span>5 Sent</span><i>→</i>
+                <span>14 Staff reviews</span><i>→</i><span>6 Track</span><i>→</i><span>9 Pay</span><i>→</i><span>12 My account</span>
+            </div>
+        </section>
+
+        <!-- Shared parts -->
+        <section class="page" id="shared">
+            <div class="page-head">
+                <div class="num">★</div>
+                <h2>Shared parts <span class="ar">الهيدر والفوتر والألوان</span></h2>
+            </div>
+            <div class="info" style="border-left:none">
+                <h4>What is shared by every page</h4>
+                <ul>
+                    <li><b>Top bar</b> (logo, menu, login button, ☰ on phones) — built in <code>wwwroot/shared/common.js</code> → <code>headerHtml()</code>, styled in <code>wwwroot/shared/site.css</code>.</li>
+                    <li><b>Footer</b> (services, links, map) — <code>common.js</code> → <code>footerHtml()</code>, styled in <code>site.css</code>.</li>
+                    <li><b>Colors and font</b> — the <code>:root</code> block at the top of <code>site.css</code> (navy, blue, teal, coral) and the Cairo font. Change a color there and it changes everywhere that uses <code>var(--…)</code>.</li>
+                    <li><b>Simple forms and cards</b> (news, article, renewal, certificate) — <code>wwwroot/shared/pages.css</code>.</li>
+                </ul>
+                <h4>Noticed</h4>
+                <ul class="notes">
+                    <li>Many pages still have their own hard-coded colors in their own CSS (not the shared <code>var(--…)</code>), so a color change won't reach them yet.</li>
+                    <li>The footer has no phone, email or social links yet (waiting for the real ones).</li>
+                    <li>The map in the footer does not show in these screenshots (Google Maps blocks the screenshot browser); it shows in a normal browser.</li>
+                </ul>
+            </div>
+        </section>
+
+        <h2 class="group-title">Public pages</h2>
+
+        <section class="page" id="p1">
+            <div class="page-head">
+                <div class="num">1</div>
+                <h2>Home <span class="ar">الرئيسية</span> <span class="tag guest">everyone</span></h2>
+                <a class="url" href="http://localhost:5223/home/home.html" target="_blank">/home/home.html</a>
+            </div>
+            <div class="page-body">
+                <div class="shots">
+                    <div class="shot-col wide"><div class="frame"><a href="shots/01-home.jpg" target="_blank"><img src="shots/01-home.jpg" alt="Home page, desktop"></a></div><div class="shot-label">Desktop 1366px</div></div>
+                    <div class="shot-col"><div class="frame phone"><a href="shots/01-home-phone.jpg" target="_blank"><img src="shots/01-home-phone.jpg" alt="Home page, phone"></a></div><div class="shot-label">Phone 390px</div></div>
+                </div>
+                <div class="info">
+                    <h4>Sections, top to bottom</h4>
+                    <ul>
+                        <li>Hero: video background, welcome title, search box, "سجّل عضويتك الآن"</li>
+                        <li>Quick box "أين وصل طلبك؟" (tracking)</li>
+                        <li>Quick box "بوابة الدفع الإلكتروني" (bill / request number)</li>
+                        <li>Services: 4 wide cards</li>
+                        <li>"معاملتك من البيت": 3 steps</li>
+                        <li>About us: building photo + 3 points</li>
+                        <li>Statistics: 4 counters</li>
+                        <li>News + announcements: 2 moving strips</li>
+                        <li>Sign-up banner</li>
+                    </ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/home/home.html</code> <code>home.css</code> <code>home.js</code></li><li>Numbers: <code>HomeController.cs</code> (<code>/api/stats</code>)</li></ul>
+                    <h4>Noticed</h4>
+                    <ul class="notes">
+                        <li>Statistics count demo data (1 member, 4 companies) — small numbers look weak on a real site.</li>
+                        <li>The hero tag line "بيت التجار في شمال الأردن" is placeholder marketing text.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="p2">
+            <div class="page-head">
+                <div class="num">2</div>
+                <h2>News list <span class="ar">الأخبار والإعلانات</span> <span class="tag guest">everyone</span></h2>
+                <a class="url" href="http://localhost:5223/news/news.html" target="_blank">/news/news.html</a>
+            </div>
+            <div class="page-body">
+                <div class="shots"><div class="shot-col wide"><div class="frame"><a href="shots/02-news.jpg" target="_blank"><img src="shots/02-news.jpg" alt="News page"></a></div><div class="shot-label">Desktop</div></div></div>
+                <div class="info">
+                    <h4>Sections</h4>
+                    <ul><li>Title + search box</li><li>Filter tabs: الكل / الأخبار / الفعاليات / الإعلانات / العطاءات</li><li>List of cards (title, type, date, summary)</li></ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/news/news.html</code> <code>news.js</code> (no own CSS: uses <code>pages.css</code>)</li><li><code>NewsController.cs</code></li></ul>
+                    <h4>Noticed</h4>
+                    <ul class="notes">
+                        <li>Plain text list: no pictures, no date "calendar" like on the home page.</li>
+                        <li>Search box uses inline styles in the HTML.</li>
+                        <li>No paging if there are many news items.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="p3">
+            <div class="page-head">
+                <div class="num">3</div>
+                <h2>Article <span class="ar">خبر واحد</span> <span class="tag guest">everyone</span></h2>
+                <a class="url" href="http://localhost:5223/article/article.html?id=1" target="_blank">/article/article.html?id=…</a>
+            </div>
+            <div class="page-body">
+                <div class="shots"><div class="shot-col wide"><div class="frame"><a href="shots/03-article.jpg" target="_blank"><img src="shots/03-article.jpg" alt="Article page"></a></div><div class="shot-label">Desktop</div></div></div>
+                <div class="info">
+                    <h4>Sections</h4>
+                    <ul><li>Back link to all news</li><li>Title, type, date, text</li></ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/article/article.html</code> <code>article.js</code> <code>article.css</code> (almost empty)</li><li><code>ArticleController.cs</code></li></ul>
+                    <h4>Noticed</h4>
+                    <ul class="notes"><li>Very bare: no cover image, no "related news", no share buttons.</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="group-title">E-services</h2>
+
+        <section class="page" id="p4">
+            <div class="page-head">
+                <div class="num">4</div>
+                <h2>Membership form <span class="ar">طلب تسجيل عضوية</span> <span class="tag guest">guest or merchant</span></h2>
+                <a class="url" href="http://localhost:5223/membership/membership.html" target="_blank">/membership/membership.html</a>
+            </div>
+            <div class="page-body">
+                <div class="shots">
+                    <div class="shot-col wide"><div class="frame"><a href="shots/04-membership.jpg" target="_blank"><img src="shots/04-membership.jpg" alt="Membership form"></a></div><div class="shot-label">Desktop</div></div>
+                    <div class="shot-col"><div class="frame phone"><a href="shots/04-membership-phone.jpg" target="_blank"><img src="shots/04-membership-phone.jpg" alt="Membership form, phone"></a></div><div class="shot-label">Phone</div></div>
+                </div>
+                <div class="info">
+                    <h4>Sections</h4>
+                    <ul><li>Personal data (name, national ID, phone, email)</li><li>Business data (name, type, activity, registration no., governorate, address)</li><li>Documents (ID, business document, extra files)</li><li>Confirm checkbox + send button</li></ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/membership/membership.html</code> <code>.css</code> <code>.js</code></li><li><code>MembershipController.cs</code></li></ul>
+                    <h4>Noticed</h4>
+                    <ul class="notes">
+                        <li>File pickers show the browser's English "Choose File / No file chosen".</li>
+                        <li>One long page: could be a 3-step wizard with a progress bar.</li>
+                        <li>All documents are optional today.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="p5">
+            <div class="page-head">
+                <div class="num">5</div>
+                <h2>Membership sent <span class="ar">تم استلام طلبك</span> <span class="tag guest">after sending</span></h2>
+                <a class="url" href="http://localhost:5223/membership-success/membership-success.html" target="_blank">/membership-success/…</a>
+            </div>
+            <div class="page-body">
+                <div class="shots"><div class="shot-col wide"><div class="frame"><a href="shots/05-membership-success.jpg" target="_blank"><img src="shots/05-membership-success.jpg" alt="Membership sent"></a></div><div class="shot-label">Desktop (demo data)</div></div></div>
+                <div class="info">
+                    <h4>Sections</h4>
+                    <ul><li>Green check + thank-you text</li><li>Request number (copy button), name, business, status, date</li><li>Two notes + buttons: home / track</li></ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/membership-success/</code> html, css, js (no controller: data comes from the form page)</li></ul>
+                    <h4>Noticed</h4>
+                    <ul class="notes">
+                        <li>Only membership has a success page; renewal and certificate show a small message instead.</li>
+                        <li>Date shows in a different style ("١٨ كانون الأول ٢٠٢٦") from the rest of the site ("2026/12/18").</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="p6">
+            <div class="page-head">
+                <div class="num">6</div>
+                <h2>Track a request <span class="ar">متابعة الطلب</span> <span class="tag guest">everyone</span></h2>
+                <a class="url" href="http://localhost:5223/membership-track/membership-track.html?number=R-2026-0001" target="_blank">/membership-track/…</a>
+            </div>
+            <div class="page-body">
+                <div class="shots">
+                    <div class="shot-col wide"><div class="frame"><a href="shots/06-track.jpg" target="_blank"><img src="shots/06-track.jpg" alt="Tracking page"></a></div><div class="shot-label">Desktop (request R-2026-0001)</div></div>
+                    <div class="shot-col"><div class="frame phone"><a href="shots/06-track-phone.jpg" target="_blank"><img src="shots/06-track-phone.jpg" alt="Tracking page, phone"></a></div><div class="shot-label">Phone</div></div>
+                </div>
+                <div class="info">
+                    <h4>Sections</h4>
+                    <ul><li>Request number box</li><li>Request details</li><li>Status (accepted / pending / rejected)</li><li>Staff note</li><li>Bill box (number, amount, paid or pay link)</li></ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/membership-track/</code> html, css, js</li><li><code>MembershipTrackController.cs</code></li></ul>
+                    <h4>Noticed</h4>
+                    <ul class="notes">
+                        <li>Title says "متابعة طلب الانتساب" but it tracks every type (renewal, certificate too).</li>
+                        <li>Status could be a timeline (sent → under review → accepted → paid) instead of one box.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="p7">
+            <div class="page-head">
+                <div class="num">7</div>
+                <h2>Renewal <span class="ar">تجديد عضوية</span> <span class="tag guest">guest or merchant</span></h2>
+                <a class="url" href="http://localhost:5223/renewal/renewal.html" target="_blank">/renewal/renewal.html</a>
+            </div>
+            <div class="page-body">
+                <div class="shots"><div class="shot-col wide"><div class="frame"><a href="shots/07-renewal.jpg" target="_blank"><img src="shots/07-renewal.jpg" alt="Renewal page"></a></div><div class="shot-label">Desktop</div></div></div>
+                <div class="info">
+                    <h4>Sections</h4>
+                    <ul><li>Title + one simple form card + send button</li></ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/renewal/renewal.html</code> <code>renewal.js</code> (uses <code>pages.css</code>)</li><li><code>RenewalController.cs</code></li></ul>
+                    <h4>Noticed</h4>
+                    <ul class="notes"><li>Much plainer than the membership form (no icon header, no sections) — the e-services don't look like one family.</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="p8">
+            <div class="page-head">
+                <div class="num">8</div>
+                <h2>Certificate <span class="ar">طلب شهادة</span> <span class="tag guest">guest or merchant</span></h2>
+                <a class="url" href="http://localhost:5223/certificate/certificate.html" target="_blank">/certificate/certificate.html</a>
+            </div>
+            <div class="page-body">
+                <div class="shots"><div class="shot-col wide"><div class="frame"><a href="shots/08-certificate.jpg" target="_blank"><img src="shots/08-certificate.jpg" alt="Certificate page"></a></div><div class="shot-label">Desktop</div></div></div>
+                <div class="info">
+                    <h4>Sections</h4>
+                    <ul><li>Title + one simple form (business, registration no., owner, phone, free-text certificate type)</li></ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/certificate/certificate.html</code> <code>certificate.js</code> (uses <code>pages.css</code>)</li><li><code>CertificateController.cs</code></li></ul>
+                    <h4>Noticed</h4>
+                    <ul class="notes"><li>"نوع الشهادة" is free text — could be a list of real certificate types.</li><li>Same plain look as renewal.</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="p9">
+            <div class="page-head">
+                <div class="num">9</div>
+                <h2>Payment portal <span class="ar">الدفع الإلكتروني</span> <span class="tag guest">everyone</span></h2>
+                <a class="url" href="http://localhost:5223/payment/payment.html?bill=2026000001" target="_blank">/payment/payment.html</a>
+            </div>
+            <div class="page-body">
+                <div class="shots">
+                    <div class="shot-col wide"><div class="frame"><a href="shots/10-payment.jpg" target="_blank"><img src="shots/10-payment.jpg" alt="Payment page"></a></div><div class="shot-label">Desktop (paid bill 2026000001)</div></div>
+                    <div class="shot-col"><div class="frame phone"><a href="shots/10-payment-phone.jpg" target="_blank"><img src="shots/10-payment-phone.jpg" alt="Payment page, phone"></a></div><div class="shot-label">Phone</div></div>
+                </div>
+                <div class="info">
+                    <h4>Sections</h4>
+                    <ul><li>"Simulation" warning</li><li>Step 1: get the bill (tabs: bill number / issue from request number)</li><li>Fees table</li><li>Step 2: bill details + pay / receipt</li><li>How to pay for real via eFAWATEERcom</li></ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/payment/</code> html, css, js</li><li><code>PaymentController.cs</code>, fees in <code>Helpers/BillHelper.cs</code></li></ul>
+                    <h4>Noticed</h4>
+                    <ul class="notes"><li>Fees table sits between step 1 and step 2, which breaks the flow.</li><li>Only one demo bill exists in the data (2026000001, already paid).</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="group-title">Training</h2>
+
+        <section class="page" id="p10">
+            <div class="page-head">
+                <div class="num">10</div>
+                <h2>Academy <span class="ar">أكاديمية التدريب</span> <span class="tag guest">everyone</span></h2>
+                <a class="url" href="http://localhost:5223/academy/academy.html" target="_blank">/academy/academy.html</a>
+            </div>
+            <div class="page-body">
+                <div class="shots"><div class="shot-col wide"><div class="frame"><a href="shots/09-academy.jpg" target="_blank"><img src="shots/09-academy.jpg" alt="Academy page"></a></div><div class="shot-label">Desktop</div></div></div>
+                <div class="info">
+                    <h4>Sections</h4>
+                    <ul><li>Title + offer banner (20% discount)</li><li>Course search + category chips</li><li>Course cards (days, time, fee, start date, seats, "سجّل الآن")</li><li>Registration pop-up</li></ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/academy/</code> html, css, js</li><li><code>AcademyController.cs</code></li></ul>
+                    <h4>Noticed</h4>
+                    <ul class="notes">
+                        <li>The offer banner is fixed text ("الجمعة البيضاء", starts 24/11/2026) — already out of date.</li>
+                        <li>Uses a gold/navy style different from the rest of the site.</li>
+                        <li>18 cards that all look the same; no course picture or short description.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="group-title">Accounts</h2>
+
+        <section class="page" id="p11">
+            <div class="page-head">
+                <div class="num">11</div>
+                <h2>Merchant login / sign up <span class="ar">حساب التاجر</span> <span class="tag guest">guest</span></h2>
+                <a class="url" href="http://localhost:5223/account/account.html" target="_blank">/account/account.html</a>
+            </div>
+            <div class="page-body">
+                <div class="shots"><div class="shot-col wide"><div class="frame"><a href="shots/11-account-guest.jpg" target="_blank"><img src="shots/11-account-guest.jpg" alt="Merchant login"></a></div><div class="shot-label">Desktop, logged out</div></div></div>
+                <div class="info">
+                    <h4>Sections</h4>
+                    <ul><li>Tabs: login / create account</li><li>Form</li></ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/account/</code> html, css, js (same page as "My account")</li><li><code>AccountController.cs</code></li></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="p12">
+            <div class="page-head">
+                <div class="num">12</div>
+                <h2>My account <span class="ar">حسابي / طلباتي</span> <span class="tag member">merchant</span></h2>
+                <a class="url" href="http://localhost:5223/account/account.html" target="_blank">/account/account.html</a>
+            </div>
+            <div class="page-body">
+                <div class="shots"><div class="shot-col wide"><div class="frame"><a href="shots/12-account-member.jpg" target="_blank"><img src="shots/12-account-member.jpg" alt="My account"></a></div><div class="shot-label">Desktop, logged in as the demo merchant</div></div></div>
+                <div class="info">
+                    <h4>Sections</h4>
+                    <ul><li>Welcome + logout</li><li>Quick links to the 5 services</li><li>"طلباتي": each request with status, staff note and bill</li><li>"تسجيلاتي في الدورات"</li></ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/account/</code> html, css, js</li><li><code>AccountController.cs</code> (<code>/api/account/my-requests</code>)</li></ul>
+                    <h4>Noticed</h4>
+                    <ul class="notes"><li>No profile info (business name, membership number, expiry date) — just lists.</li><li>No summary numbers (open requests, unpaid bills).</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="p13">
+            <div class="page-head">
+                <div class="num">13</div>
+                <h2>Staff login <span class="ar">تسجيل دخول الموظف</span> <span class="tag staff">staff</span></h2>
+                <a class="url" href="http://localhost:5223/academy-login/academy-login.html" target="_blank">/academy-login/academy-login.html</a>
+            </div>
+            <div class="page-body">
+                <div class="shots"><div class="shot-col wide"><div class="frame"><a href="shots/13-staff-login.jpg" target="_blank"><img src="shots/13-staff-login.jpg" alt="Staff login"></a></div><div class="shot-label">Desktop</div></div></div>
+                <div class="info">
+                    <h4>Sections</h4>
+                    <ul><li>Login card (email, password with show/hide)</li><li>Demo account hint</li></ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/academy-login/</code> html, css, js</li><li><code>AcademyLoginController.cs</code></li></ul>
+                    <h4>Noticed</h4>
+                    <ul class="notes"><li>The demo staff email and password are printed on the page — fine for a demo, must go before real use.</li><li>The folder is called "academy-login" but it is the login for all staff.</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="group-title">Staff pages</h2>
+
+        <section class="page staff" id="p14">
+            <div class="page-head">
+                <div class="num">14</div>
+                <h2>Requests dashboard <span class="ar">إدارة طلبات الانتساب</span> <span class="tag staff">staff</span></h2>
+                <a class="url" href="http://localhost:5223/membership-dashboard/membership-dashboard.html" target="_blank">/membership-dashboard/…</a>
+            </div>
+            <div class="page-body">
+                <div class="shots"><div class="shot-col wide"><div class="frame"><a href="shots/14-staff-requests.jpg" target="_blank"><img src="shots/14-staff-requests.jpg" alt="Requests dashboard"></a></div><div class="shot-label">Desktop, logged in as staff</div></div></div>
+                <div class="info">
+                    <h4>Sections</h4>
+                    <ul><li>Side menu (navy)</li><li>4 counters (total / pending / accepted / rejected)</li><li>Search + type filter</li><li>Requests table + details pop-up (accept / reject with note, documents)</li></ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/membership-dashboard/</code> html, css, js</li><li><code>MembershipDashboardController.cs</code></li></ul>
+                    <h4>Noticed</h4>
+                    <ul class="notes"><li>Two menus at once: the public top bar and the staff side menu.</li><li>No paging or sorting in the table.</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="page staff" id="p15">
+            <div class="page-head">
+                <div class="num">15</div>
+                <h2>Course registrations <span class="ar">مركز التدريب — طلبات التسجيل</span> <span class="tag staff">staff</span></h2>
+                <a class="url" href="http://localhost:5223/academy-dashboard/academy-dashboard.html" target="_blank">/academy-dashboard/…</a>
+            </div>
+            <div class="page-body">
+                <div class="shots"><div class="shot-col wide"><div class="frame"><a href="shots/15-staff-course-registrations.jpg" target="_blank"><img src="shots/15-staff-course-registrations.jpg" alt="Course registrations dashboard"></a></div><div class="shot-label">Desktop, logged in as staff</div></div></div>
+                <div class="info">
+                    <h4>Sections</h4>
+                    <ul><li>Side menu (navy + gold)</li><li>4 counters</li><li>Registrations table + details pop-up</li></ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/academy-dashboard/</code> html, css, js</li><li><code>AcademyDashboardController.cs</code></li></ul>
+                    <h4>Noticed</h4>
+                    <ul class="notes"><li>Its side menu and counters look different from page 14 (gold vs. colored) — two dashboards, two styles.</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="page staff" id="p16">
+            <div class="page-head">
+                <div class="num">16</div>
+                <h2>Manage courses <span class="ar">إدارة الدورات</span> <span class="tag staff">staff</span></h2>
+                <a class="url" href="http://localhost:5223/academy-courses/academy-courses.html" target="_blank">/academy-courses/…</a>
+            </div>
+            <div class="page-body">
+                <div class="shots"><div class="shot-col wide"><div class="frame"><a href="shots/16-staff-courses.jpg" target="_blank"><img src="shots/16-staff-courses.jpg" alt="Manage courses"></a></div><div class="shot-label">Desktop, logged in as staff</div></div></div>
+                <div class="info">
+                    <h4>Sections</h4>
+                    <ul><li>Back link + title</li><li>Total courses counter</li><li>Search + "إضافة دورة جديدة"</li><li>Courses table (edit / delete) + add/edit pop-up</li></ul>
+                    <h4>Files</h4>
+                    <ul class="files"><li><code>Features/academy-courses/</code> html, css, js</li><li><code>AcademyCoursesController.cs</code></li></ul>
+                    <h4>Noticed</h4>
+                    <ul class="notes"><li>No side menu here, unlike pages 14 and 15.</li><li>Long table with no paging; delete has no undo.</li></ul>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -240,129 +240,6 @@
 
 .track-form button:hover { background: var(--navy); }
 
-/* ===== Quick payment box (under the tracking box, same size, with an orange touch) ===== */
-.pay-strip {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    flex-wrap: wrap;
-    max-width: 1100px;
-    width: calc(100% - 40px);
-    margin: 18px auto 0;
-    padding: 24px 32px;
-    box-sizing: border-box;
-    background: #fff;
-    border-radius: 18px;
-    border-right: 5px solid var(--coral);
-    box-shadow: 0 18px 40px rgba(23, 68, 119, 0.1);
-    overflow: hidden;
-}
-
-/* A soft orange glow in the corner */
-.pay-strip::after {
-    content: "";
-    position: absolute;
-    left: -60px;
-    top: -60px;
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 120, 91, 0.14), transparent 70%);
-    pointer-events: none;
-}
-
-.pay-strip .track-text > i { background: #fff0e9; color: var(--coral); }
-
-.pay-form {
-    position: relative;
-    z-index: 1;
-    flex: 1;
-    max-width: 440px;
-}
-
-/* The two choices look like a small switch with two sides */
-.pay-switch {
-    display: inline-flex;
-    padding: 4px;
-    margin-bottom: 10px;
-    border-radius: 30px;
-    background: var(--bg);
-    border: 1px solid var(--line);
-}
-
-.pay-switch label {
-    position: relative;
-    padding: 6px 16px;
-    border-radius: 30px;
-    font-size: 13px;
-    font-weight: bold;
-    color: var(--muted);
-    cursor: pointer;
-    transition: 0.25s;
-}
-
-/* The round button is hidden: the whole label is the button */
-.pay-switch input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.pay-switch label:has(input:checked) {
-    background: var(--coral);
-    color: #fff;
-    box-shadow: 0 4px 10px rgba(255, 120, 91, 0.35);
-}
-
-.pay-switch label:has(input:focus-visible) { outline: 3px solid var(--teal); }
-
-.pay-row {
-    display: flex;
-    gap: 10px;
-}
-
-.pay-row input {
-    flex: 1;
-    min-width: 0;
-    padding: 13px 16px;
-    border: 2px solid var(--line);
-    border-radius: 12px;
-    font-size: 16px;
-    font-family: inherit;
-    text-align: left;
-}
-
-.pay-row input:focus { outline: none; border-color: var(--coral); }
-
-.pay-row button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0 22px;
-    border: none;
-    border-radius: 12px;
-    background: var(--coral);
-    color: #fff;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: bold;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background 0.3s, transform 0.2s;
-}
-
-.pay-row button:hover { background: #e8603f; transform: translateY(-2px); }
-
-.pay-note {
-    margin: 8px 0 0;
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.pay-note i { color: #2a9248; margin-left: 4px; }
-
 /* ===== Section titles ===== */
 .section-head {
     text-align: center;
@@ -500,7 +377,7 @@
 .service-card:nth-child(1) { --card-color: #0c59b1; }
 .service-card:nth-child(2) { --card-color: #179a92; }
 .service-card:nth-child(3) { --card-color: #e8603f; }
-.service-card:nth-child(4) { --card-color: #c49100; }
+.service-card:nth-child(4) { --card-color: #6b4bc4; }
 
 .service-icon.c1 { background: #e3eefb; color: #0c59b1; }
 .service-icon.c2 { background: #dff6f4; color: #179a92; }
@@ -508,6 +385,210 @@
 .service-icon.c4 { background: #efe9fb; color: #6b4bc4; }
 .service-icon.c5 { background: #fff7dc; color: #c49100; }
 .service-icon.c6 { background: #e6f6ea; color: #2a9248; }
+
+/* ===== Training academy block (under the services) ===== */
+.academy-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    max-width: 1150px;
+    margin: 0 auto 70px;
+    padding: 46px 48px;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 10% 110%, rgba(196, 145, 0, 0.18), transparent 45%),
+        linear-gradient(135deg, #0f2f55, var(--navy));
+    color: white;
+    box-sizing: border-box;
+}
+
+.section-kicker.gold {
+    background: rgba(245, 196, 81, 0.18);
+    color: #f5c451;
+}
+
+.academy-intro h2 {
+    margin: 0 0 12px;
+    font-size: 32px;
+}
+
+.academy-intro p {
+    margin: 0 0 24px;
+    color: #c6d6ea;
+    line-height: 1.9;
+}
+
+.academy-stats {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.academy-stats div {
+    flex: 1;
+    padding: 14px 10px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    text-align: center;
+}
+
+.academy-stats strong {
+    display: block;
+    font-size: 28px;
+    color: #f5c451;
+}
+
+.academy-stats span {
+    font-size: 13px;
+    color: #c6d6ea;
+}
+
+.academy-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0 0 26px;
+    padding: 0;
+    list-style: none;
+}
+
+.academy-points li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14.5px;
+}
+
+.academy-points i {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(84, 210, 202, 0.15);
+    color: var(--teal);
+}
+
+.academy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 26px;
+    border-radius: 14px;
+    background: #f5c451;
+    color: #0f2f55;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.academy-btn:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* The next courses (cards made by home.js) */
+.academy-next {
+    padding: 24px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.academy-next h3 {
+    margin: 0 0 16px;
+    font-size: 17px;
+}
+
+.academy-next h3 i {
+    color: #f5c451;
+    margin-left: 6px;
+}
+
+.academy-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.academy-list .skeleton {
+    width: 100%;
+    opacity: 0.15;
+}
+
+.course-mini {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: white;
+    color: #24364d;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.course-mini:hover {
+    transform: translateX(-6px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.course-mini-icon {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #fff7dc;
+    color: #c49100;
+    font-size: 19px;
+}
+
+.course-mini-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.course-mini-text strong {
+    display: block;
+    color: var(--navy);
+    font-size: 15px;
+}
+
+.course-mini-text small {
+    color: var(--muted);
+    font-size: 12.5px;
+}
+
+/* seats left: a thin bar */
+.seats-bar {
+    margin-top: 6px;
+    height: 5px;
+    border-radius: 5px;
+    background: #edf1f6;
+    overflow: hidden;
+}
+
+.seats-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 5px;
+    background: var(--teal);
+}
+
+.course-mini-fee {
+    color: var(--navy);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .academy-block { padding: 30px 20px; border-radius: 0; }
+    .academy-intro h2 { font-size: 25px; }
+    .academy-points { grid-template-columns: 1fr; }
+}
 
 /* ===== Three steps ===== */
 .steps-section {
@@ -862,7 +943,8 @@
     .statistics-container { grid-template-columns: repeat(2, 1fr); }
     .steps { grid-template-columns: 1fr; gap: 35px; }
     .steps::before { display: none; }
-    .track-form, .pay-form { max-width: none; }
+    .track-form { max-width: none; }
+    .academy-block { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {
@@ -876,9 +958,6 @@
     .track-strip { padding: 22px 18px; }
     .track-form { flex-direction: column; }
     .track-form button { padding: 13px; }
-    .pay-strip { padding: 22px 18px; }
-    .pay-row { flex-direction: column; }
-    .pay-row button { justify-content: center; padding: 13px; }
     .about-media img { height: 260px; }
     .stat-item strong { font-size: 32px; }
     .cta-band { padding: 30px 24px; text-align: center; justify-content: center; }

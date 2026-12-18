@@ -85,33 +85,6 @@
     font-size: 15px;
 }
 
-/* ===== Step 1: tabs (generate a bill / I have a bill number) ===== */
-.payment-tabs {
-    display: flex;
-    background: #eef3fc;
-    border-radius: 10px;
-    padding: 5px;
-    margin-bottom: 18px;
-}
-
-.payment-tab {
-    flex: 1;
-    padding: 10px;
-    border: none;
-    border-radius: 8px;
-    background: none;
-    color: #174477;
-    font-size: 15px;
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.payment-tab.active {
-    background: white;
-    font-weight: bold;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-}
-
 /* Shown when a new bill was just generated */
 .new-bill-note {
     margin-bottom: 16px;
@@ -124,39 +97,6 @@
 
 .new-bill-note i {
     margin-left: 6px;
-}
-
-/* ===== Fees table ===== */
-.fees-card h2 i {
-    color: #54a9c9;
-}
-
-.fees-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 12px;
-}
-
-.fees-table th,
-.fees-table td {
-    padding: 12px;
-    text-align: right;
-    border-bottom: 1px solid #e1e8f3;
-    font-size: 14px;
-}
-
-.fees-table th {
-    background: #f4f7fb;
-    color: #174477;
-}
-
-.fees-table td:last-child {
-    color: #174477;
-    font-weight: bold;
-}
-
-.fees-card a {
-    color: #0c59b1;
 }
 
 /* ===== Step 1: inquiry ===== */
@@ -436,6 +376,8 @@
     #site-header,
     #site-footer,
     .to-top,
+    .feedback-btn,
+    .feedback-box,
     .demo-banner,
     .payment-card:not(#billSection),
     .new-bill-note,
@@ -447,4 +389,151 @@
     .payment-card {
         box-shadow: none;
     }
+}
+
+/* ===== Step 1: the services the merchant can pay for (payment.js builds them) ===== */
+.pay-items {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0 20px;
+}
+
+.pay-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 2px solid #e1e8f3;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pay-item input {
+    position: absolute;
+    opacity: 0;
+}
+
+.pay-item:hover {
+    border-color: #9cc0ea;
+}
+
+.pay-item:has(input:checked) {
+    border-color: #0c59b1;
+    background: #f2f8ff;
+}
+
+.pay-item:has(input:focus-visible) {
+    outline: 3px solid #54D2CA;
+}
+
+.pay-item-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #eef3fc;
+    color: #0c59b1;
+    font-size: 18px;
+}
+
+.pay-item:has(input:checked) .pay-item-icon {
+    background: #0c59b1;
+    color: white;
+}
+
+.pay-item-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pay-item-text strong {
+    color: #174477;
+    font-size: 15px;
+}
+
+.pay-item-text small {
+    color: #7890ad;
+    font-size: 13px;
+}
+
+.pay-item-fee {
+    color: #174477;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.pay-item-fee small {
+    display: block;
+    color: #7890ad;
+    font-weight: 400;
+    font-size: 11px;
+    text-align: center;
+}
+
+.amount-label {
+    display: block;
+    color: #174477;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.amount-input {
+    flex: 1;
+    position: relative;
+    display: flex;
+}
+
+.amount-input input {
+    font-size: 20px;
+    font-weight: 800;
+    padding-left: 48px;
+}
+
+.amount-input span {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #7890ad;
+    font-weight: 700;
+}
+
+.fee-chip {
+    border: none;
+    background: #eef3fc;
+    color: #0c59b1;
+    border-radius: 20px;
+    padding: 3px 12px;
+    margin-right: 6px;
+    font: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+}
+
+.fee-chip:hover {
+    background: #dce9fa;
+}
+
+.inquiry-row button:disabled {
+    background: #b9c6d6;
+    cursor: not-allowed;
+}
+
+/* The 14-digit bill number, shown in groups so it is easy to read and type */
+.bill-number-big {
+    direction: ltr;
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+    .amount-row { flex-direction: column; }
+    .amount-row button { padding: 13px; }
 }

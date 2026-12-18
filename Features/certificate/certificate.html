@@ -4,43 +4,89 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/images/logo.jpeg">
-    <title>طلب شهادة - غرفة تجارة إربد</title>
+    <title>شهادة المنشأ - غرفة تجارة إربد</title>
     <link rel="stylesheet" href="/shared/site.css">
-    <link rel="stylesheet" href="/shared/pages.css">
+    <link rel="stylesheet" href="/shared/service-form.css">
+    <link rel="stylesheet" href="certificate.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
     <div id="site-header"></div>
 
-    <main class="page-main" style="max-width: 640px;">
-        <h1 class="page-title">طلب شهادة</h1>
-        <p class="page-subtitle">قدم طلب الحصول على شهادة من الغرفة.</p>
+    <main class="service-page">
+        <div class="service-hero">
+            <div class="service-hero-icon"><i class="fa-solid fa-stamp"></i></div>
+            <div>
+                <h1>شهادة المنشأ <span class="en">Certificate of Origin</span></h1>
+                <p>اطلب شهادة منشأ لبضائعك المصدّرة. اختر نوع الشهادة أولاً، وستظهر لك الوثائق المطلوبة لها.</p>
+            </div>
+        </div>
 
-        <div id="message" class="message"></div>
+        <div class="info-note warn">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+                <strong>مهم قبل تقديم الطلب:</strong>
+                <ul>
+                    <li>يجب أن يكون التاجر عضواً مسجلاً في غرفة تجارة إربد (لديه رقم عضوية).</li>
+                    <li>تختلف الوثائق المطلوبة حسب نوع الشهادة، وجميعها مطلوبة.</li>
+                </ul>
+            </div>
+        </div>
 
-        <form id="request-form" class="card">
-            <div class="form-row">
-                <label for="establishmentName">اسم المنشأة</label>
-                <input id="establishmentName" name="establishmentName" type="text" maxlength="200" required>
+        <!-- "Log in first" / "members only" card (memberGate in common.js) -->
+        <div id="gate"></div>
+
+        <form id="certificate-form" hidden novalidate>
+            <!-- Step 1: the two kinds of certificate -->
+            <h2 class="choose-title">1. اختر نوع الشهادة</h2>
+            <div class="origin-types" role="radiogroup" aria-label="نوع شهادة المنشأ">
+                <label class="origin-type">
+                    <input type="radio" name="originType" value="Foreign" checked>
+                    <span class="origin-icon"><i class="fa-solid fa-earth-europe"></i></span>
+                    <strong>منشأ أجنبي</strong>
+                    <small>Foreign Origin</small>
+                    <span class="origin-desc">لبضائع أجنبية المنشأ يعاد تصديرها من خلال تاجر محلي.</span>
+                </label>
+                <label class="origin-type">
+                    <input type="radio" name="originType" value="ArabLeague">
+                    <span class="origin-icon"><i class="fa-solid fa-handshake"></i></span>
+                    <strong>منشأ جامعة الدول العربية</strong>
+                    <small>Arab League Origin</small>
+                    <span class="origin-desc">لبضائع مصنّعة محلياً تُصدَّر إلى الدول العربية.</span>
+                </label>
             </div>
-            <div class="form-row">
-                <label for="commercialRegistrationNumber">رقم السجل التجاري</label>
-                <input id="commercialRegistrationNumber" name="commercialRegistrationNumber" type="text" maxlength="50" required>
-            </div>
-            <div class="form-row">
-                <label for="ownerName">اسم المالك</label>
-                <input id="ownerName" name="ownerName" type="text" maxlength="150" required>
-            </div>
-            <div class="form-row">
-                <label for="phone">رقم الهاتف</label>
-                <input id="phone" name="phone" type="tel" maxlength="30" required>
-            </div>
-            <div class="form-row">
-                <label for="details">نوع الشهادة المطلوبة</label>
-                <textarea id="details" name="details" rows="3" maxlength="1000" required></textarea>
-            </div>
-            <button type="submit" class="btn">إرسال الطلب</button>
+
+            <div id="form-error" class="form-error" role="alert"></div>
+
+            <!-- Step 2: the shipment -->
+            <section class="service-card">
+                <h2><i class="fa-solid fa-truck-fast"></i> 2. بيانات الشحنة</h2>
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="destinationCountry">بلد الوجهة</label>
+                        <input id="destinationCountry" type="text" maxlength="100" placeholder="مثال: السعودية" required>
+                    </div>
+                    <div class="field">
+                        <label for="goodsDescription">وصف البضاعة والكمية</label>
+                        <input id="goodsDescription" type="text" maxlength="1000" placeholder="مثال: ملابس جاهزة - 120 كرتونة" required>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: the documents of the chosen kind (filled by certificate.js) -->
+            <section class="service-card">
+                <h2><i class="fa-solid fa-folder-open"></i> 3. الوثائق المطلوبة <span class="docs-kind" id="docs-kind"></span></h2>
+                <div class="file-grid" id="documents"></div>
+                <div class="docs-progress"><span id="docs-count">0 / 3</span> وثائق مرفقة<div class="docs-bar"><i id="docs-bar"></i></div></div>
+            </section>
+
+            <button type="submit" class="send-btn">
+                <i class="fa-solid fa-paper-plane"></i> إرسال طلب شهادة المنشأ
+            </button>
         </form>
+
+        <!-- Shown after the request is sent -->
+        <div id="done" hidden></div>
     </main>
 
     <div id="site-footer"></div>

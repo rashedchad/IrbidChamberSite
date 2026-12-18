@@ -1,130 +1,30 @@
-// Membership form (membership.html): checks the fields and the files, then sends everything
-// to the backend. On success it opens the confirmation page (membership-success.html).
+// Membership form (membership.html): a logged-in merchant fills the form and attaches the documents,
+// then everything is sent to the backend. On success it opens the confirmation page (membership-success.html).
+// The login check (memberGate) and the file boxes (setupFileBoxes) are in /shared/common.js.
 
-// ==========================================
-// 1. تحديد عناصر وحقول رفع الملفات
-// ==========================================
-
-// تحديد نموذج تسجيل العضوية
 const membershipForm = document.getElementById("membershipForm");
 
-// تحديد حقول الملفات الثلاثة
-const ownerDocumentInput = document.getElementById("ownerDocument");
-const businessDocumentInput = document.getElementById("businessDocument");
-const additionalDocumentsInput = document.getElementById("additionalDocuments");
-const fileInputs = [ownerDocumentInput, businessDocumentInput, additionalDocumentsInput];
+// The three file fields. The names match MembershipFormDto in the backend.
+const idCopyInput = document.getElementById("idCopy");
+const commercialRegisterInput = document.getElementById("commercialRegister");
+const leaseContractInput = document.getElementById("leaseContract");
 
-// أنواع الملفات المسموح بها (الخادم يتحقق منها أيضاً)
-const allowedExtensions = ["pdf", "jpg", "jpeg", "png"];
-
-// الحد الأعلى لحجم الملف (5 ميجابايت)
-const maxFileSize = 5 * 1024 * 1024;
-
-// تحديد عناصر معاينة الملفات
-const filePreview = document.getElementById("filePreview");
-const fileList = document.getElementById("fileList");
-
-
-// ==========================================
-// 2. تحويل حجم الملف إلى KB أو MB
-// ==========================================
-
-function formatFileSize(bytes) {
-    if (bytes < 1024) {
-        return bytes + " بايت";
+// Show the form only to a logged-in merchant (no membership needed: this is how you become a member).
+memberGate(document.getElementById("gate"), membershipForm, false).then(me => {
+    if (me && me.membershipNumber) {
+        // Already a member: nothing to request here.
+        membershipForm.hidden = true;
+        document.getElementById("gate").innerHTML = gateCardHtml(
+            "fa-solid fa-id-badge",
+            "أنت عضو في الغرفة",
+            "رقم عضويتك هو <strong>" + esc(me.membershipNumber) + "</strong>. يمكنك تجديد العضوية أو طلب شهادة منشأ.",
+            '<a class="gate-btn" href="/renewal/renewal.html">تجديد العضوية</a><a class="gate-btn light" href="/account/account.html">حسابي</a>');
     }
-    if (bytes < 1024 * 1024) {
-        return (bytes / 1024).toFixed(1) + " KB";
-    }
-    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
-}
-
-
-// ==========================================
-// 3. عرض الملفات المختارة في صفحة العضوية
-// ==========================================
-
-function updateFilePreview() {
-
-    // مسح القائمة القديمة
-    fileList.innerHTML = "";
-
-    // جمع الملفات من جميع الحقول
-    let selectedFiles = [];
-    fileInputs.forEach(function (input) {
-        selectedFiles = selectedFiles.concat(Array.from(input.files));
-    });
-
-    // إخفاء المعاينة إذا لم توجد ملفات
-    if (selectedFiles.length === 0) {
-        filePreview.style.display = "none";
-        return;
-    }
-
-    filePreview.style.display = "block";
-
-    // إنشاء عنصر لكل ملف (textContent يحمي من أسماء ملفات فيها كود)
-    selectedFiles.forEach(function (file) {
-        const listItem = document.createElement("li");
-
-        const fileIcon = document.createElement("i");
-        fileIcon.className = file.name.toLowerCase().endsWith(".pdf")
-            ? "fa-solid fa-file-pdf"
-            : "fa-solid fa-file-image";
-
-        const fileName = document.createElement("span");
-        fileName.textContent = file.name;
-
-        const fileSize = document.createElement("small");
-        fileSize.textContent = formatFileSize(file.size);
-
-        listItem.appendChild(fileIcon);
-        listItem.appendChild(fileName);
-        listItem.appendChild(fileSize);
-        fileList.appendChild(listItem);
-    });
-}
-
-
-// ==========================================
-// 4. التحقق من الملفات
-// ==========================================
-
-// Returns an error message for the first bad file, or "" if all files are fine.
-function checkFiles(files) {
-    for (const file of files) {
-        const extension = file.name.split(".").pop().toLowerCase();
-
-        if (!allowedExtensions.includes(extension)) {
-            return "نوع الملف غير مسموح: " + file.name + "\nيرجى اختيار PDF أو JPG أو PNG.";
-        }
-        if (file.size > maxFileSize) {
-            return "حجم الملف كبير: " + file.name + "\nالحد الأعلى المسموح هو 5 MB.";
-        }
-    }
-    return "";
-}
-
-// عند اختيار ملف: نتحقق منه مباشرة
-fileInputs.forEach(function (input) {
-    input.addEventListener("change", function () {
-        const error = checkFiles(Array.from(input.files));
-        if (error) {
-            alert(error);
-            input.value = "";
-        }
-        updateFilePreview();
-    });
 });
 
-
-// ==========================================
-// 5. إرسال نموذج العضوية إلى الخادم
-// ==========================================
+setupFileBoxes(membershipForm);
 
 membershipForm.addEventListener("submit", async function (event) {
-
-    // منع تحديث الصفحة تلقائيًا
     event.preventDefault();
 
     // الرقم الوطني: 10 أرقام
@@ -147,15 +47,6 @@ membershipForm.addEventListener("submit", async function (event) {
         return;
     }
 
-    // التحقق النهائي من جميع الملفات قبل الإرسال
-    for (const input of fileInputs) {
-        const error = checkFiles(Array.from(input.files));
-        if (error) {
-            alert(error);
-            return;
-        }
-    }
-
     // Put the fields and the files in a FormData. The names match MembershipFormDto in the backend.
     const formData = new FormData();
     formData.append("ownerName", document.getElementById("ownerName").value.trim());
@@ -166,17 +57,16 @@ membershipForm.addEventListener("submit", async function (event) {
     formData.append("businessType", document.getElementById("businessType").value);
     formData.append("businessActivity", document.getElementById("businessActivity").value.trim());
     formData.append("registrationNumber", document.getElementById("registrationNumber").value.trim());
-    formData.append("governorate", document.getElementById("governorate").value);
     formData.append("businessAddress", document.getElementById("businessAddress").value.trim());
 
-    if (ownerDocumentInput.files[0]) {
-        formData.append("ownerDocument", ownerDocumentInput.files[0]);
+    if (idCopyInput.files[0]) {
+        formData.append("idCopy", idCopyInput.files[0]);
     }
-    if (businessDocumentInput.files[0]) {
-        formData.append("businessDocument", businessDocumentInput.files[0]);
+    if (commercialRegisterInput.files[0]) {
+        formData.append("commercialRegister", commercialRegisterInput.files[0]);
     }
-    for (const file of additionalDocumentsInput.files) {
-        formData.append("additionalDocuments", file);
+    if (leaseContractInput.files[0]) {
+        formData.append("leaseContract", leaseContractInput.files[0]);
     }
 
     // منع الضغط المتكرر على زر الإرسال أثناء الإرسال

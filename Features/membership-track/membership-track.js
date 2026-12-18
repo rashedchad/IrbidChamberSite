@@ -67,6 +67,8 @@ function showRequest(request) {
                 <strong>${esc(typeText[request.type] || request.type)}</strong>
             </div>
 
+            ${request.originType ? `<div class="detail-row"><span>نوع الشهادة:</span><strong>${esc(originTypeText[request.originType])}</strong></div>` : ""}
+
             <div class="detail-row">
                 <span>اسم التاجر:</span>
                 <strong>${esc(request.ownerName)}</strong>
@@ -109,31 +111,39 @@ function showRequest(request) {
         trackResult.querySelector(".request-details").appendChild(noteBox);
     }
 
-    // The bill of an accepted request, with a link to pay it on the payment portal.
+    // Fees and payment (payment portal): the merchant issues the bill there, so the box shows
+    // either the bill (paid / not paid) or a link to issue one once the request is accepted.
+    const details = trackResult.querySelector(".request-details");
     if (request.bill) {
         const bill = request.bill;
         const isPaid = bill.status === "Paid";
 
-        trackResult.querySelector(".request-details").insertAdjacentHTML("beforeend", `
+        details.insertAdjacentHTML("beforeend", `
             <div class="bill-box ${isPaid ? "paid" : ""}">
-                <h3><i class="fa-solid fa-file-invoice-dollar"></i> فاتورة الرسوم</h3>
-                <div class="detail-row"><span>رقم الفاتورة:</span><strong>${esc(bill.billNumber)}</strong></div>
+                <h3><i class="fa-solid fa-file-invoice-dollar"></i> الرسوم والدفع (إي فواتيركم)</h3>
+                <div class="detail-row"><span>رقم الفاتورة:</span><strong dir="ltr">${esc(bill.billNumber)}</strong></div>
                 <div class="detail-row"><span>المبلغ:</span><strong>${bill.amount} د.أ</strong></div>
                 <div class="detail-row"><span>حالة الدفع:</span><strong>${billStatusText[bill.status]}</strong></div>
                 ${isPaid
                     ? '<div class="detail-row"><span>رقم مرجع الدفع:</span><strong>' + esc(bill.paymentReference) + "</strong></div>"
-                    : '<a class="bill-pay-link" href="' + paymentUrl(bill.billNumber) + '"><i class="fa-solid fa-credit-card"></i> ادفع الآن عبر إي فواتيركم</a>'}
+                    : '<a class="bill-pay-link" href="' + paymentUrl(bill.billNumber) + '"><i class="fa-solid fa-credit-card"></i> ادفع الفاتورة الآن</a>'}
             </div>
         `);
     } else if (request.status === "Accepted") {
-        // Accepted but no bill yet: the payment portal can generate it from the request number.
-        trackResult.querySelector(".request-details").insertAdjacentHTML("beforeend", `
+        details.insertAdjacentHTML("beforeend", `
             <div class="bill-box">
-                <h3><i class="fa-solid fa-file-invoice-dollar"></i> فاتورة الرسوم</h3>
-                <p class="status-message">لم تصدر فاتورة لهذا الطلب بعد. أصدر الفاتورة لمعرفة رقمها والمبلغ المطلوب.</p>
+                <h3><i class="fa-solid fa-file-invoice-dollar"></i> الرسوم والدفع (إي فواتيركم)</h3>
+                <p class="status-message">تمت الموافقة على طلبك. لدفع الرسوم: ادخل بوابة الدفع الإلكتروني، اختر هذا الطلب واكتب المبلغ، وسيصدر لك رقم فاتورة من 14 رقماً.</p>
                 <a class="bill-pay-link" href="/payment/payment.html?request=${encodeURIComponent(request.requestNumber)}">
-                    <i class="fa-solid fa-file-circle-plus"></i> إصدار فاتورة الرسوم
+                    <i class="fa-solid fa-file-circle-plus"></i> إصدار فاتورة ودفع الرسوم
                 </a>
+            </div>
+        `);
+    } else if (request.status === "Pending") {
+        details.insertAdjacentHTML("beforeend", `
+            <div class="bill-box waiting">
+                <h3><i class="fa-solid fa-file-invoice-dollar"></i> الرسوم والدفع</h3>
+                <p class="status-message">يمكنك دفع الرسوم بعد موافقة الموظف المختص على الطلب.</p>
             </div>
         `);
     }

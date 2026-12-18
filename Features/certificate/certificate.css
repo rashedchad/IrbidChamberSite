@@ -1,0 +1,163 @@
+/* Certificate of origin page (certificate.html). The shared form look is in /shared/service-form.css. */
+
+.choose-title {
+    margin: 6px 0 14px;
+    color: var(--navy);
+    font-size: 19px;
+}
+
+/* The two kind buttons (they are radio buttons, so the keyboard works too) */
+.origin-types {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.origin-type {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 24px 18px;
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    background: white;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.origin-type input {
+    position: absolute;
+    opacity: 0;
+}
+
+.origin-type:hover {
+    border-color: #9cc0ea;
+    transform: translateY(-3px);
+}
+
+.origin-icon {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 8px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--bg);
+    color: var(--blue);
+    font-size: 24px;
+    transition: 0.25s;
+}
+
+.origin-type strong {
+    color: var(--navy);
+    font-size: 17px;
+}
+
+.origin-type small {
+    color: var(--muted);
+    direction: ltr;
+}
+
+.origin-desc {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* The chosen kind */
+.origin-type:has(input:checked) {
+    border-color: var(--blue);
+    background: linear-gradient(180deg, #f2f8ff, white);
+    box-shadow: 0 10px 26px rgba(12, 89, 177, 0.14);
+}
+
+.origin-type:has(input:checked) .origin-icon {
+    background: var(--blue);
+    color: white;
+}
+
+.origin-type:has(input:checked)::after {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--blue);
+    color: white;
+    font-size: 12px;
+}
+
+.origin-type:has(input:focus-visible) {
+    outline: 3px solid var(--teal);
+}
+
+.docs-kind {
+    margin-right: auto;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--sky);
+    color: var(--blue);
+    font-size: 13px;
+}
+
+/* The documents appear with a short fade when the kind changes */
+#documents .file-box {
+    animation: doc-in 0.3s ease both;
+}
+
+#documents .file-box:nth-child(2) { animation-delay: 0.05s; }
+#documents .file-box:nth-child(3) { animation-delay: 0.1s; }
+
+@keyframes doc-in {
+    from { opacity: 0; transform: translateY(8px); }
+}
+
+.docs-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.docs-progress span {
+    color: var(--navy);
+    font-weight: 800;
+}
+
+.docs-bar {
+    flex: 1;
+    height: 8px;
+    border-radius: 8px;
+    background: var(--bg);
+    overflow: hidden;
+}
+
+.docs-bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 8px;
+    background: #2a9248;
+    transition: width 0.3s;
+}
+
+@media (max-width: 650px) {
+    .origin-types { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #documents .file-box { animation: none; }
+}

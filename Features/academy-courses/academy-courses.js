@@ -23,10 +23,19 @@ let editingCourseId = null;
 // 1. تحميل الدورات وعرضها
 // ========================================
 
+// The category chosen in the tabs ("" = all).
+let categoryFilter = "";
+const categoryNames = {
+    technology: "الدورات التقنية",
+    business: "الإدارية والمالية",
+    language: "اللغات",
+    marketing: "التسويق"
+};
+
 async function loadCourses() {
     try {
         courses = await api("/api/courses");
-        document.getElementById("courseCount").textContent = courses.length;
+        showStats();
         showRows();
     } catch (error) {
         coursesTable.innerHTML = "";
@@ -35,31 +44,72 @@ async function loadCourses() {
     }
 }
 
+// Four numbers: the courses, all the seats, the taken seats, and the full courses.
+function showStats() {
+    const allSeats = courses.reduce((sum, c) => sum + c.seats, 0);
+    const taken = courses.reduce((sum, c) => sum + (c.seats - c.seatsLeft), 0);
+    const full = courses.filter(c => c.seatsLeft === 0).length;
+    const percent = allSeats === 0 ? 0 : Math.round(taken / allSeats * 100);
+
+    document.getElementById("courseStats").innerHTML = `
+        <div class="stat-card"><i class="fa-solid fa-book-open"></i><div><h3>${courses.length}</h3><p>عدد الدورات</p></div></div>
+        <div class="stat-card review-stat"><i class="fa-solid fa-chair"></i><div><h3>${allSeats}</h3><p>كل المقاعد</p></div></div>
+        <div class="stat-card accepted-stat"><i class="fa-solid fa-user-check"></i><div><h3>${taken}</h3><p>مقاعد محجوزة</p></div>
+            <span class="stat-percent">${percent}%</span><span class="stat-bar"><i style="width: ${percent}%"></i></span></div>
+        <div class="stat-card rejected-stat"><i class="fa-solid fa-door-closed"></i><div><h3>${full}</h3><p>دورات مكتملة</p></div></div>`;
+
+    // The category tabs with the number of courses in each.
+    const tabs = [["", "الكل"]].concat(Object.keys(categoryNames).map(key => [key, categoryNames[key]]));
+    document.getElementById("categoryTabs").innerHTML = tabs.map(tab => {
+        const count = courses.filter(c => !tab[0] || c.category === tab[0]).length;
+        const active = categoryFilter === tab[0];
+        return `<button type="button" class="type-tab ${active ? "active" : ""}" data-category="${tab[0]}" aria-pressed="${active}">${tab[1]} <b>${count}</b></button>`;
+    }).join("");
+}
+
+document.getElementById("categoryTabs").addEventListener("click", event => {
+    const tab = event.target.closest("[data-category]");
+    if (!tab) return;
+    categoryFilter = tab.dataset.category;
+    showStats();
+    showRows();
+});
+
 function showRows() {
     const searchValue = courseAdminSearch.value.trim().toLowerCase();
 
-    // Search in the name, the days and the time.
+    // The category tab, then the search in the name, the days and the time.
     const rows = courses.filter(c =>
-        (c.title + " " + c.days + " " + c.time).toLowerCase().includes(searchValue)
-    );
+        (!categoryFilter || c.category === categoryFilter) &&
+        (c.title + " " + c.days + " " + c.time).toLowerCase().includes(searchValue));
 
-    coursesTable.innerHTML = rows.map((c, index) => `
+    document.getElementById("courseCount").textContent = rows.length + " دورة";
+
+    coursesTable.innerHTML = rows.map(c => {
+        const taken = c.seats - c.seatsLeft;
+        const percent = c.seats === 0 ? 0 : Math.round(taken / c.seats * 100);
+        // The seats bar turns orange when the course is almost full, red when it is full.
+        const level = c.seatsLeft === 0 ? "full" : (percent >= 75 ? "almost" : "");
+        return `
         <tr>
-            <td>${index + 1}</td>
-            <td>${esc(c.title)}</td>
-            <td>${esc(c.days)}</td>
-            <td>${esc(c.time)}</td>
-            <td>${c.fees}</td>
-            <td>${c.seats - c.seatsLeft} / ${c.seats}</td>
-            <td>${formatDate(c.startDate)}</td>
+            <td><strong>${esc(c.title)}</strong><small class="cell-sub">${esc(categoryNames[c.category] || c.category)}</small></td>
+            <td>${esc(c.days)}<small class="cell-sub">${esc(c.time)}</small></td>
+            <td>${c.fees} د.أ</td>
             <td>
-                <button class="edit-course" data-id="${c.id}">تعديل</button>
-                <button class="delete-course" data-id="${c.id}">حذف</button>
+                <div class="seats-cell ${level}">
+                    <span>${taken} / ${c.seats}${c.seatsLeft === 0 ? " · مكتملة" : ""}</span>
+                    <span class="seats-track"><i style="width: ${percent}%"></i></span>
+                </div>
             </td>
-        </tr>
-    `).join("");
+            <td>${formatDate(c.startDate)}</td>
+            <td class="row-actions">
+                <button type="button" class="mini-btn edit-course" data-id="${c.id}"><i class="fa-solid fa-pen"></i> تعديل</button>
+                <button type="button" class="mini-btn danger delete-course" data-id="${c.id}"><i class="fa-solid fa-trash"></i> حذف</button>
+            </td>
+        </tr>`;
+    }).join("");
 
-    // إظهار الرسالة إذا لم يتم العثور على أي دورة
+    // The message when nothing is found.
     noCoursesMessage.textContent = courses.length === 0
         ? "لا توجد دورات بعد"
         : "لا توجد دورات مطابقة لعملية البحث";
@@ -190,10 +240,10 @@ coursesTable.addEventListener("click", async function (event) {
 
 document.addEventListener("DOMContentLoaded", async () => {
 
-    // Only staff can see this page.
-    const isStaff = await requireStaff(document.getElementById("accessDenied"));
+    // Only academy staff can see this page.
+    const isStaff = await requireStaff(document.getElementById("accessDenied"), "AcademyStaff");
     if (!isStaff) return;
 
-    document.getElementById("coursesPage").style.display = "block";
+    document.getElementById("coursesPage").style.display = "flex";
     loadCourses();
 });

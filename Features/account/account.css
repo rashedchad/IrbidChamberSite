@@ -247,30 +247,206 @@
     margin-left: 6px;
 }
 
-.member-item {
-    border: 1px solid #e1e8f3;
-    border-radius: 10px;
-    padding: 15px 18px;
-    margin-bottom: 12px;
-}
-
-.member-item-top {
+/* ===== Membership card (top of "my account") ===== */
+.membership-card {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 6px;
+    gap: 18px;
+    margin-bottom: 20px;
+    padding: 20px 24px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #174477, #0c59b1);
+    color: white;
+    box-shadow: 0 10px 26px rgba(23, 68, 119, 0.2);
 }
 
-.member-item-top strong {
+.membership-card > i {
+    font-size: 34px;
+    color: #54D2CA;
+}
+
+.membership-card > div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.membership-card .card-label {
+    color: #c6d6ea;
+    font-size: 13px;
+}
+
+.membership-card strong {
+    font-size: 18px;
+}
+
+.membership-card b {
+    letter-spacing: 2px;
+}
+
+.membership-card .expiry {
+    color: #bfe9e5;
+    font-size: 13px;
+}
+
+.membership-card .expiry.soon {
+    color: #ffc8b8;
+}
+
+.membership-card > a {
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: #FF785B;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.membership-card.none {
+    background: #fff7e6;
+    color: #7a5600;
+    box-shadow: none;
+    border: 1px solid #f5d898;
+}
+
+.membership-card.none > i { color: #d99a00; }
+.membership-card.none strong { font-size: 16px; }
+.membership-card.none span { font-size: 13.5px; line-height: 1.7; }
+
+/* ===== Section head with filter chips ===== */
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.section-head h2 {
+    margin: 0;
+}
+
+.filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1.5px solid #e1e8f3;
+    border-radius: 20px;
+    background: white;
+    color: #174477;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chip b {
+    min-width: 20px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: #eef3fc;
+    font-size: 12px;
+}
+
+.chip:hover {
+    border-color: #0c59b1;
+}
+
+.chip.active {
+    background: #174477;
+    border-color: #174477;
+    color: white;
+}
+
+.chip.active b {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== One request (opens on click to show its steps) ===== */
+.member-item {
+    border: 1.5px solid #e1e8f3;
+    border-right: 5px solid #c8d5e8;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    background: white;
+    transition: 0.2s;
+}
+
+.member-item:hover {
+    box-shadow: 0 6px 18px rgba(23, 68, 119, 0.08);
+}
+
+.member-item.status-Pending { border-right-color: #e8b400; }
+.member-item.status-Accepted { border-right-color: #2a9248; }
+.member-item.status-Rejected { border-right-color: #d64545; }
+
+.member-item summary,
+.course-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.course-item {
+    cursor: default;
+}
+
+.member-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.item-icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #eef3fc;
+    color: #0c59b1;
+}
+
+.item-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.item-main strong {
     color: #174477;
 }
 
-.member-item-top a {
-    color: #0c59b1;
-    font-size: 13px;
-    margin-right: auto;
-    text-decoration: none;
+.item-arrow {
+    color: #7890ad;
+    transition: transform 0.25s;
+}
+
+.member-item[open] .item-arrow {
+    transform: rotate(180deg);
+}
+
+.item-body {
+    padding: 4px 18px 16px;
+    border-top: 1px dashed #e1e8f3;
+    animation: open-in 0.25s ease;
+}
+
+@keyframes open-in {
+    from { opacity: 0; transform: translateY(-4px); }
 }
 
 .member-meta {
@@ -280,51 +456,118 @@
 
 .member-note {
     background: #f4f7fb;
-    border-radius: 8px;
-    padding: 8px 12px;
+    border-radius: 10px;
+    padding: 9px 12px;
     margin-top: 10px;
     font-size: 14px;
     color: #555;
     white-space: pre-wrap;
 }
 
-/* The bill line under a request or a registration (payment portal) */
-.member-bill {
+.member-note i {
+    color: #54a9c9;
+    margin-left: 4px;
+}
+
+/* The steps of a request */
+.progress {
+    display: flex;
+    list-style: none;
+    margin: 14px 0 6px;
+    padding: 0;
+}
+
+.progress li {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: #9aa9bd;
+    font-size: 12.5px;
+    text-align: center;
+}
+
+.progress li span {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #dfe6f0;
+    position: relative;
+    z-index: 1;
+}
+
+/* the line between two steps */
+.progress li:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    right: -50%;
+    width: 100%;
+    height: 3px;
+    background: #dfe6f0;
+}
+
+.progress li.done { color: #1f7a3b; font-weight: 700; }
+.progress li.done span,
+.progress li.done::before { background: #2a9248; }
+.progress li.bad { color: #b83232; font-weight: 700; }
+.progress li.bad span,
+.progress li.bad::before { background: #d64545; }
+
+.item-actions {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 10px;
-    padding: 9px 12px;
-    border-radius: 8px;
-    background: #eef5ff;
-    color: #174477;
-    font-size: 14px;
+    margin-top: 12px;
 }
 
-.member-bill.paid {
-    background: #eefaf2;
-    color: #12754a;
-}
-
-.member-bill a {
+.track-link {
     margin-right: auto;
+    color: #0c59b1;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.track-link:hover {
+    text-decoration: underline;
+}
+
+/* Pay the fees / fees paid */
+.pay-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
     background: #FF785B;
     color: white;
-    text-decoration: none;
-    padding: 6px 14px;
-    border-radius: 15px;
     font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-.member-bill a:hover {
+.pay-chip:hover {
     background: #e8603f;
 }
 
-.member-bill-ref {
-    margin-right: auto;
-    font-size: 13px;
-    direction: ltr;
+.pay-chip.paid {
+    background: #e6f6ea;
+    color: #1f7a3b;
+}
+
+@media (max-width: 600px) {
+    .membership-card { flex-direction: column; text-align: center; }
+    .membership-card > div { align-items: center; }
+    .progress li { font-size: 11px; }
+    .course-item { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .item-body { animation: none; }
 }
 
 .member-empty {

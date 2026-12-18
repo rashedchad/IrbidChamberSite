@@ -1,12 +1,12 @@
 // Home page: fills the statistics, the announcements and the news from the backend,
-// and runs the small extras (search, quick tracking, quick payment, the hero video button, animations).
+// and the academy courses, and runs the small extras (search, quick tracking, the hero video button, animations).
 
 document.addEventListener("DOMContentLoaded", () => {
     loadStats();
     loadArticles();
     setupSearch();
     setupTracking();
-    setupPayment();
+    loadAcademy();
     setupVideo();
     setupReveal();
 });
@@ -150,44 +150,44 @@ function setupTracking() {
     });
 }
 
-// The quick payment box. With a bill number it opens that bill on the payment portal;
-// with a request number the portal makes (or finds) the bill of that request.
-function setupPayment() {
-    const form = document.getElementById("pay-form");
-    const input = document.getElementById("pay-input");
-    const buttonText = document.getElementById("pay-btn-text");
-    const label = form.querySelector('label[for="pay-input"]');
+// ---------- Training academy block ----------
 
-    // What the box looks like for each choice.
-    const looks = {
-        bill: { placeholder: "مثال: 2026000001", button: "ادفع الآن", label: "رقم الفاتورة" },
-        request: { placeholder: "مثال: R-2026-0001", button: "إصدار الفاتورة", label: "رقم الطلب" }
-    };
+const categoryIcons = { technology: "fa-laptop-code", business: "fa-briefcase", language: "fa-language", marketing: "fa-bullhorn" };
 
-    function chosenKind() {
-        return form.querySelector('input[name="pay-kind"]:checked').value;
-    }
+// Fills the academy block: three numbers and the next three courses that still have seats.
+async function loadAcademy() {
+    const list = document.getElementById("academy-list");
+    try {
+        const courses = await api("/api/courses");
 
-    form.querySelectorAll('input[name="pay-kind"]').forEach(radio => {
-        radio.addEventListener("change", () => {
-            const look = looks[chosenKind()];
-            input.placeholder = look.placeholder;
-            buttonText.textContent = look.button;
-            label.textContent = look.label;
-            input.value = "";
-            input.focus();
+        const categories = new Set(courses.map(c => c.category)).size;
+        const seats = courses.reduce((sum, c) => sum + Math.max(0, c.seatsLeft), 0);
+        whenVisible(document.getElementById("academy"), () => {
+            countUp(document.getElementById("academy-courses"), courses.length);
+            countUp(document.getElementById("academy-categories"), categories);
+            countUp(document.getElementById("academy-seats"), seats);
         });
-    });
 
-    form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const number = input.value.trim();
-        if (!number) {
-            return;
-        }
-        const name = chosenKind() === "bill" ? "bill" : "request";
-        window.location.href = "/payment/payment.html?" + name + "=" + encodeURIComponent(number);
-    });
+        const next = courses
+            .filter(c => c.seatsLeft > 0)
+            .sort((a, b) => String(a.startDate).localeCompare(String(b.startDate)))
+            .slice(0, 3);
+
+        list.innerHTML = next.length === 0
+            ? '<p>لا توجد دورات متاحة حالياً.</p>'
+            : next.map(c => `
+                <a class="course-mini" href="/academy/academy.html">
+                    <span class="course-mini-icon"><i class="fa-solid ${categoryIcons[c.category] || "fa-book"}"></i></span>
+                    <span class="course-mini-text">
+                        <strong>${esc(c.title)}</strong>
+                        <small>${esc(c.days)} · يبدأ ${formatDate(c.startDate)} · ${c.seatsLeft} مقعد متبقٍ</small>
+                        <span class="seats-bar"><i style="width: ${Math.round((c.seats - c.seatsLeft) / c.seats * 100)}%"></i></span>
+                    </span>
+                    <span class="course-mini-fee">${c.fees} د.أ</span>
+                </a>`).join("");
+    } catch (error) {
+        list.innerHTML = '<p>' + esc(error.message) + "</p>";
+    }
 }
 
 // ---------- Video ----------

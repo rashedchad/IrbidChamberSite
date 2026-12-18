@@ -7,36 +7,43 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IrbidChamberSite.Features;
 
-// Membership page (membership.html): a merchant sends a membership request with its documents.
-// No login is needed. The answer is shown on the confirmation page (membership-success.html).
+// Membership page (membership.html): a logged-in merchant sends a membership request with its documents.
+// The answer is shown on the confirmation page (membership-success.html).
+// When the chamber staff accept it, the merchant's account gets a membership number.
 [ApiController]
 public class MembershipController : ControllerBase
 {
     private readonly AppDbContext _db;
-
-    // The folder where attached files are saved. It is outside wwwroot and Features,
-    // so nobody can open the files by URL (staff open them through MembershipDashboardController).
-    private readonly string _uploadFolder;
-
-    // The file types and the biggest file size the form accepts.
-    private static readonly string[] AllowedExtensions = { ".pdf", ".jpg", ".jpeg", ".png" };
-    private const long MaxFileSize = 5 * 1024 * 1024; // 5 MB
+    private readonly IWebHostEnvironment _env;
 
     public MembershipController(AppDbContext db, IWebHostEnvironment env)
     {
         _db = db;
-        _uploadFolder = Path.Combine(env.ContentRootPath, "App_Data", "uploads");
+        _env = env;
     }
 
     // POST /api/requests/membership (sent as a form with files, not as JSON)
     [HttpPost("api/requests/membership")]
     public async Task<IActionResult> Create([FromForm] MembershipFormDto dto)
     {
+        // A merchant account is needed, so the membership number can be given to it later.
+        var member = await LoginHelper.GetMember(_db, User);
+        if (member == null)
+        {
+            return Unauthorized(new { message = LoginHelper.LoginNeeded });
+        }
+        if (member.MembershipNumber != null)
+        {
+            return BadRequest(new { message = "حسابك عضو في الغرفة مسبقاً (رقم العضوية " + member.MembershipNumber + "). يمكنك تجديد العضوية من صفحة التجديد." });
+        }
+
         string registrationNumber = dto.RegistrationNumber.Trim();
 
-        // Business rule: only one membership request for the same commercial registration number.
+        // Business rule: only one membership request for the same commercial registration number
+        // (a rejected one does not count, so the merchant can try again).
         bool alreadyExists = await _db.Requests.AnyAsync(r =>
             r.Type == RequestType.Membership &&
+            r.Status != RequestStatus.Rejected &&
             r.CommercialRegistrationNumber == registrationNumber);
         if (alreadyExists)
         {
@@ -45,37 +52,33 @@ public class MembershipController : ControllerBase
 
         // Put all the files in one list, with the kind of each one.
         var files = new List<(IFormFile File, string Kind)>();
-        if (dto.OwnerDocument != null)
+        if (dto.IdCopy != null)
         {
-            files.Add((dto.OwnerDocument, "وثيقة إثبات الشخصية"));
+            files.Add((dto.IdCopy, "صورة عن الهوية الشخصية"));
         }
-        if (dto.BusinessDocument != null)
+        if (dto.CommercialRegister != null)
         {
-            files.Add((dto.BusinessDocument, "وثيقة تسجيل المنشأة"));
+            files.Add((dto.CommercialRegister, "السجل التجاري"));
         }
-        foreach (var extra in dto.AdditionalDocuments)
+        if (dto.LeaseContract != null)
         {
-            files.Add((extra, "وثيقة إضافية"));
+            files.Add((dto.LeaseContract, "عقد إيجار"));
         }
 
-        // Check every file before saving anything (the page checks too, but the page can be skipped).
+        // Check every file before saving anything.
         foreach (var item in files)
         {
-            string extension = Path.GetExtension(item.File.FileName).ToLowerInvariant();
-            if (!AllowedExtensions.Contains(extension))
+            string? problem = UploadHelper.CheckFile(item.File);
+            if (problem != null)
             {
-                return BadRequest(new { message = "نوع الملف غير مسموح: " + item.File.FileName + ". الصيغ المسموحة: PDF و JPG و PNG" });
-            }
-            if (item.File.Length > MaxFileSize)
-            {
-                return BadRequest(new { message = "حجم الملف يتجاوز 5 MB: " + item.File.FileName });
+                return BadRequest(new { message = problem });
             }
         }
 
         var request = new ServiceRequest
         {
             RequestNumber = await RequestNumberHelper.NextNumber(_db),
-            UserId = LoginHelper.GetMemberId(User), // saved under the merchant's account if logged in
+            UserId = member.Id,
             Type = RequestType.Membership,
             Status = RequestStatus.Pending,
             OwnerName = dto.OwnerName.Trim(),
@@ -86,26 +89,12 @@ public class MembershipController : ControllerBase
             BusinessType = dto.BusinessType.Trim(),
             BusinessActivity = dto.BusinessActivity.Trim(),
             CommercialRegistrationNumber = registrationNumber,
-            Governorate = dto.Governorate.Trim(),
             BusinessAddress = dto.BusinessAddress.Trim()
         };
 
-        // Save each file with a random name, and remember its real name for the staff.
-        Directory.CreateDirectory(_uploadFolder);
         foreach (var item in files)
         {
-            string storedName = Guid.NewGuid().ToString("N") + Path.GetExtension(item.File.FileName).ToLowerInvariant();
-            using (var stream = System.IO.File.Create(Path.Combine(_uploadFolder, storedName)))
-            {
-                await item.File.CopyToAsync(stream);
-            }
-
-            request.Documents.Add(new RequestDocument
-            {
-                Kind = item.Kind,
-                OriginalName = Path.GetFileName(item.File.FileName),
-                StoredName = storedName
-            });
+            await UploadHelper.SaveFile(_env, request, item.File, item.Kind);
         }
 
         _db.Requests.Add(request);
@@ -158,16 +147,12 @@ public class MembershipFormDto
     [StringLength(50)]
     public string RegistrationNumber { get; set; } = "";
 
-    [Required(ErrorMessage = "المحافظة مطلوبة")]
-    [StringLength(50)]
-    public string Governorate { get; set; } = "";
-
     [Required(ErrorMessage = "عنوان المنشأة مطلوب")]
     [StringLength(300)]
     public string BusinessAddress { get; set; } = "";
 
-    // The attached files. All of them are optional.
-    public IFormFile? OwnerDocument { get; set; }
-    public IFormFile? BusinessDocument { get; set; }
-    public List<IFormFile> AdditionalDocuments { get; set; } = new();
+    // The attached files: ID copy, commercial register and lease contract. All of them are optional.
+    public IFormFile? IdCopy { get; set; }
+    public IFormFile? CommercialRegister { get; set; }
+    public IFormFile? LeaseContract { get; set; }
 }

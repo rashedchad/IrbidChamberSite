@@ -108,7 +108,7 @@
 
             <p class="staff-note">
                 <i class="fa-solid fa-user-tie"></i>
-                موظف في الغرفة؟ <a href="/academy-login/academy-login.html">دخول الموظفين</a>
+                موظف؟ <a href="/staff-login/staff-login.html">دخول موظفي الغرفة</a> · <a href="/academy-login/academy-login.html">موظفي مركز التدريب</a>
             </p>
 
         </section>
@@ -121,25 +121,26 @@
                     <h1>مرحباً، <span id="memberName"></span></h1>
                     <p>هنا تجد جميع طلباتك وتسجيلاتك في الدورات.</p>
                 </div>
-
-                <button type="button" class="logout-btn" onclick="logout()">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                    تسجيل الخروج
-                </button>
             </div>
+
+            <!-- بطاقة العضوية (من الخادم) -->
+            <div id="membershipCard"></div>
 
             <!-- روابط سريعة للخدمات -->
             <div class="quick-links">
                 <a href="/membership/membership.html"><i class="fa-solid fa-building"></i> تسجيل عضوية</a>
                 <a href="/renewal/renewal.html"><i class="fa-solid fa-rotate"></i> تجديد عضوية</a>
-                <a href="/certificate/certificate.html"><i class="fa-solid fa-certificate"></i> طلب شهادة</a>
+                <a href="/certificate/certificate.html"><i class="fa-solid fa-stamp"></i> شهادة المنشأ</a>
                 <a href="/academy/academy.html"><i class="fa-solid fa-graduation-cap"></i> أكاديمية التدريب</a>
-                <a href="/payment/payment.html"><i class="fa-solid fa-file-invoice-dollar"></i> الدفع الإلكتروني</a>
             </div>
 
             <!-- طلباتي -->
             <div class="member-section">
-                <h2><i class="fa-solid fa-file-lines"></i> طلباتي</h2>
+                <div class="section-head">
+                    <h2><i class="fa-solid fa-file-lines"></i> طلباتي</h2>
+                    <!-- أزرار التصفية حسب الحالة (مع العدد) -->
+                    <div class="filter-chips" id="requestFilters" role="group" aria-label="تصفية الطلبات"></div>
+                </div>
                 <div id="myRequests"></div>
             </div>
 

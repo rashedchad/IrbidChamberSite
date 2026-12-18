@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IrbidChamberSite.Features;
 
-// Academy page (academy.html): everyone sees the courses and can register in one (no account needed).
+// Academy page (academy.html): everyone sees the courses; a logged-in account is needed to register in one.
 [ApiController]
 public class AcademyController : ControllerBase
 {
@@ -54,6 +54,13 @@ public class AcademyController : ControllerBase
     [HttpPost("api/courses/{id:int}/register")]
     public async Task<IActionResult> Register(int id, CourseRegisterDto dto)
     {
+        // Business rule: only a logged-in account can register (no membership needed).
+        int? userId = LoginHelper.GetMemberId(User);
+        if (userId == null)
+        {
+            return Unauthorized(new { message = "يجب تسجيل الدخول أو إنشاء حساب أولاً للتسجيل في الدورة." });
+        }
+
         var course = await _db.Courses.FindAsync(id);
         if (course == null)
         {
@@ -81,7 +88,7 @@ public class AcademyController : ControllerBase
         _db.CourseRegistrations.Add(new CourseRegistration
         {
             CourseId = id,
-            UserId = LoginHelper.GetMemberId(User), // saved under the merchant's account if logged in
+            UserId = userId,
             FullName = dto.FullName.Trim(),
             Phone = phone,
             Email = dto.Email.Trim()

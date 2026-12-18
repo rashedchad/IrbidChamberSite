@@ -1,13 +1,14 @@
 namespace IrbidChamberSite.Models;
 
 // A bill the merchant pays on the payment portal (eFAWATEERcom simulation).
-// It is created when the staff accept a request (membership, renewal, certificate) or a course registration.
+// The logged-in merchant issues it on the payment portal for one of their accepted requests or course registrations,
+// and types the amount.
 // One bill belongs to exactly one of them: RequestId or CourseRegistrationId.
 public class Bill
 {
     public int Id { get; set; }
 
-    // The number the merchant uses to pay, like the eFAWATEERcom "billing number", for example 2026000001.
+    // The number the merchant uses to pay, like the eFAWATEERcom "billing number": 14 digits, for example 20261219483726.
     public string BillNumber { get; set; } = "";
 
     // What the bill is for, in Arabic, for example "رسوم تسجيل عضوية - R-2026-0001".

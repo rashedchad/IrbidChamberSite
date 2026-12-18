@@ -7,9 +7,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IrbidChamberSite.Features;
 
-// Academy dashboard (academy-dashboard.html): the staff see the course registrations and accept or reject them.
+// Academy dashboard (academy-dashboard.html): the academy staff see the course registrations and accept or reject them.
+// The merchant then pays the course fees on the payment portal.
 [ApiController]
-[Authorize(Roles = "Staff")]
+[Authorize(Roles = "AcademyStaff")]
 public class AcademyDashboardController : ControllerBase
 {
     private readonly AppDbContext _db;
@@ -38,7 +39,7 @@ public class AcademyDashboardController : ControllerBase
             r.Status,
             r.CreatedAt,
             courseTitle = r.Course?.Title,
-            // The bill for the course fees (payment portal), created when the registration is accepted.
+            // The bill for the course fees, once the merchant issued it on the payment portal.
             bill = BillHelper.Info(r.Bill)
         }));
     }
@@ -67,12 +68,6 @@ public class AcademyDashboardController : ControllerBase
         }
 
         registration.Status = dto.Decision;
-
-        // An accepted registration gets a bill for the course fees, paid on the payment portal.
-        if (dto.Decision == RequestStatus.Accepted && registration.Course != null)
-        {
-            await BillHelper.AddBillForRegistration(_db, registration, registration.Course);
-        }
 
         await _db.SaveChangesAsync();
 

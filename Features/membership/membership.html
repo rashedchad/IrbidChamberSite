@@ -32,8 +32,11 @@
             <p>غرفة تجارة إربد - بوابتكم لخدمات الأعمال</p>
         </div>
 
+        <!-- تظهر هنا رسالة "سجّل الدخول" لمن لم يسجل الدخول -->
+        <div id="gate"></div>
+
         <!-- نموذج تسجيل العضوية -->
-        <form id="membershipForm">
+        <form id="membershipForm" hidden>
 
             <!-- القسم الأول: البيانات الشخصية لمقدم الطلب -->
             <section class="form-section">
@@ -114,28 +117,8 @@
                         <input type="text" id="registrationNumber" placeholder="أدخل رقم السجل التجاري" maxlength="50" required>
                     </div>
 
-                    <!-- المحافظة -->
-                    <div class="form-group">
-                        <label for="governorate">المحافظة</label>
-                        <select id="governorate" required>
-                            <option value="">اختر المحافظة</option>
-                            <option value="إربد">إربد</option>
-                            <option value="عمان">عمان</option>
-                            <option value="الزرقاء">الزرقاء</option>
-                            <option value="جرش">جرش</option>
-                            <option value="عجلون">عجلون</option>
-                            <option value="المفرق">المفرق</option>
-                            <option value="البلقاء">البلقاء</option>
-                            <option value="مادبا">مادبا</option>
-                            <option value="الكرك">الكرك</option>
-                            <option value="الطفيلة">الطفيلة</option>
-                            <option value="معان">معان</option>
-                            <option value="العقبة">العقبة</option>
-                        </select>
-                    </div>
-
                     <!-- عنوان المنشأة -->
-                    <div class="form-group">
+                    <div class="form-group full">
                         <label for="businessAddress">عنوان المنشأة بالتفصيل</label>
                         <input type="text" id="businessAddress" placeholder="المدينة، المنطقة، الشارع" maxlength="300" required>
                     </div>
@@ -157,38 +140,31 @@
                     يرجى إرفاق الوثائق المطلوبة لاستكمال طلب تسجيل العضوية.
                 </p>
 
-                <div class="form-grid">
+                <div class="file-grid">
 
-                    <!-- إرفاق الوثيقة الأولى -->
-                    <div class="form-group">
-                        <label for="ownerDocument">وثيقة إثبات الشخصية</label>
-                        <input type="file" id="ownerDocument" accept=".pdf,.jpg,.jpeg,.png">
-                    </div>
+                    <!-- صورة الهوية -->
+                    <label class="file-box">
+                        <input type="file" id="idCopy" accept=".pdf,.jpg,.jpeg,.png">
+                        <i class="fa-solid fa-id-card"></i>
+                        <strong>صورة عن الهوية الشخصية</strong>
+                        <span class="file-name">اضغط لاختيار ملف</span>
+                    </label>
 
-                    <!-- إرفاق الوثيقة الثانية -->
-                    <div class="form-group">
-                        <label for="businessDocument">وثيقة تسجيل المنشأة</label>
-                        <input type="file" id="businessDocument" accept=".pdf,.jpg,.jpeg,.png">
-                    </div>
+                    <!-- السجل التجاري -->
+                    <label class="file-box">
+                        <input type="file" id="commercialRegister" accept=".pdf,.jpg,.jpeg,.png">
+                        <i class="fa-solid fa-file-contract"></i>
+                        <strong>السجل التجاري</strong>
+                        <span class="file-name">اضغط لاختيار ملف</span>
+                    </label>
 
-                    <!-- إرفاق وثائق إضافية -->
-                    <div class="form-group">
-                        <label for="additionalDocuments">وثائق إضافية (إن وجدت)</label>
-                        <input type="file" id="additionalDocuments" accept=".pdf,.jpg,.jpeg,.png" multiple>
-                    </div>
-
-                </div>
-
-                <!-- مكان عرض الملفات التي اختارها التاجر -->
-                <div id="filePreview" class="file-preview">
-
-                    <h3>
-                        <i class="fa-solid fa-paperclip"></i>
-                        الملفات المختارة
-                    </h3>
-
-                    <!-- ستظهر أسماء الملفات هنا تلقائيًا -->
-                    <ul id="fileList"></ul>
+                    <!-- عقد الإيجار -->
+                    <label class="file-box">
+                        <input type="file" id="leaseContract" accept=".pdf,.jpg,.jpeg,.png">
+                        <i class="fa-solid fa-house-circle-check"></i>
+                        <strong>عقد إيجار</strong>
+                        <span class="file-name">اضغط لاختيار ملف</span>
+                    </label>
 
                 </div>
 
@@ -208,6 +184,12 @@
                     <input type="checkbox" id="agreeTerms" required>
                     أقر بأن جميع البيانات المدخلة صحيحة، وأتحمل مسؤولية صحتها.
                 </label>
+
+                <!-- خطوة بعد العضوية -->
+                <div class="next-step-note">
+                    <i class="fa-solid fa-landmark"></i>
+                    <span>بعد الحصول على شهادة غرفة التجارة عليك مراجعة البلدية لاستكمال الإجراءات.</span>
+                </div>
 
             </div>
 

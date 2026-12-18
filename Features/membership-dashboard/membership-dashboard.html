@@ -6,18 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/images/logo.jpeg">
 
-    <title>إدارة طلبات الانتساب - غرفة تجارة إربد</title>
+    <title>لوحة موظفي الغرفة - غرفة تجارة إربد</title>
 
     <!-- ملف تنسيق لوحة الموظف -->
     <!-- شريط التنقل المشترك -->
     <link rel="stylesheet" href="/shared/site.css">
+    <link rel="stylesheet" href="/shared/staff-dashboard.css">
     <link rel="stylesheet" href="membership-dashboard.css">
 
     <!-- مكتبة Font Awesome للأيقونات -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
-<body>
+<body class="staff-page">
 
     <!-- شريط التنقل (نفسه في كل الصفحات) -->
     <div id="site-header"></div>
@@ -28,26 +29,32 @@
     <!-- الحاوية الرئيسية للوحة الموظف (تظهر بعد التأكد من أن الزائر موظف) -->
     <div class="membership-dashboard" id="dashboard" style="display: none;">
 
-        <!-- الشريط الجانبي -->
+        <!-- الشريط الجانبي: كل رابط يفتح قسماً من اللوحة -->
         <aside class="dashboard-sidebar">
 
             <div class="sidebar-header">
                 <i class="fa-solid fa-building"></i>
                 <h2>غرفة تجارة إربد</h2>
-                <p>لوحة الموظف</p>
+                <p>لوحة موظفي الغرفة</p>
             </div>
 
-            <!-- القائمة الجانبية -->
             <nav class="sidebar-menu">
 
-                <a href="/membership-dashboard/membership-dashboard.html" class="active">
+                <a href="#requests" data-view="requests" class="active">
                     <i class="fa-solid fa-file-circle-check"></i>
-                    إدارة طلبات الانتساب
+                    الطلبات
+                    <span class="menu-badge" id="pendingBadge" hidden></span>
                 </a>
 
-                <a href="/academy-dashboard/academy-dashboard.html">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                    مركز التدريب
+                <a href="#feedback" data-view="feedback">
+                    <i class="fa-solid fa-comments"></i>
+                    الملاحظات والأعطال
+                    <span class="menu-badge" id="feedbackBadge" hidden></span>
+                </a>
+
+                <a href="#news" data-view="news">
+                    <i class="fa-solid fa-newspaper"></i>
+                    الأخبار والفعاليات
                 </a>
 
                 <a href="/home/home.html">
@@ -67,85 +74,114 @@
         <!-- محتوى لوحة الموظف -->
         <main class="dashboard-content">
 
-            <!-- رأس الصفحة -->
             <header class="dashboard-header">
-
                 <div>
-                    <h1>إدارة طلبات الانتساب</h1>
-                    <p>عرض ومراجعة طلبات انتساب التجار</p>
+                    <h1 id="viewTitle">الطلبات</h1>
+                    <p id="viewSubtitle">طلبات العضوية والتجديد وشهادات المنشأ</p>
                 </div>
 
                 <div class="employee-info">
                     <i class="fa-solid fa-user-tie"></i>
                     <span id="employeeName">الموظف المختص</span>
                 </div>
-
             </header>
 
+            <!-- ==================== 1) الطلبات ==================== -->
+            <div class="dash-view" id="view-requests">
 
-            <!-- الإحصائيات -->
-            <section class="membership-stats" id="membershipStats">
+                <!-- بطاقات الإحصائيات: الضغط على بطاقة يعرض طلبات تلك الحالة فقط -->
+                <section class="membership-stats" id="membershipStats" aria-label="تصفية حسب الحالة"></section>
 
-                <!-- تملأ بواسطة JavaScript -->
+                <!-- رسمان بيانيان -->
+                <section class="charts-row">
+                    <div class="chart-card">
+                        <div class="chart-head">
+                            <h2>الطلبات خلال آخر 6 أشهر</h2>
+                            <span class="chart-note" id="monthNote"></span>
+                        </div>
+                        <div class="month-chart" id="monthChart"></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-head">
+                            <h2>الطلبات حسب النوع</h2>
+                        </div>
+                        <div class="type-chart" id="typeChart"></div>
+                    </div>
+                </section>
 
-            </section>
+                <!-- نوع الطلب + البحث -->
+                <section class="membership-search">
+                    <div class="type-tabs" id="typeTabs" role="group" aria-label="نوع الطلب"></div>
 
-            <!-- البحث عن الطلبات -->
-            <section class="membership-search">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchMembership" aria-label="بحث" placeholder="ابحث برقم الطلب أو اسم التاجر أو المنشأة...">
+                    </div>
+                </section>
 
-                <div class="search-box">
+                <!-- جدول الطلبات -->
+                <section class="membership-table-section">
 
-                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <div class="table-header">
+                        <h2 id="tableTitle">كل الطلبات</h2>
+                        <span class="table-count" id="tableCount"></span>
+                    </div>
 
-                    <input type="text" id="searchMembership" placeholder="ابحث برقم الطلب أو اسم التاجر أو المنشأة...">
+                    <div class="table-container">
+                        <table id="membershipTable">
+                            <thead>
+                                <tr>
+                                    <th>الرقم المرجعي</th>
+                                    <th>نوع الطلب</th>
+                                    <th>اسم التاجر</th>
+                                    <th>اسم المنشأة</th>
+                                    <th>تاريخ الطلب</th>
+                                    <th>الحالة</th>
+                                    <th>الدفع</th>
+                                    <th>الإجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="membershipTableBody"></tbody>
+                        </table>
+                    </div>
 
+                </section>
+            </div>
+
+            <!-- ==================== 2) الملاحظات ==================== -->
+            <div class="dash-view" id="view-feedback" hidden>
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2><i class="fa-solid fa-comments"></i> ملاحظات الزوار وأعطال الموقع</h2>
+                        <div class="filter-chips" id="feedbackFilters" role="group" aria-label="تصفية الملاحظات"></div>
+                    </div>
+                    <p class="panel-hint">تصل هذه الملاحظات من زر «ملاحظاتك» الموجود في كل صفحات الموقع.</p>
+                    <div id="feedbackList" class="feedback-list"></div>
                 </div>
+            </div>
 
-                <!-- نوع الطلبات المعروضة (طلبات التجديد والشهادات تدار من هنا أيضاً) -->
-                <select id="typeFilter" class="type-filter">
-                    <option value="Membership" selected>طلبات العضوية</option>
-                    <option value="Renewal">طلبات تجديد العضوية</option>
-                    <option value="Certificate">طلبات الشهادات</option>
-                    <option value="">جميع الطلبات</option>
-                </select>
-
-            </section>
-
-            <!-- جدول الطلبات -->
-            <section class="membership-table-section">
-
-                <div class="table-header">
-                    <h2>طلبات الانتساب</h2>
+            <!-- ==================== 3) الأخبار ==================== -->
+            <div class="dash-view" id="view-news" hidden>
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2><i class="fa-solid fa-newspaper"></i> الأخبار والفعاليات والإعلانات والعطاءات</h2>
+                        <button type="button" class="add-btn" id="addArticleBtn"><i class="fa-solid fa-plus"></i> إضافة خبر</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>العنوان</th>
+                                    <th>النوع</th>
+                                    <th>التاريخ</th>
+                                    <th>الإجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="newsTableBody"></tbody>
+                        </table>
+                    </div>
                 </div>
-
-                <div class="table-container">
-
-                    <table id="membershipTable">
-
-                        <thead>
-                            <tr>
-                                <th>الرقم المرجعي</th>
-                                <th>نوع الطلب</th>
-                                <th>اسم التاجر</th>
-                                <th>اسم المنشأة</th>
-                                <th>تاريخ الطلب</th>
-                                <th>الحالة</th>
-                                <th>الإجراء</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="membershipTableBody">
-
-                            <!-- سيتم عرض الطلبات بواسطة JavaScript -->
-
-                        </tbody>
-
-                    </table>
-
-                </div>
-
-            </section>
-
+            </div>
 
             <!-- نافذة تفاصيل طلب الانتساب -->
             <div class="request-modal" id="requestModal">
@@ -154,7 +190,7 @@
 
                     <!-- رأس النافذة -->
                     <div class="modal-header">
-                        <h2>تفاصيل طلب الانتساب</h2>
+                        <h2 id="modalTitle">تفاصيل الطلب</h2>
 
                         <button type="button" id="closeRequestModal" class="close-modal">
                             <i class="fa-solid fa-xmark"></i>
@@ -214,8 +250,8 @@
                             </div>
 
                             <div>
-                                <span>المحافظة</span>
-                                <strong id="detailGovernorate">-</strong>
+                                <span>رقم العضوية</span>
+                                <strong id="detailMembershipNumber">-</strong>
                             </div>
 
                             <div>
@@ -252,7 +288,7 @@
                                 <strong id="detailType">-</strong>
                             </div>
 
-                            <!-- فاتورة الرسوم (بوابة الدفع)، تصدر عند قبول الطلب -->
+                            <!-- الفاتورة: يصدرها التاجر من بوابة الدفع بعد قبول الطلب -->
                             <div>
                                 <span>الدفع</span>
                                 <strong id="detailBill">-</strong>
@@ -264,9 +300,14 @@
                                 <strong id="detailAccount">-</strong>
                             </div>
 
-                            <!-- ملاحظات التاجر أو نوع الشهادة (طلبات التجديد والشهادات) -->
+                            <!-- شهادة المنشأ: النوع وبلد الوجهة ووصف البضاعة -->
                             <div>
-                                <span>التفاصيل</span>
+                                <span>نوع شهادة المنشأ</span>
+                                <strong id="detailOrigin">-</strong>
+                            </div>
+
+                            <div>
+                                <span>البضاعة</span>
                                 <strong id="detailDetails">-</strong>
                             </div>
 
@@ -314,13 +355,13 @@
                 &times;
             </button>
 
-            <h3>رفض طلب الانتساب</h3>
+            <h3>رفض الطلب</h3>
 
             <p>يرجى كتابة سبب رفض الطلب ليتمكن التاجر من معرفة سبب الرفض.</p>
 
             <label for="rejectionReason">سبب الرفض</label>
 
-            <textarea id="rejectionReason" rows="4" maxlength="500" placeholder="اكتب سبب رفض طلب الانتساب..."></textarea>
+            <textarea id="rejectionReason" rows="4" maxlength="500" placeholder="اكتب سبب رفض الطلب..."></textarea>
 
             <div class="reject-modal-actions">
 
@@ -336,6 +377,43 @@
 
         </div>
 
+    </div>
+
+    <!-- نافذة إضافة / تعديل خبر -->
+    <div class="reject-modal" id="articleModal">
+        <form class="reject-modal-content article-form" id="articleForm">
+
+            <button type="button" class="close-reject-modal" id="closeArticleModal" aria-label="إغلاق">&times;</button>
+
+            <h3 id="articleFormTitle">إضافة خبر</h3>
+
+            <label for="articleTitle">العنوان</label>
+            <input id="articleTitle" type="text" maxlength="200" required>
+
+            <div class="article-form-row">
+                <div>
+                    <label for="articleType">النوع</label>
+                    <select id="articleType">
+                        <option value="News">خبر</option>
+                        <option value="Event">فعالية</option>
+                        <option value="Announcement">إعلان</option>
+                        <option value="Tender">عطاء</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="articleDate">التاريخ (للفعالية: موعدها)</label>
+                    <input id="articleDate" type="date" required>
+                </div>
+            </div>
+
+            <label for="articleBody">النص (اترك سطراً فارغاً بين الفقرات)</label>
+            <textarea id="articleBody" rows="8" required></textarea>
+
+            <div class="reject-modal-actions">
+                <button type="button" id="cancelArticleBtn">إلغاء</button>
+                <button type="submit" class="save-btn">حفظ</button>
+            </div>
+        </form>
     </div>
 
     <!-- الملف المشترك ثم ملف لوحة الموظف -->

@@ -1,18 +1,14 @@
 using System.ComponentModel.DataAnnotations;
-using System.Security.Claims;
 using IrbidChamberSite.Data;
 using IrbidChamberSite.Helpers;
 using IrbidChamberSite.Models;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace IrbidChamberSite.Features;
 
-// Staff login page (academy-login.html): log in, log out, and "who am I".
-// Only staff accounts can log in here. Merchants log in on the account page (AccountController).
-// "me" and "logout" are used by every page (navigation bar) for staff and merchants.
+// Academy staff login page (academy-login.html): only training center staff (AcademyStaff) log in here.
+// Chamber staff use the chamber staff login (StaffLoginController), merchants use the account page.
 [ApiController]
 public class AcademyLoginController : ControllerBase
 {
@@ -23,8 +19,8 @@ public class AcademyLoginController : ControllerBase
         _db = db;
     }
 
-    // POST /api/auth/login: checks the email and password, then writes the login cookie.
-    [HttpPost("api/auth/login")]
+    // POST /api/auth/academy-login: checks the email and password, then writes the login cookie.
+    [HttpPost("api/auth/academy-login")]
     public async Task<IActionResult> Login(LoginDto dto)
     {
         string email = dto.Email.Trim().ToLowerInvariant();
@@ -37,43 +33,18 @@ public class AcademyLoginController : ControllerBase
             return Unauthorized(new { message = "البريد الإلكتروني أو كلمة المرور غير صحيحة" });
         }
 
-        // A merchant account cannot use the staff login.
-        if (user.Role != UserRole.Staff)
+        // Only academy staff accounts can use this login.
+        if (user.Role != UserRole.AcademyStaff)
         {
-            return BadRequest(new { message = "هذا الحساب ليس حساب موظف. سجّل الدخول من صفحة حسابي." });
+            return BadRequest(new { message = "هذا الحساب ليس حساب موظف في مركز التدريب." });
         }
 
         await LoginHelper.SignIn(HttpContext, user);
         return Ok(new { fullName = user.FullName, role = user.Role });
     }
-
-    // POST /api/auth/logout: removes the login cookie.
-    [HttpPost("api/auth/logout")]
-    public async Task<IActionResult> Logout()
-    {
-        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-        return Ok();
-    }
-
-    // GET /api/auth/me: tells the website if someone is logged in, and who.
-    [HttpGet("api/auth/me")]
-    public IActionResult Me()
-    {
-        if (User.Identity?.IsAuthenticated != true)
-        {
-            return Ok(new { isLoggedIn = false });
-        }
-
-        return Ok(new
-        {
-            isLoggedIn = true,
-            fullName = User.Identity.Name,
-            role = User.FindFirst(ClaimTypes.Role)?.Value
-        });
-    }
 }
 
-// The data of the login form.
+// The data of the staff login forms (chamber staff and academy staff).
 public class LoginDto
 {
     [Required(ErrorMessage = "البريد الإلكتروني مطلوب")]

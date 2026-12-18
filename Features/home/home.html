@@ -68,31 +68,6 @@
             </form>
         </section>
 
-        <!-- ===== Quick payment box: pay a bill by its number, or get the bill from the request number ===== -->
-        <section class="pay-strip reveal" id="pay">
-            <div class="track-text">
-                <i class="fa-solid fa-wallet"></i>
-                <div>
-                    <h2>بوابة الدفع الإلكتروني</h2>
-                    <p>ادفع رسومك عبر إي فواتيركم بأمان، دون مراجعة الغرفة.</p>
-                </div>
-            </div>
-
-            <form class="pay-form" id="pay-form">
-                <!-- Two choices: the visitor has the bill number, or only the request number -->
-                <div class="pay-switch" role="radiogroup" aria-label="ماذا لديك؟">
-                    <label><input type="radio" name="pay-kind" value="bill" checked> لدي رقم فاتورة</label>
-                    <label><input type="radio" name="pay-kind" value="request"> لدي رقم طلب</label>
-                </div>
-                <div class="pay-row">
-                    <label for="pay-input" class="visually-hidden">رقم الفاتورة</label>
-                    <input id="pay-input" type="text" placeholder="مثال: 2026000001" dir="ltr" required>
-                    <button type="submit"><i class="fa-solid fa-lock"></i> <span id="pay-btn-text">ادفع الآن</span></button>
-                </div>
-                <p class="pay-note"><i class="fa-solid fa-shield-halved"></i> رقم الفاتورة يظهر بعد قبول طلبك، في صفحة المتابعة وفي «حسابي».</p>
-            </form>
-        </section>
-
         <!-- ===== E-services ===== -->
         <section class="quick-services" id="services">
             <div class="section-head reveal">
@@ -125,23 +100,54 @@
 
                 <a href="/certificate/certificate.html" class="service-card reveal">
                     <span class="service-num">03</span>
-                    <span class="service-icon c3"><i class="fa-solid fa-certificate"></i></span>
+                    <span class="service-icon c3"><i class="fa-solid fa-stamp"></i></span>
                     <div class="service-text">
-                        <h3>طلب شهادة</h3>
-                        <p>اطلب الشهادة التي تحتاجها لمعاملاتك من الغرفة.</p>
+                        <h3>شهادة المنشأ</h3>
+                        <p>شهادة منشأ أجنبي أو عربي لبضائعك المصدّرة.</p>
                     </div>
                     <span class="service-go"><i class="fa-solid fa-arrow-left"></i></span>
                 </a>
 
-                <a href="/academy/academy.html" class="service-card reveal">
+                <a href="/payment/payment.html" class="service-card reveal">
                     <span class="service-num">04</span>
-                    <span class="service-icon c5"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <span class="service-icon c4"><i class="fa-solid fa-wallet"></i></span>
                     <div class="service-text">
-                        <h3>أكاديمية التدريب</h3>
-                        <p>دورات عملية لأصحاب الأعمال وموظفيهم.</p>
+                        <h3>بوابة الدفع الإلكتروني</h3>
+                        <p>ادفع رسوم طلباتك ودوراتك عبر إي فواتيركم برقم فاتورة.</p>
                     </div>
                     <span class="service-go"><i class="fa-solid fa-arrow-left"></i></span>
                 </a>
+            </div>
+        </section>
+
+        <!-- ===== Training academy: a block of its own, with the next courses (home.js fills them) ===== -->
+        <section class="academy-block" id="academy">
+            <div class="academy-intro reveal">
+                <span class="section-kicker gold">أكاديمية التدريب</span>
+                <h2>طوّر مهاراتك ومهارات فريقك</h2>
+                <p>مركز التدريب في غرفة تجارة إربد يقدّم دورات عملية قصيرة لأصحاب الأعمال وموظفيهم وللباحثين عن عمل، يقدمها مدربون معتمدون وبشهادات حضور.</p>
+
+                <div class="academy-stats">
+                    <div><strong id="academy-courses">0</strong><span>دورة متاحة</span></div>
+                    <div><strong id="academy-categories">0</strong><span>مجالات تدريب</span></div>
+                    <div><strong id="academy-seats">0</strong><span>مقعد متاح</span></div>
+                </div>
+
+                <ul class="academy-points">
+                    <li><i class="fa-solid fa-laptop-code"></i> تكنولوجيا وبرمجة</li>
+                    <li><i class="fa-solid fa-briefcase"></i> إدارة وأعمال ومحاسبة</li>
+                    <li><i class="fa-solid fa-bullhorn"></i> تسويق إلكتروني</li>
+                    <li><i class="fa-solid fa-language"></i> لغات</li>
+                </ul>
+
+                <a href="/academy/academy.html" class="academy-btn">تصفح جميع الدورات <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+
+            <div class="academy-next reveal">
+                <h3><i class="fa-regular fa-calendar"></i> دورات تبدأ قريباً</h3>
+                <div id="academy-list" class="academy-list">
+                    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+                </div>
             </div>
         </section>
 

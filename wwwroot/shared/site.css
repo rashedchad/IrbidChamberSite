@@ -344,7 +344,7 @@ textarea:focus-visible {
 
 .footer-container {
     display: grid;
-    grid-template-columns: 1.3fr 1fr 1fr 1.3fr;
+    grid-template-columns: 1.1fr 0.9fr 1.6fr 1.3fr;
     gap: 35px;
     padding-bottom: 40px;
     max-width: 1250px;
@@ -404,30 +404,6 @@ textarea:focus-visible {
     transform: translateX(-5px);
 }
 
-.social-links {
-    display: flex;
-    gap: 10px;
-}
-
-.social-links a {
-    width: 38px;
-    height: 38px;
-    background-color: rgba(255, 255, 255, 0.1);
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.social-links a:hover {
-    background-color: var(--teal);
-    color: var(--navy);
-    transform: translateY(-4px);
-}
-
 .footer-map iframe {
     width: 100%;
     height: 160px;
@@ -462,7 +438,7 @@ textarea:focus-visible {
     margin: 0;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
     .footer-container { grid-template-columns: 1fr 1fr; }
 }
 
@@ -499,4 +475,362 @@ textarea:focus-visible {
 
 .to-top:hover {
     background: var(--navy);
+}
+
+/* ===== Footer: important links (two columns), phone / email and social icons ===== */
+.footer-links-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+}
+
+.footer-links-grid a {
+    color: #c6d6ea;
+    text-decoration: none;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.footer-links-grid a:hover {
+    color: white;
+}
+
+.footer-column > a.footer-contact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+}
+
+.footer-contact i {
+    color: var(--teal);
+    width: 16px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    background: var(--teal);
+    color: var(--navy);
+    transform: translateY(-4px);
+}
+
+@media (max-width: 550px) {
+    .footer-links-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== Feedback button and its small form (added by common.js on visitor pages) ===== */
+.feedback-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 850;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 30px;
+    background: var(--coral);
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(255, 120, 91, 0.4);
+    transition: 0.3s;
+}
+
+.feedback-btn:hover,
+.feedback-btn.open {
+    background: #f0623f;
+    transform: translateY(-2px);
+}
+
+.feedback-box {
+    position: fixed;
+    right: 20px;
+    bottom: 80px;
+    z-index: 850;
+    width: min(360px, calc(100vw - 40px));
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(16, 44, 70, 0.25);
+    animation: feedback-in 0.25s ease;
+}
+
+@keyframes feedback-in {
+    from { opacity: 0; transform: translateY(12px); }
+}
+
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+}
+
+.feedback-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--navy);
+    font-size: 16px;
+}
+
+.feedback-close {
+    border: none;
+    background: var(--bg);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.feedback-kinds {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.feedback-kinds label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 6px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.feedback-kinds input {
+    position: absolute;
+    opacity: 0;
+}
+
+.feedback-kinds label:has(input:checked) {
+    border-color: var(--coral);
+    background: #fff3f0;
+    color: #c4472b;
+    font-weight: 700;
+}
+
+.feedback-kinds label:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+}
+
+.feedback-form textarea,
+.feedback-form input:not([type=radio]) {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.feedback-form textarea:focus,
+.feedback-form input:focus {
+    outline: none;
+    border-color: var(--blue);
+}
+
+.feedback-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.feedback-msg {
+    font-size: 13px;
+}
+
+.feedback-msg.ok { color: #2a9248; }
+.feedback-msg.error { color: #c0392b; }
+
+.feedback-send {
+    padding: 11px;
+    border: none;
+    border-radius: 10px;
+    background: var(--navy);
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.feedback-send:hover {
+    background: var(--blue);
+}
+
+@media (max-width: 600px) {
+    .feedback-btn span { display: none; }
+    .feedback-btn { padding: 14px; border-radius: 50%; }
+}
+
+/* ===== "Log in first" / "members only" card (memberGate() in common.js) ===== */
+.gate-card {
+    max-width: 560px;
+    margin: 30px auto;
+    padding: 40px 32px;
+    background: white;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(23, 68, 119, 0.1);
+    border-top: 5px solid var(--coral);
+}
+
+.gate-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 16px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff1ec;
+    color: var(--coral);
+    font-size: 30px;
+}
+
+.gate-card h2 {
+    margin: 0 0 10px;
+    color: var(--navy);
+}
+
+.gate-card p {
+    margin: 0 0 22px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.gate-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.gate-btn {
+    display: inline-block;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 12px;
+    background: var(--navy);
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.gate-btn:hover {
+    background: var(--blue);
+}
+
+.gate-btn.light {
+    background: var(--sky);
+    color: var(--navy);
+}
+
+/* ===== File boxes: Arabic file pickers (setupFileBoxes() in common.js) ===== */
+.file-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+}
+
+.file-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 22px 14px;
+    border: 2px dashed #c6d3e4;
+    border-radius: 16px;
+    background: #f8fbff;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.file-box:hover,
+.file-box:focus-within {
+    border-color: var(--blue);
+    background: #eef5ff;
+}
+
+/* The real input is hidden but still works with the keyboard (focus-within above). */
+.file-box input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.file-box > i {
+    font-size: 28px;
+    color: var(--blue);
+}
+
+.file-box strong {
+    color: var(--navy);
+    font-size: 14.5px;
+}
+
+.file-box .file-name {
+    font-size: 12.5px;
+    color: var(--muted);
+    word-break: break-all;
+}
+
+.file-box.has-file {
+    border-style: solid;
+    border-color: #2a9248;
+    background: #effaf2;
+}
+
+.file-box.has-file > i {
+    color: #2a9248;
+}
+
+.file-box.has-file .file-name {
+    color: #1f7a3b;
+    font-weight: 600;
+}
+
+.file-box.has-file::after {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    color: #2a9248;
 }

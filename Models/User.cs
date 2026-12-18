@@ -1,7 +1,7 @@
 namespace IrbidChamberSite.Models;
 
 // A person who can log in: a Member (merchant, signs up on the account page)
-// or a Staff (chamber employee, created by the seed data, logs in on the staff login page).
+// or a staff member (ChamberStaff or AcademyStaff, created by the seed data, each with its own login page).
 public class User
 {
     public int Id { get; set; }
@@ -13,4 +13,12 @@ public class User
 
     public UserRole Role { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    // The chamber membership number, for example 100001. It is given when the staff accept
+    // the merchant's membership request. Empty = not a member yet.
+    // Renewal, certificate of origin and payment need it.
+    public string? MembershipNumber { get; set; }
+
+    // The last day the membership is valid. Accepting a membership or a renewal adds one year.
+    public DateTime? MembershipExpiresAt { get; set; }
 }

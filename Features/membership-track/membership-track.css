@@ -324,3 +324,10 @@ body {
     line-height: 1.9;
     white-space: pre-wrap;
 }
+
+/* A pending request: fees can be paid after the decision */
+.bill-box.waiting {
+    background-color: #fff9ec;
+    border-color: #f3e1b3;
+    border-right-color: #d99a00;
+}

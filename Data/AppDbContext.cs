@@ -18,6 +18,7 @@ public class AppDbContext : DbContext
     public DbSet<CourseRegistration> CourseRegistrations => Set<CourseRegistration>();
     public DbSet<Bill> Bills => Set<Bill>();
     public DbSet<Article> Articles => Set<Article>();
+    public DbSet<Feedback> Feedbacks => Set<Feedback>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -29,8 +30,12 @@ public class AppDbContext : DbContext
             // Two users cannot have the same email.
             e.HasIndex(u => u.Email).IsUnique();
 
-            // Save the role as text ("Staff") instead of a number.
+            // Save the role as text ("ChamberStaff") instead of a number.
             e.Property(u => u.Role).HasConversion<string>().HasMaxLength(20);
+
+            // Two members cannot have the same membership number (empty numbers are allowed many times).
+            e.Property(u => u.MembershipNumber).HasMaxLength(20);
+            e.HasIndex(u => u.MembershipNumber).IsUnique().HasFilter("[MembershipNumber] IS NOT NULL");
         });
 
         modelBuilder.Entity<ServiceRequest>(e =>
@@ -49,7 +54,9 @@ public class AppDbContext : DbContext
             e.Property(r => r.Email).HasMaxLength(200);
             e.Property(r => r.BusinessType).HasMaxLength(50);
             e.Property(r => r.BusinessActivity).HasMaxLength(200);
-            e.Property(r => r.Governorate).HasMaxLength(50);
+            e.Property(r => r.MembershipNumber).HasMaxLength(20);
+            e.Property(r => r.OriginType).HasConversion<string>().HasMaxLength(20);
+            e.Property(r => r.DestinationCountry).HasMaxLength(100);
             e.Property(r => r.BusinessAddress).HasMaxLength(300);
             e.Property(r => r.Details).HasMaxLength(1000);
             e.Property(r => r.StaffNote).HasMaxLength(500);
@@ -109,6 +116,15 @@ public class AppDbContext : DbContext
             e.Property(a => a.Title).HasMaxLength(200);
             e.Property(a => a.Type).HasConversion<string>().HasMaxLength(20);
             e.Property(a => a.ImagePath).HasMaxLength(200);
+        });
+
+        modelBuilder.Entity<Feedback>(e =>
+        {
+            e.Property(f => f.Kind).HasConversion<string>().HasMaxLength(20);
+            e.Property(f => f.Message).HasMaxLength(2000);
+            e.Property(f => f.Name).HasMaxLength(100);
+            e.Property(f => f.Email).HasMaxLength(200);
+            e.Property(f => f.PageUrl).HasMaxLength(300);
         });
     }
 }

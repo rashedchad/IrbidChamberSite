@@ -1,6 +1,6 @@
 namespace IrbidChamberSite.Models;
 
-// One person who asked to join one course. Anyone can register (no account needed),
+// One person who asked to join one course. A logged-in account is needed to register,
 // then the academy staff accept or reject the registration.
 public class CourseRegistration
 {
@@ -9,7 +9,7 @@ public class CourseRegistration
     public int CourseId { get; set; }
     public Course? Course { get; set; }
 
-    // The merchant account, if the person was logged in when they registered. Empty for a guest.
+    // The account that registered.
     public int? UserId { get; set; }
     public User? User { get; set; }
 
@@ -19,7 +19,7 @@ public class CourseRegistration
 
     public RequestStatus Status { get; set; } = RequestStatus.Pending;
 
-    // The bill for the course fees, created when the academy staff accept the registration.
+    // The bill for the course fees, issued by the merchant on the payment portal after the registration is accepted.
     public Bill? Bill { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

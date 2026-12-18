@@ -1,6 +1,6 @@
 namespace IrbidChamberSite.Models;
 
-// One request sent by a merchant: membership, renewal or certificate. No account is needed to send it.
+// One request sent by a logged-in merchant: membership, renewal or certificate of origin.
 // (Saved in the "Requests" table.)
 public class ServiceRequest
 {
@@ -9,7 +9,7 @@ public class ServiceRequest
     // The number the merchant uses to track the request, for example R-2026-0001.
     public string RequestNumber { get; set; } = "";
 
-    // The merchant account that sent the request, if the merchant was logged in. Empty for a guest.
+    // The merchant account that sent the request (a merchant must be logged in to send one).
     public int? UserId { get; set; }
     public User? User { get; set; }
 
@@ -26,10 +26,16 @@ public class ServiceRequest
     public string? Email { get; set; }
     public string? BusinessType { get; set; }
     public string? BusinessActivity { get; set; }
-    public string? Governorate { get; set; }
     public string? BusinessAddress { get; set; }
 
-    // Free text, for example the kind of certificate. Optional.
+    // Renewal: the membership number being renewed.
+    public string? MembershipNumber { get; set; }
+
+    // Certificate of origin: the kind (foreign or Arab League), where the goods go, and what they are.
+    public OriginType? OriginType { get; set; }
+    public string? DestinationCountry { get; set; }
+
+    // Free text: the goods description for a certificate, or notes. Optional.
     public string? Details { get; set; }
 
     // The note the staff writes when they accept or reject. Optional.
@@ -41,6 +47,6 @@ public class ServiceRequest
     // The files attached to the request (identity document, registration document...).
     public List<RequestDocument> Documents { get; set; } = new();
 
-    // The bill to pay, created when the staff accept the request. Empty before that.
+    // The bill to pay. The merchant issues it on the payment portal after the staff accept the request.
     public Bill? Bill { get; set; }
 }

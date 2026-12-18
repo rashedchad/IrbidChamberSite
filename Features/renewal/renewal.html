@@ -6,41 +6,81 @@
     <link rel="icon" href="/images/logo.jpeg">
     <title>تجديد عضوية - غرفة تجارة إربد</title>
     <link rel="stylesheet" href="/shared/site.css">
-    <link rel="stylesheet" href="/shared/pages.css">
+    <link rel="stylesheet" href="/shared/service-form.css">
+    <link rel="stylesheet" href="renewal.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
     <div id="site-header"></div>
 
-    <main class="page-main" style="max-width: 640px;">
-        <h1 class="page-title">تجديد عضوية</h1>
-        <p class="page-subtitle">جدد عضوية منشأتك إلكترونياً بإدخال بياناتها.</p>
+    <main class="service-page">
+        <div class="service-hero">
+            <div class="service-hero-icon"><i class="fa-solid fa-rotate"></i></div>
+            <div>
+                <h1>تجديد العضوية</h1>
+                <p>جدّد عضويتك في غرفة تجارة إربد خلال دقيقة: أدخل رقم العضوية وأرفق ملفاً واحداً.</p>
+            </div>
+        </div>
 
-        <div id="message" class="message"></div>
+        <!-- "Log in first" / "members only" card (memberGate in common.js) -->
+        <div id="gate"></div>
 
-        <form id="request-form" class="card">
-            <div class="form-row">
-                <label for="establishmentName">اسم المنشأة</label>
-                <input id="establishmentName" name="establishmentName" type="text" maxlength="200" required>
+        <form id="renewal-form" hidden novalidate>
+            <!-- The member's card: number, establishment and how long is left -->
+            <div class="member-card" id="member-card">
+                <div class="member-card-info">
+                    <span class="member-card-label">بطاقة العضوية</span>
+                    <strong id="card-name">-</strong>
+                    <span>رقم العضوية: <b id="card-number" dir="ltr">-</b></span>
+                </div>
+                <div class="member-card-time">
+                    <div class="time-ring" id="time-ring"><span id="time-left">-</span></div>
+                    <small id="time-text">-</small>
+                </div>
             </div>
-            <div class="form-row">
-                <label for="commercialRegistrationNumber">رقم السجل التجاري</label>
-                <input id="commercialRegistrationNumber" name="commercialRegistrationNumber" type="text" maxlength="50" required>
+
+            <ol class="steps-bar">
+                <li id="step-1"><b>1</b><span>رقم العضوية</span></li>
+                <li id="step-2"><b>2</b><span>المرفق</span></li>
+                <li id="step-3"><b>3</b><span>الإرسال</span></li>
+            </ol>
+
+            <div id="form-error" class="form-error" role="alert"></div>
+
+            <section class="service-card">
+                <h2><i class="fa-solid fa-hashtag"></i> رقم العضوية</h2>
+                <div class="field">
+                    <label for="membershipNumber">أدخل رقم العضوية</label>
+                    <div class="number-row">
+                        <input id="membershipNumber" type="text" inputmode="numeric" maxlength="20" placeholder="مثال: 100001" autocomplete="off" required>
+                        <button type="button" class="fill-btn" id="fill-number">استخدم رقمي</button>
+                    </div>
+                    <div class="field-hint" id="number-check">رقم العضوية موجود في صفحة حسابي وعلى شهادة العضوية.</div>
+                </div>
+            </section>
+
+            <section class="service-card">
+                <h2><i class="fa-solid fa-paperclip"></i> المرفق</h2>
+                <label class="file-box wide">
+                    <input type="file" id="document" accept=".pdf,.jpg,.jpeg,.png">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <strong>صورة عن الهوية الشخصية أو صورة عن شهادة العضوية القديمة</strong>
+                    <span class="file-name">اضغط لاختيار ملف (PDF أو JPG أو PNG، حتى 5 MB)</span>
+                </label>
+            </section>
+
+            <div class="info-note">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>بعد قبول الطلب تُضاف سنة كاملة إلى عضويتك، ويمكنك دفع رسوم التجديد من بوابة الدفع الإلكتروني.</span>
             </div>
-            <div class="form-row">
-                <label for="ownerName">اسم المالك</label>
-                <input id="ownerName" name="ownerName" type="text" maxlength="150" required>
-            </div>
-            <div class="form-row">
-                <label for="phone">رقم الهاتف</label>
-                <input id="phone" name="phone" type="tel" maxlength="30" required>
-            </div>
-            <div class="form-row">
-                <label for="details">ملاحظات (اختياري)</label>
-                <textarea id="details" name="details" rows="3" maxlength="1000"></textarea>
-            </div>
-            <button type="submit" class="btn">إرسال الطلب</button>
+
+            <button type="submit" class="send-btn" id="send-btn" disabled>
+                <i class="fa-solid fa-paper-plane"></i> إرسال طلب التجديد
+            </button>
         </form>
+
+        <!-- Shown after the request is sent -->
+        <div id="done" hidden></div>
     </main>
 
     <div id="site-footer"></div>

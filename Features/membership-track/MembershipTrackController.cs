@@ -38,9 +38,10 @@ public class MembershipTrackController : ControllerBase
             request.Status,
             request.OwnerName,
             request.EstablishmentName,
+            request.OriginType,
             request.StaffNote,
             request.CreatedAt,
-            // The bill to pay on the payment portal (only after the request is accepted).
+            // The bill, once the merchant issued it on the payment portal (after the request is accepted).
             bill = BillHelper.Info(request.Bill)
         });
     }

@@ -10,7 +10,7 @@ namespace IrbidChamberSite.Features;
 // Course management page (academy-courses.html): the staff add, edit and delete courses.
 // The list of courses itself comes from AcademyController (GET /api/courses).
 [ApiController]
-[Authorize(Roles = "Staff")]
+[Authorize(Roles = "AcademyStaff")]
 public class AcademyCoursesController : ControllerBase
 {
     private readonly AppDbContext _db;

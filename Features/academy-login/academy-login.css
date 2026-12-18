@@ -168,3 +168,28 @@ body {
 .login-back:hover {
     color: #c49a45;
 }
+
+/* Link to the other staff login page (chamber staff / academy staff) */
+.login-switch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 11px;
+    border: 1px dashed #c9d3e0;
+    border-radius: 10px;
+    color: #102c46;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.login-switch:hover {
+    border-color: #c49a45;
+    background: #fdf8ee;
+}
+
+.login-back {
+    display: block;
+}

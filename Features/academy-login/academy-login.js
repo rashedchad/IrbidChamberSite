@@ -1,6 +1,6 @@
-// Staff login page (academy-login.html). Staff only: POST /api/auth/login (AcademyLoginController.cs).
+// Academy staff login page (academy-login.html). Academy staff only: POST /api/auth/academy-login (AcademyLoginController.cs).
 // After login it opens the staff page the user came from, or the academy dashboard.
-// Merchants have their own login page: /account/account.html.
+// Chamber staff log in on /staff-login/staff-login.html, merchants on /account/account.html.
 
 const loginForm = document.getElementById("employeeLoginForm");
 const emailInput = document.getElementById("username");
@@ -38,8 +38,8 @@ loginForm.addEventListener("submit", async function (event) {
     loginError.style.display = "none";
 
     try {
-        // The server accepts only staff accounts here (merchants use the account page).
-        await api("/api/auth/login", "POST", {
+        // The server accepts only academy staff accounts here.
+        await api("/api/auth/academy-login", "POST", {
             email: emailInput.value.trim(),
             password: passwordInput.value
         });
@@ -50,9 +50,9 @@ loginForm.addEventListener("submit", async function (event) {
     }
 });
 
-// If a staff member is already logged in, go straight to the dashboard.
+// If an academy staff member is already logged in, go straight to the dashboard.
 getMe().then(me => {
-    if (me.isLoggedIn && me.role === "Staff") {
+    if (me.isLoggedIn && me.role === "AcademyStaff") {
         window.location.href = nextPage();
     }
 });

@@ -2,6 +2,9 @@ using System.ComponentModel.DataAnnotations;
 using IrbidChamberSite.Data;
 using IrbidChamberSite.Helpers;
 using IrbidChamberSite.Models;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -9,8 +12,9 @@ using Microsoft.EntityFrameworkCore;
 namespace IrbidChamberSite.Features;
 
 // Merchant account page (account.html): sign up, log in, and see "my requests".
-// This is separate from the staff login (AcademyLoginController): staff cannot log in here,
-// and merchants cannot log in on the staff page. Logging out uses the shared /api/auth/logout.
+// It also has "me" and "logout", which every page uses (navigation bar) for merchants and staff.
+// This is separate from the two staff logins (StaffLoginController, AcademyLoginController):
+// staff cannot log in here, and merchants cannot log in on the staff pages.
 [ApiController]
 public class AccountController : ControllerBase
 {
@@ -72,6 +76,35 @@ public class AccountController : ControllerBase
         return Ok(new { fullName = user.FullName, role = user.Role });
     }
 
+    // POST /api/auth/logout: removes the login cookie (merchants and staff).
+    [HttpPost("api/auth/logout")]
+    public async Task<IActionResult> Logout()
+    {
+        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        return Ok();
+    }
+
+    // GET /api/auth/me: tells the website if someone is logged in, who, and (for a merchant)
+    // the membership number, so the pages know if the members-only services are open.
+    [HttpGet("api/auth/me")]
+    public async Task<IActionResult> Me()
+    {
+        if (User.Identity?.IsAuthenticated != true)
+        {
+            return Ok(new { isLoggedIn = false });
+        }
+
+        var member = await LoginHelper.GetMember(_db, User);
+        return Ok(new
+        {
+            isLoggedIn = true,
+            fullName = User.Identity.Name,
+            role = User.FindFirst(ClaimTypes.Role)?.Value,
+            membershipNumber = member?.MembershipNumber,
+            membershipExpiresAt = member?.MembershipExpiresAt
+        });
+    }
+
     // GET /api/account/my-requests: the logged-in merchant's requests and course registrations, newest first.
     [HttpGet("api/account/my-requests")]
     [Authorize(Roles = "Member")]
@@ -92,24 +125,32 @@ public class AccountController : ControllerBase
             .OrderByDescending(r => r.CreatedAt)
             .ToListAsync();
 
+        var member = await _db.Users.FindAsync(userId);
+        var membership = await MembershipHelper.GetMembershipRequest(_db, userId!.Value);
+
         return Ok(new
         {
+            // The membership card at the top of the page (empty values = not a member yet).
+            membershipNumber = member?.MembershipNumber,
+            membershipExpiresAt = member?.MembershipExpiresAt,
+            establishmentName = membership?.EstablishmentName,
             requests = requests.Select(r => new
             {
                 r.RequestNumber,
                 r.Type,
                 r.Status,
                 r.EstablishmentName,
+                r.OriginType,
                 r.StaffNote,
                 r.CreatedAt,
-                bill = BillHelper.Info(r.Bill) // the bill to pay, after the request is accepted
+                bill = BillHelper.Info(r.Bill) // the bill, once the merchant issued it on the payment portal
             }),
             registrations = registrations.Select(r => new
             {
                 courseTitle = r.Course?.Title,
                 r.Status,
                 r.CreatedAt,
-                bill = BillHelper.Info(r.Bill) // the course fees bill, after the registration is accepted
+                bill = BillHelper.Info(r.Bill) // the course fees bill, once issued on the payment portal
             })
         });
     }

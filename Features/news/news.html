@@ -7,30 +7,39 @@
     <title>الأخبار والإعلانات - غرفة تجارة إربد</title>
     <link rel="stylesheet" href="/shared/site.css">
     <link rel="stylesheet" href="/shared/pages.css">
+    <link rel="stylesheet" href="news.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
     <div id="site-header"></div>
 
-    <main class="page-main">
-        <h1 class="page-title">الأخبار والإعلانات</h1>
-        <p class="page-subtitle">آخر أخبار الغرفة وفعالياتها وإعلاناتها وعطاءاتها.</p>
-
-        <form id="search-form" class="card" style="display: flex; gap: 10px;">
-            <input id="search-box" type="text" placeholder="ابحث..."
-                   style="flex: 1; padding: 10px 12px; border: 1px solid #c8d5e8; border-radius: 8px; font-size: 15px;">
-            <button type="submit" class="btn">بحث</button>
-        </form>
-
-        <div id="tabs" class="tabs">
-            <a class="tab" data-type="">الكل</a>
-            <a class="tab" data-type="News">الأخبار</a>
-            <a class="tab" data-type="Event">الفعاليات</a>
-            <a class="tab" data-type="Announcement">الإعلانات</a>
-            <a class="tab" data-type="Tender">العطاءات</a>
+    <!-- Header band with the search box -->
+    <section class="news-hero">
+        <div class="news-hero-inner">
+            <span class="news-kicker"><span class="live-dot"></span> المركز الإعلامي</span>
+            <h1>الأخبار والإعلانات</h1>
+            <p>آخر أخبار غرفة تجارة إربد وفعالياتها وإعلاناتها وعطاءاتها في مكان واحد.</p>
+            <form id="search-form" class="news-search" role="search">
+                <label for="search-box" class="visually-hidden">ابحث في الأخبار</label>
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="search-box" type="search" placeholder="ابحث بعنوان أو كلمة...">
+                <button type="button" id="clear-search" class="clear-search" aria-label="مسح البحث" hidden><i class="fa-solid fa-xmark"></i></button>
+            </form>
         </div>
+    </section>
 
-        <div id="article-list"></div>
+    <main class="news-main">
+        <!-- Filter by type (with counts). The list changes at once, without reloading the page. -->
+        <div id="tabs" class="news-tabs" role="group" aria-label="نوع الخبر"></div>
+
+        <!-- The newest item, big -->
+        <div id="featured"></div>
+
+        <div class="news-list-head">
+            <h2 id="list-title">كل الأخبار</h2>
+            <span id="result-count" class="result-count" aria-live="polite"></span>
+        </div>
+        <div id="article-list" class="news-grid"></div>
     </main>
 
     <div id="site-footer"></div>

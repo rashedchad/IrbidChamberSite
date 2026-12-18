@@ -1,5 +1,5 @@
 // Academy page (academy.html): shows the courses from the database, with search and categories,
-// and lets anyone register in a course (no account needed).
+// and lets a logged-in account register in a course (no membership needed).
 // Seats are limited: a full course shows a disabled button, and the backend refuses it too.
 
 // تحديد عناصر الصفحة
@@ -115,12 +115,27 @@ categoryButtons.forEach(button => {
 // ========================================
 
 // One listener for all the "register" buttons (the cards are created again after each search).
-coursesGrid.addEventListener("click", function (event) {
+coursesGrid.addEventListener("click", async function (event) {
     const button = event.target.closest(".course-details");
     if (!button || button.disabled) return;
 
     const course = courses.find(c => c.id === Number(button.dataset.id));
     if (!course) return;
+
+    // Registering needs a logged-in account (no membership needed). Guests are asked to log in first.
+    const me = await getMe();
+    if (!me.isLoggedIn || me.role !== "Member") {
+        if (confirm("يجب تسجيل الدخول أو إنشاء حساب للتسجيل في الدورة. هل تريد الانتقال إلى صفحة تسجيل الدخول؟")) {
+            window.location.href = "/account/account.html?next=" + encodeURIComponent("/academy/academy.html");
+        }
+        return;
+    }
+
+    // Fill the name from the account, so the merchant types less.
+    const nameInput = document.getElementById("studentName");
+    if (!nameInput.value) {
+        nameInput.value = me.fullName;
+    }
 
     currentCourseId = course.id;
     selectedCourse.value = course.title;

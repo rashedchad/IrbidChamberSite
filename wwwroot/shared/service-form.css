@@ -1,0 +1,325 @@
+/* Shared look of the member e-service forms: renewal (renewal.html) and certificate of origin (certificate.html).
+   Header banner, step bar, form cards and the "request sent" card. Colors come from site.css (:root). */
+
+.service-page {
+    max-width: 860px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+    min-height: 55vh;
+}
+
+/* ----- Header banner ----- */
+.service-hero {
+    position: relative;
+    overflow: hidden;
+    margin: 28px 0 24px;
+    padding: 34px 30px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+/* Soft circles in the background of the banner */
+.service-hero::before,
+.service-hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.service-hero::before { width: 260px; height: 260px; left: -70px; top: -110px; }
+.service-hero::after { width: 160px; height: 160px; left: 120px; bottom: -90px; }
+
+.service-hero-icon {
+    flex-shrink: 0;
+    width: 74px;
+    height: 74px;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    font-size: 32px;
+    color: var(--teal);
+}
+
+.service-hero h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+}
+
+.service-hero p {
+    margin: 0;
+    color: #d6e4f5;
+    line-height: 1.8;
+}
+
+.service-hero .en {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--teal);
+    margin-right: 6px;
+}
+
+/* ----- Step bar: lights up as the merchant fills the form ----- */
+.steps-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+    padding: 0;
+    list-style: none;
+}
+
+.steps-bar li {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: white;
+    border: 1.5px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.steps-bar li b {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.steps-bar li.done {
+    border-color: #bfe6cb;
+    background: #f1fbf4;
+    color: #1f7a3b;
+}
+
+.steps-bar li.done b {
+    background: #2a9248;
+    color: white;
+}
+
+/* ----- Form cards ----- */
+.service-card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 22px rgba(23, 68, 119, 0.07);
+}
+
+.service-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    color: var(--navy);
+    font-size: 19px;
+}
+
+.service-card h2 i {
+    color: var(--blue);
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    font: inherit;
+    font-size: 15px;
+    background: #fbfdff;
+    transition: 0.2s;
+}
+
+.field input:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(12, 89, 177, 0.1);
+}
+
+.field-hint {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+}
+
+/* ----- Notes ----- */
+.info-note {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #eef5ff;
+    color: #1d4f86;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.info-note i {
+    margin-top: 4px;
+    color: var(--blue);
+}
+
+.info-note.warn {
+    background: #fff7e6;
+    color: #7a5600;
+}
+
+.info-note.warn i {
+    color: #d99a00;
+}
+
+.info-note ul {
+    margin: 4px 0 0;
+    padding-right: 18px;
+}
+
+/* ----- Send button ----- */
+.send-btn {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: var(--coral);
+    color: white;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(255, 120, 91, 0.3);
+    transition: 0.25s;
+}
+
+.send-btn:hover {
+    background: #f0623f;
+    transform: translateY(-2px);
+}
+
+.send-btn:disabled {
+    background: #c9d1dc;
+    box-shadow: none;
+    transform: none;
+    cursor: not-allowed;
+}
+
+.form-error {
+    display: none;
+    margin-bottom: 14px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    background: #ffe9e4;
+    color: #a33a24;
+}
+
+.form-error.show {
+    display: block;
+}
+
+/* ----- "Request sent" card ----- */
+.done-card {
+    text-align: center;
+    background: white;
+    border-radius: 24px;
+    padding: 40px 28px;
+    box-shadow: 0 12px 35px rgba(23, 68, 119, 0.1);
+    animation: done-in 0.4s ease;
+}
+
+@keyframes done-in {
+    from { opacity: 0; transform: scale(0.96); }
+}
+
+.done-icon {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 16px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e6f6ea;
+    color: #2a9248;
+    font-size: 38px;
+}
+
+.done-card h2 {
+    margin: 0 0 8px;
+    color: var(--navy);
+}
+
+.done-card p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.done-number {
+    display: inline-block;
+    margin-bottom: 22px;
+    padding: 10px 22px;
+    border-radius: 12px;
+    background: var(--sky);
+    color: var(--navy);
+    font-size: 22px;
+    font-weight: 800;
+    direction: ltr;
+}
+
+.done-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 650px) {
+    .service-hero { flex-direction: column; text-align: center; padding: 28px 20px; }
+    .steps-bar li span { display: none; }
+    .steps-bar li { justify-content: center; }
+    .field-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .done-card { animation: none; }
+}

@@ -40,41 +40,45 @@
             </span>
         </div>
 
-        <!-- الخطوة 1: إصدار الفاتورة أو الاستعلام عنها -->
+        <!-- الخطوة 1: إصدار فاتورة جديدة (للتاجر المسجل الدخول) -->
         <section class="payment-card">
 
-            <h2><span class="step">1</span> الحصول على الفاتورة</h2>
+            <h2><span class="step">1</span> إصدار فاتورة جديدة</h2>
+            <p class="inquiry-help">اختر الخدمة التي تريد دفع رسومها، واكتب المبلغ، وسيصدر لك رقم فاتورة من 14 رقماً.</p>
 
-            <!-- التبديل بين: إصدار فاتورة برقم الطلب / الاستعلام برقم الفاتورة -->
-            <div class="payment-tabs">
-                <button type="button" class="payment-tab active" id="tabGenerate">
-                    <i class="fa-solid fa-file-circle-plus"></i> إصدار فاتورة
-                </button>
-                <button type="button" class="payment-tab" id="tabInquiry">
-                    <i class="fa-solid fa-magnifying-glass"></i> لدي رقم فاتورة
-                </button>
-            </div>
+            <!-- يظهر هنا: سجّل الدخول / لا توجد خدمات للدفع -->
+            <div id="issueGate"></div>
 
-            <!-- إصدار فاتورة: برقم الطلب المقبول -->
-            <form id="generateForm" class="inquiry-form">
-                <label for="requestNumber">الرقم المرجعي للطلب</label>
-                <div class="inquiry-row">
-                    <input type="text" id="requestNumber" placeholder="مثال: R-2026-0001" maxlength="30" required>
-                    <button type="submit">
-                        <i class="fa-solid fa-file-invoice-dollar"></i>
-                        إصدار الفاتورة
+            <form id="issueForm" hidden novalidate>
+                <!-- الخدمات المقبولة غير المدفوعة (من الخادم) -->
+                <div class="pay-items" id="payItems" role="radiogroup" aria-label="الخدمة المراد دفعها"></div>
+
+                <label for="amountInput" class="amount-label">المبلغ المراد دفعه (دينار أردني)</label>
+                <div class="inquiry-row amount-row">
+                    <div class="amount-input">
+                        <input type="number" id="amountInput" min="0.01" max="10000" step="0.01" inputmode="decimal" placeholder="0.00" required>
+                        <span>د.أ</span>
+                    </div>
+                    <button type="submit" id="issueBtn">
+                        <i class="fa-solid fa-file-circle-plus"></i>
+                        إصدار رقم الفاتورة
                     </button>
                 </div>
-                <p class="inquiry-help">
-                    أدخل رقم طلبك بعد قبوله من الموظف المختص، وسيظهر لك رقم الفاتورة والمبلغ المطلوب دفعه.
-                </p>
+                <p class="inquiry-help" id="feeHint"></p>
             </form>
 
-            <!-- الاستعلام: برقم الفاتورة -->
-            <form id="inquiryForm" class="inquiry-form" style="display: none;">
+            <div id="issueError" class="payment-error"></div>
+        </section>
+
+        <!-- الاستعلام والدفع برقم الفاتورة -->
+        <section class="payment-card">
+
+            <h2><i class="fa-solid fa-magnifying-glass"></i> لديك رقم فاتورة؟</h2>
+
+            <form id="inquiryForm" class="inquiry-form">
                 <label for="billNumber">رقم الفاتورة</label>
                 <div class="inquiry-row">
-                    <input type="text" id="billNumber" placeholder="مثال: 2026000001" inputmode="numeric" maxlength="20" required>
+                    <input type="text" id="billNumber" placeholder="مثال: 20261219483726" inputmode="numeric" maxlength="14" required>
                     <button type="submit">
                         <i class="fa-solid fa-magnifying-glass"></i>
                         استعلام
@@ -89,30 +93,10 @@
 
         </section>
 
-        <!-- جدول الرسوم: كم يدفع التاجر لكل خدمة -->
-        <section class="payment-card fees-card">
-            <h2><i class="fa-solid fa-list-ol"></i> جدول الرسوم</h2>
-            <table class="fees-table">
-                <thead>
-                    <tr>
-                        <th>الخدمة</th>
-                        <th>المبلغ</th>
-                    </tr>
-                </thead>
-                <tbody id="feesBody">
-                    <!-- من الخادم (BillHelper.cs) -->
-                </tbody>
-            </table>
-            <p class="inquiry-help">
-                رسوم الدورات التدريبية حسب كل دورة، وتجدها في صفحة
-                <a href="/academy/academy.html">أكاديمية التدريب</a>. تصدر فاتورة الدورة عند قبول التسجيل.
-            </p>
-        </section>
-
         <!-- الخطوة 2: تفاصيل الفاتورة والدفع (تظهر بعد الاستعلام) -->
         <section class="payment-card" id="billSection" style="display: none;">
 
-            <h2><span class="step">2</span> تفاصيل الفاتورة</h2>
+            <h2><span class="step">2</span> تفاصيل الفاتورة والدفع</h2>
 
             <!-- رسالة تظهر عند إصدار فاتورة جديدة -->
             <div id="newBillNote" class="new-bill-note" style="display: none;">
@@ -122,7 +106,7 @@
 
             <div class="bill-grid">
                 <div><span>المفوتر</span><strong id="billBiller">-</strong></div>
-                <div><span>رقم الفاتورة</span><strong id="billNumberText">-</strong></div>
+                <div><span>رقم الفاتورة</span><strong id="billNumberText" class="bill-number-big" dir="ltr">-</strong></div>
                 <div class="wide"><span>البيان</span><strong id="billDescription">-</strong></div>
                 <div><span>تاريخ الإصدار</span><strong id="billCreated">-</strong></div>
                 <div><span>آخر موعد للدفع</span><strong id="billDue">-</strong></div>
@@ -178,7 +162,7 @@
             <h3>تأكيد الدفع</h3>
             <p>
                 هل تريد دفع مبلغ <strong><span id="confirmAmount">0</span> د.أ</strong>
-                للفاتورة رقم <strong id="confirmNumber">-</strong>؟
+                للفاتورة رقم <strong id="confirmNumber" dir="ltr">-</strong>؟
             </p>
             <p class="confirm-note">(محاكاة: لن يتم خصم أي مبلغ)</p>
             <div class="confirm-actions">
