@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // Confirmation page: shows the answer the backend gave when the membership form was sent.
 // membership.js saved that answer in sessionStorage under "membershipResult".
 

@@ -1,3 +1,4 @@
+/* © 2026 The_RNJ_Dev. All rights reserved. See LICENSE. */
 /* Shared site style: page body, header (logo, menu, login button), footer and the "back to top" button.
    Used by every page. The header and footer HTML is built by common.js. */
 
@@ -436,6 +437,13 @@ textarea:focus-visible {
     color: #a9bfda;
     font-size: 13px;
     margin: 0;
+}
+
+/* The developer credit under the copyright line */
+.footer-bottom .made-by {
+    margin-top: 6px;
+    font-size: 12px;
+    opacity: 0.85;
 }
 
 @media (max-width: 1000px) {

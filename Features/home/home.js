@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // Home page: fills the statistics, the announcements and the news from the backend,
 // and the academy courses, and runs the small extras (search, quick tracking, the hero video button, animations).
 

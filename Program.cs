@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 using System.Text.Json.Serialization;
 using IrbidChamberSite.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -41,6 +42,13 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
+
+// Author mark: every answer of the site (pages and API) carries this header. See it in F12 > Network.
+app.Use(async (context, next) =>
+{
+    context.Response.Headers["X-Made-By"] = "The_RNJ_Dev";
+    await next();
+});
 
 // 4) Create the database and the demo data the first time the site runs.
 using (var scope = app.Services.CreateScope())

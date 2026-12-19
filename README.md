@@ -1,5 +1,7 @@
 # موقع غرفة تجارة إربد (مشروع تخرج)
 
+**© 2026 The_RNJ_Dev. All rights reserved.** Designed and developed by The_RNJ_Dev. See [LICENSE](LICENSE): no copying, reuse or submission as someone else's work without written permission.
+
 Backend: ASP.NET Core (.NET 10) + SQL Server (the local default instance, `localhost`). The pages are served by the same program, so one command runs everything.
 
 ## How to run

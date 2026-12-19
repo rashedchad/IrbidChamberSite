@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // Academy staff login page (academy-login.html). Academy staff only: POST /api/auth/academy-login (AcademyLoginController.cs).
 // After login it opens the staff page the user came from, or the academy dashboard.
 // Chamber staff log in on /staff-login/staff-login.html, merchants on /account/account.html.

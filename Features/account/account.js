@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // Merchant account page (account.html). Talks to AccountController.cs.
 // - A guest sees the login / sign-up forms.
 // - A logged-in merchant sees "my requests" and "my course registrations".

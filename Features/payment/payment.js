@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // Payment portal (payment.html): eFAWATEERcom SIMULATION. Talks to PaymentController.cs.
 // 1) Issue a bill: the logged-in merchant picks an accepted request or course, types the amount,
 //    and gets a 14-digit bill number.

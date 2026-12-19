@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // Renewal page (renewal.html): a logged-in chamber member renews the membership.
 // The merchant types the membership number and attaches one file; it is sent to RenewalController.cs.
 // memberGate, setupFileBoxes and the other helpers are in /shared/common.js.

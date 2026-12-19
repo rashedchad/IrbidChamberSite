@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 using System.ComponentModel.DataAnnotations;
 using IrbidChamberSite.Data;
 using IrbidChamberSite.Helpers;

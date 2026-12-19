@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // Article page: one news item, event, announcement or tender. The id comes from the address: article.html?id=3
 // It shows the header, the text (one paragraph per empty line), a small info box with share links,
 // and other items of the same type.

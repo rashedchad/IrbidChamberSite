@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // Tracking page (membership-track.html): anyone types a request number and sees its status.
 // The data comes from GET /api/requests/track/{number}. It works for every request type.
 

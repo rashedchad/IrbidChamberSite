@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 namespace IrbidChamberSite.Models;
 
 // A note a visitor sends with the "ملاحظاتك" button on any page: an opinion or a website problem.

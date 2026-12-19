@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 namespace IrbidChamberSite.Models;
 
 // One request sent by a logged-in merchant: membership, renewal or certificate of origin.

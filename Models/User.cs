@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 namespace IrbidChamberSite.Models;
 
 // A person who can log in: a Member (merchant, signs up on the account page)

@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // Chamber staff dashboard (membership-dashboard.html). Chamber staff only. Three parts, opened from the side menu:
 // 1) Requests: membership, renewal and certificate of origin, with clickable number cards, two small charts,
 //    type tabs, search, and the details window to accept or reject.

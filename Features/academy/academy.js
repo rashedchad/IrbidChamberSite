@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // Academy page (academy.html): shows the courses from the database, with search and categories,
 // and lets a logged-in account register in a course (no membership needed).
 // Seats are limited: a full course shows a disabled button, and the backend refuses it too.

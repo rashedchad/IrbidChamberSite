@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // Course management page (academy-courses.html): the staff add, edit and delete courses.
 // Everything is saved in the database through /api/staff/courses.
 // The backend refuses: fewer seats than people already registered, and deleting a course that has registrations.

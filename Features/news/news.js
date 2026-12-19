@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // News page: all the news, events, announcements and tenders from GET /api/articles.
 // The list is loaded once; the type tabs and the search box filter it at once in the browser.
 // The filter is also kept in the address (news.html?type=Event&q=word), so a link can open it directly.

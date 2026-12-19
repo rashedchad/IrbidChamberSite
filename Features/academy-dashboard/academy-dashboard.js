@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // Academy staff dashboard (academy-dashboard.html): the course registrations. Academy staff only.
 // Clickable status cards, two small charts (months and courses), search, and a window to accept or reject.
 // A decision is possible only on a new (Pending) registration. A rejected registration frees its seat.

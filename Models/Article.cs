@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 namespace IrbidChamberSite.Models;
 
 // A news item, event, announcement or tender shown on the site.

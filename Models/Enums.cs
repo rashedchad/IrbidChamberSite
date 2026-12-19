@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 namespace IrbidChamberSite.Models;
 
 // Who the user is on the site.

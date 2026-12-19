@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // Code shared by all the pages: talking to the API, small helpers, header and footer.
 
 // ---------- Talking to the API ----------
@@ -451,6 +452,7 @@ function footerHtml() {
 
         <div class="footer-bottom">
             <p>جميع الحقوق محفوظة © ${year} غرفة تجارة إربد — نموذج تجريبي لمشروع تخرج جامعي</p>
+            <p class="made-by">تصميم وتطوير <span dir="ltr">The_RNJ_Dev</span></p>
         </div>
     </footer>`;
 }
@@ -626,6 +628,9 @@ function addBackToTop() {
         button.classList.toggle("show", window.scrollY > 600);
     });
 }
+
+// Author mark in the browser console (F12 > Console).
+console.log("%cموقع غرفة تجارة إربد © 2026 The_RNJ_Dev. All rights reserved.", "color:#1769aa;font-weight:bold;font-size:13px");
 
 document.addEventListener("DOMContentLoaded", () => {
     const header = document.getElementById("site-header");

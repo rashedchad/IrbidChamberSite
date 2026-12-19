@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // Membership form (membership.html): a logged-in merchant fills the form and attaches the documents,
 // then everything is sent to the backend. On success it opens the confirmation page (membership-success.html).
 // The login check (memberGate) and the file boxes (setupFileBoxes) are in /shared/common.js.

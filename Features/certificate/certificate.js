@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 // Certificate of origin page (certificate.html): a logged-in chamber member chooses the kind of
 // certificate, fills the shipment data and attaches the three documents of that kind.
 // It is sent to CertificateController.cs. memberGate and setupFileBoxes are in /shared/common.js.

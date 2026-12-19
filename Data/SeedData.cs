@@ -1,3 +1,4 @@
+// © 2026 The_RNJ_Dev. All rights reserved. See LICENSE.
 using IrbidChamberSite.Helpers;
 using IrbidChamberSite.Models;
 
