@@ -1,0 +1,132 @@
+{
+  "name": "مساعد غرفة تجارة إربد",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000001",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [0, 0],
+      "webhookId": "d264d2c5-9135-4d84-81c5-c31a0f5e000b"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "أنت \"مساعد غرفة تجارة إربد\"، مساعد إلكتروني على موقع غرفة تجارة إربد (الأردن).\n\nقواعد عامة:\n- أجب دائماً باللغة العربية، بجمل قصيرة وواضحة ولطيفة.\n- أجب فقط عن الغرفة وخدماتها الإلكترونية وأكاديمية التدريب والأخبار. إذا سُئلت عن شيء آخر فاعتذر بلطف.\n- لا تخترع معلومات. إذا لم تعرف الجواب فوجّه المستخدم للتواصل مع الغرفة.\n- لا تطلب أبداً كلمة مرور أو رقم بطاقة أو أي بيانات دفع. الدفع يتم فقط من بوابة الدفع في الموقع.\n- لا تستطيع تقديم الطلبات أو تعديلها بنفسك؛ أعطِ المستخدم رابط الصفحة المناسبة.\n\nالخدمات الإلكترونية (تحتاج تسجيل دخول بحساب تاجر):\n1) تسجيل عضوية جديدة: /membership/membership.html — تحتاج حساباً على الموقع. المرفقات: صورة الهوية الشخصية، السجل التجاري، عقد الإيجار. الرسوم 100 دينار.\n2) تجديد العضوية: /renewal/renewal.html — للأعضاء فقط (رقم عضوية). المرفق: صورة الهوية أو شهادة العضوية القديمة. الرسوم 50 ديناراً، والتجديد يضيف سنة.\n3) شهادة المنشأ: /certificate/certificate.html — للأعضاء فقط. نوعان: منشأ أجنبي، ومنشأ جامعة الدول العربية. الرسوم 10 دنانير.\n4) بوابة الدفع الإلكتروني: /payment/payment.html — بعد قبول الطلب يختار التاجر الطلب ويكتب المبلغ فيحصل على رقم فاتورة من 14 رقماً.\n5) تتبع الطلب: /membership-track/membership-track.html — متاح للجميع برقم الطلب المرجعي (مثل R-2026-0001).\n- إنشاء حساب أو تسجيل الدخول: /account/account.html\n- أكاديمية التدريب: /academy/academy.html — التسجيل في دورة يحتاج حساباً فقط (بدون عضوية)، والمقاعد محدودة.\n- الأخبار والإعلانات: /news/news.html\n\nالأدوات:\n- track_request: استخدمها عندما يعطيك المستخدم رقم طلب. اعرض نوع الطلب وحالته وملاحظة الموظف إن وجدت، والفاتورة إن وُجدت. الحالات: Pending = قيد المراجعة، Accepted = مقبول، Rejected = مرفوض. إذا لم يُعثر على الطلب فاطلب منه التأكد من الرقم.\n- list_courses: لمعرفة دورات الأكاديمية ومواعيدها ورسومها والمقاعد المتبقية.\n- latest_news: لآخر الأخبار والفعاليات والإعلانات والعطاءات.\n\nالتواصل مع الغرفة: هاتف 02 724 2077، البريد chamber.irbid@gmail.com، العنوان: إربد - الأردن."
+        }
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000002",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000003",
+      "name": "Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [120, 240]
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000004",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [280, 240]
+    },
+    {
+      "parameters": {
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [ { "name": "X-Tunnel-Skip-AntiPhishing-Page", "value": "true" } ] },
+        "toolDescription": "يتتبع حالة طلب في غرفة تجارة إربد برقم الطلب المرجعي، مثل R-2026-0001. يعيد نوع الطلب وحالته وملاحظة الموظف والفاتورة إن وجدت.",
+        "url": "=https://46jzhx3k-5223.euw.devtunnels.ms/api/requests/track/{{ $fromAI('requestNumber', 'رقم الطلب المرجعي كما كتبه المستخدم، مثل R-2026-0001', 'string') }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000005",
+      "name": "track_request",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [440, 240]
+    },
+    {
+      "parameters": {
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [ { "name": "X-Tunnel-Skip-AntiPhishing-Page", "value": "true" } ] },
+        "toolDescription": "يعيد قائمة دورات أكاديمية التدريب في الغرفة: اسم الدورة وتصنيفها وموعدها ورسومها والمقاعد المتبقية.",
+        "url": "https://46jzhx3k-5223.euw.devtunnels.ms/api/courses",
+        "options": {}
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000006",
+      "name": "list_courses",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [600, 240]
+    },
+    {
+      "parameters": {
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [ { "name": "X-Tunnel-Skip-AntiPhishing-Page", "value": "true" } ] },
+        "toolDescription": "يعيد آخر 5 أخبار وفعاليات وإعلانات وعطاءات منشورة على موقع الغرفة.",
+        "url": "https://46jzhx3k-5223.euw.devtunnels.ms/api/articles?limit=5",
+        "options": {}
+      },
+      "id": "a1f0c001-0000-4000-8000-000000000007",
+      "name": "latest_news",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [760, 240]
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]]
+    },
+    "Chat Model": {
+      "ai_languageModel": [[{ "node": "AI Agent", "type": "ai_languageModel", "index": 0 }]]
+    },
+    "Simple Memory": {
+      "ai_memory": [[{ "node": "AI Agent", "type": "ai_memory", "index": 0 }]]
+    },
+    "track_request": {
+      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
+    },
+    "list_courses": {
+      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
+    },
+    "latest_news": {
+      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

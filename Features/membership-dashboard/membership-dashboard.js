@@ -651,6 +651,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("employeeName").textContent = me.fullName;
     document.getElementById("dashboard").style.display = "flex";
 
+    // The staff AI assistant (chat button at the bottom). See addStaffAssistantChat() in common.js.
+    addStaffAssistantChat();
+
     showView();
     loadRequests();
     loadFeedback();

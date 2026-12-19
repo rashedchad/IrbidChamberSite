@@ -7,6 +7,10 @@ using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Private settings that must not go to GitHub (the staff assistant's n8n address and secret key).
+// appsettings.Local.json is listed in .gitignore. Without it, the site still runs; the staff assistant is just off.
+builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true);
+
 // 1) Database: the local SQL Server instance (localhost). The connection string is in appsettings.json.
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));

@@ -34,6 +34,17 @@ The database `IrbidChamberDemoDb` is created and filled with fake data on the fi
 - The tracking page, "حسابي" and both staff dashboards show the payment status. A bill is paid only once.
 - This is a simulation: no card or bank details are asked for and no money is taken. A real eFAWATEERcom connection needs a biller contract with Madfooatcom; the "pay" endpoint would then be replaced by eFAWATEERcom's payment notification.
 
+## AI assistants (n8n)
+- **Visitors' assistant** ("مساعد الغرفة", every visitor page): answers about the services, tracks a request by its number, lists courses and news.
+- **Staff assistant** ("مساعد الموظف", chamber staff dashboard): request summary, review of one request (missing documents), rejection-note and news drafts, feedback analysis. It only reads and suggests; the staff decide.
+- Both are n8n Cloud workflows, saved in `docs/n8n/` (import them with "Import JSON"). They reach the site through a public VS Code dev tunnel on port 5223.
+- To turn the staff assistant on, create `appsettings.Local.json` (it is in `.gitignore`, never commit it):
+  ```json
+  { "StaffAssistant": { "ChatUrl": "<the staff workflow's Production chat URL>", "Key": "<a long random text>" } }
+  ```
+  In n8n, give the staff chat node a Basic Auth credential (user `chamber-site`, password = Key) and the three tools a Header Auth credential (`X-Assistant-Key` = Key), then Publish.
+- For the demo, all of these must be on: the PC, the site (`dotnet run`), the tunnel (Public), and both workflows (Published).
+
 ## Folder map
 Each page has its own folder in `Features/` with its html, css, js and C# controller:
 

@@ -692,6 +692,72 @@ textarea:focus-visible {
     .feedback-btn { padding: 14px; border-radius: 50%; }
 }
 
+/* ===== AI assistant chat (n8n's chat window, added by addAssistantChat() in common.js) ===== */
+/* n8n's window reads these --chat-- variables, so we only set our colors, font and position here.
+   It sits above the "ملاحظاتك" button (which is at bottom: 20px) so the two never overlap.
+   "html:root" (not just ":root") so our values win over n8n's own defaults, which load after this file. */
+html:root {
+    --chat--font-family: "Cairo", Arial, sans-serif;
+    --chat--color--primary: var(--coral);
+    --chat--color--primary-shade-50: #e8664a;
+    --chat--color--secondary: var(--navy);
+    --chat--color-dark: #1f2d3d;
+
+    --chat--window--right: 20px;
+    --chat--window--bottom: 84px;
+    --chat--window--width: 380px;
+    /* never taller than the screen minus the top bar, so the title always shows */
+    --chat--window--height: min(560px, calc(100vh - 190px));
+    --chat--window--border-radius: 18px;
+    --chat--window--z-index: 860;
+
+    --chat--toggle--size: 58px;
+    --chat--toggle--background: var(--navy);
+    --chat--toggle--hover--background: var(--blue);
+    --chat--toggle--active--background: var(--blue);
+
+    --chat--header--background: linear-gradient(135deg, var(--navy), var(--blue));
+    --chat--header--color: white;
+    --chat--heading--font-size: 20px;
+
+    --chat--message--font-size: 15px;
+    --chat--message--border-radius: 14px;
+    --chat--message--bot--background: white;
+    --chat--message--bot--color: #1f2d3d;
+    --chat--message--bot--border: 1px solid var(--line);
+    --chat--message--user--background: var(--navy);
+    --chat--message--user--color: white;
+    --chat--body--background: var(--bg);
+
+    --chat--input--send--button--color: var(--coral);
+    --chat--input--send--button--color-hover: var(--blue);
+}
+
+/* Staff pages have no "ملاحظاتك" button, so the staff assistant sits in the corner */
+body.staff-page {
+    --chat--window--bottom: 20px;
+}
+
+/* Arabic: the conversation reads right to left */
+.chat-window-wrapper .chat-layout {
+    direction: rtl;
+    text-align: right;
+}
+
+.chat-window-wrapper .chat-window-toggle {
+    box-shadow: 0 10px 24px rgba(23, 68, 119, 0.35);
+}
+
+/* Small phones: the window takes almost the whole screen */
+@media (max-width: 600px) {
+    html:root {
+        --chat--window--right: 12px;
+        --chat--window--bottom: 80px;
+        --chat--window--width: calc(100vw - 24px);
+        --chat--window--height: 70vh;
+    }
+}
+
 /* ===== "Log in first" / "members only" card (memberGate() in common.js) ===== */
 .gate-card {
     max-width: 560px;

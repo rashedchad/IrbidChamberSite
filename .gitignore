@@ -2,3 +2,6 @@ bin/
 obj/
 .vs/
 App_Data/
+
+# Private settings (staff assistant key): never commit
+appsettings.Local.json

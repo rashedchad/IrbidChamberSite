@@ -455,6 +455,66 @@ function footerHtml() {
     </footer>`;
 }
 
+// ---------- AI assistant chat (every page) ----------
+
+// The address of our agent in n8n (the "Production" Chat URL of the "When chat message received" node).
+// The n8n workflow must be Published for this address to answer. The workflow is saved in docs/n8n/.
+const assistantChatUrl = "https://agent-icc-project.app.n8n.cloud/webhook/d264d2c5-9135-4d84-81c5-c31a0f5e000b/chat";
+
+// The visitors' assistant (every visitor page): talks to n8n directly, because it only reads public data.
+function addAssistantChat() {
+    showChatWindow(assistantChatUrl, "مساعد الغرفة", "نرد عليك فوراً، على مدار الساعة", [
+        "مرحباً 👋 أنا مساعد غرفة تجارة إربد.",
+        "اسألني عن الخدمات الإلكترونية، أو اكتب رقم طلبك (مثل R-2026-0001) لأخبرك بحالته."
+    ]);
+}
+
+// The chamber staff assistant (staff dashboard only). It talks to OUR server (/api/staff/assistant),
+// which checks the staff login and then passes the message to the staff agent in n8n with a secret password.
+// (StaffAssistantController.cs)
+function addStaffAssistantChat() {
+    showChatWindow("/api/staff/assistant", "مساعد الموظف", "ملخصات، مراجعة طلبات، وصياغة نصوص", [
+        "مرحباً 👋 أنا مساعدك في لوحة الموظفين.",
+        "جرّب مثلاً: «كم طلب معلّق؟»، «لخّص الطلب R-2026-0004»، «اكتب ملاحظة رفض لأن السجل التجاري منتهي»، «شو أكثر شي بيشتكي منه الزوار؟»"
+    ]);
+}
+
+// Adds n8n's ready-made chat window (@n8n/chat) at the bottom of the screen.
+// The message goes to "address", and the answer comes back into the window.
+// Its colors and position are in site.css (look for "AI assistant chat").
+function showChatWindow(address, title, subtitle, firstMessages) {
+    // 1) The chat window's look: n8n's CSS file
+    const style = document.createElement("link");
+    style.rel = "stylesheet";
+    style.href = "https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css";
+    document.head.appendChild(style);
+
+    // 2) The chat window's code. When it has loaded, we create the chat with the agent's address.
+    import("https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js")
+        .then((chat) => {
+            chat.createChat({
+                webhookUrl: address,
+                mode: "window",            // a round button that opens a small chat window
+                showWelcomeScreen: false,   // open straight on the conversation
+                initialMessages: firstMessages,
+                i18n: {
+                    en: {
+                        title: title,
+                        subtitle: subtitle,
+                        footer: "",
+                        getStarted: "محادثة جديدة",
+                        inputPlaceholder: "اكتب سؤالك هنا...",
+                        closeButtonTooltip: "إغلاق"
+                    }
+                }
+            });
+        })
+        .catch(() => {
+            // No internet or the CDN is down: the site works as usual, just without the assistant.
+            console.warn("The assistant chat could not be loaded.");
+        });
+}
+
 // ---------- Feedback button (every page) ----------
 
 // A small "ملاحظاتك" button at the bottom of the screen. It opens a short form; the notes go to the
@@ -581,9 +641,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     addBackToTop();
-    // Staff pages have no feedback button (it is for visitors).
+    // Staff pages have no feedback button and no assistant (they are for visitors).
     if (!document.body.classList.contains("staff-page")) {
         addFeedbackButton();
+        addAssistantChat();
     }
     renderAuthArea();
 });
