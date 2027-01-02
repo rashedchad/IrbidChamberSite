@@ -461,7 +461,7 @@ function footerHtml() {
 
 // The address of our agent in n8n (the "Production" Chat URL of the "When chat message received" node).
 // The n8n workflow must be Published for this address to answer. The workflow is saved in docs/n8n/.
-const assistantChatUrl = "https://agent-icc-project.app.n8n.cloud/webhook/d264d2c5-9135-4d84-81c5-c31a0f5e000b/chat";
+const assistantChatUrl = "https://agent-icc-project02.app.n8n.cloud/webhook/f965d8e8-051a-4db6-bbf6-124ed71ab7e7/chat";
 
 // The visitors' assistant (every visitor page): talks to n8n directly, because it only reads public data.
 function addAssistantChat() {
@@ -515,6 +515,15 @@ function showChatWindow(address, title, subtitle, firstMessages) {
             // No internet or the CDN is down: the site works as usual, just without the assistant.
             console.warn("The assistant chat could not be loaded.");
         });
+
+    // 3) Links in the answers: the AI sometimes puts a wrong website name before our page,
+    //    e.g. https://www.example.com/news/news.html. When a link is clicked, we keep only the page
+    //    part (/news/news.html), so it always opens on our own site.
+    document.addEventListener("click", (event) => {
+        const link = event.target.closest(".chat-message a");
+        const page = link && link.href.match(/\/[a-z-]+\/[a-z-]+\.html/);
+        if (page) link.href = page[0];
+    }, true);
 }
 
 // ---------- Feedback button (every page) ----------
@@ -582,7 +591,8 @@ function addFeedbackButton() {
                 kind: form.elements.kind.value,
                 message: form.elements.message.value.trim(),
                 name: form.elements.name.value.trim(),
-                email: form.elements.email.value.trim(),
+                // The email is optional: an empty box is sent as null, because the server refuses "" as an email.
+                email: form.elements.email.value.trim() || null,
                 pageUrl: window.location.pathname
             });
             form.reset();
